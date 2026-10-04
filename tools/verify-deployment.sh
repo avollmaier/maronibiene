@@ -51,6 +51,7 @@ wp eval '
     }
     if ((float)wc_get_product(wc_get_product_id_by_sku("KG-V5-geschenkbox"))->get_regular_price() !== 25.0) { WP_CLI::error("Initial gift box price missing"); }
     if (get_option("woocommerce_specific_ship_to_countries") !== \Kastaniengold\Core\Post_Shipping::countries()) { WP_CLI::error("EU delivery countries missing"); }
+    if (get_option("woocommerce_calc_taxes") !== "yes" || get_option("woocommerce_prices_include_tax") !== "yes" || get_option("woocommerce_tax_based_on") !== "base" || (float)array_values(WC_Tax::get_base_tax_rates())[0]["rate"] !== 10.0) { WP_CLI::error("Confirmed agricultural VAT missing"); }
     wc_load_cart();
     WC()->cart->add_to_cart(wc_get_product_id_by_sku("KG-V5-kastanienhonig"), 1);
     foreach (["AT"=>5.21,"DE"=>12.62,"FR"=>16.54] as $country=>$cost) {
@@ -58,7 +59,7 @@ wp eval '
         WC()->customer->set_shipping_postcode($country === "AT" ? "8455" : ($country === "DE" ? "10115" : "75001"));
         WC()->customer->set_calculated_shipping(true);
         WC()->cart->calculate_totals();
-        if (abs((float)WC()->cart->get_shipping_total() - $cost) > 0.001 || abs((float)WC()->cart->get_total("edit") - 8 - $cost) > 0.001) { WP_CLI::error("Native shipping/total mismatch for ".$country); }
+        if (abs((float)round(WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2) - $cost) > 0.001 || abs((float)WC()->cart->get_total("edit") - 8 - $cost) > 0.001) { WP_CLI::error("Native shipping/total mismatch for ".$country." ".wp_json_encode(WC()->cart->get_totals())); }
     }
     WC()->cart->empty_cart();
     if (is_plugin_active("woocommerce-payments/woocommerce-payments.php") || is_plugin_active("woocommerce-paypal-payments/woocommerce-paypal-payments.php")) { WP_CLI::error("Payment activation unexpected"); }
@@ -73,6 +74,30 @@ wp eval 'global $wpdb; if (wc_orders_count("pending") || wc_orders_count("proces
 "${compose[@]}" up -d --force-recreate --renew-anon-volumes --wait --wait-timeout 180 wordpress
 wp eval 'global $wpdb; if (!in_array($wpdb->prefix."wc_orders", $wpdb->get_col("SHOW TABLES"), true)) { WP_CLI::error("Missing HPOS table not repaired"); } WP_CLI::success("Earlier incomplete HPOS schema repaired automatically.");'
 # Interrupted content setup resumes once; media/pages are not duplicated.
+# Missing originals and thumbnails must recover on a completed shop's restart.
+wp eval '
+    $media=get_option("kastaniengold_seed_media");
+    $id=$media["geschenkbox-produkt"]; $file=get_attached_file($id); $meta=wp_get_attachment_metadata($id);
+    unlink($file);
+    foreach ($meta["sizes"] as $size) { $path=dirname($file)."/".$size["file"]; if (is_file($path)) { unlink($path); } }
+    $id=$media["honigduo-produkt"]; $file=get_attached_file($id); $meta=wp_get_attachment_metadata($id);
+    unlink(dirname($file)."/".$meta["sizes"]["thumbnail"]["file"]);
+    update_option("kg_media_before_repair", $media);
+'
+"${compose[@]}" up -d --force-recreate --renew-anon-volumes --wait --wait-timeout 180 wordpress
+wp eval '
+    $media=get_option("kastaniengold_seed_media");
+    if ($media !== get_option("kg_media_before_repair")) { WP_CLI::error("Repair replaced attachment IDs"); }
+    foreach ($media as $id) {
+        $file=get_attached_file($id); $meta=wp_get_attachment_metadata($id);
+        if (!is_file($file)) { WP_CLI::error("Missing seed original"); }
+        foreach ($meta["sizes"] ?? [] as $size) { if (!is_file(dirname($file)."/".$size["file"])) { WP_CLI::error("Missing seed thumbnail"); } }
+    }
+    update_option("kg_media_repair_snapshot", array_map("wp_get_attachment_metadata", $media));
+    WP_CLI::success("Missing original and thumbnails restored with stable attachment IDs.");
+'
+wp eval-file /opt/kastaniengold/deploy/repair-media.php
+wp eval 'if (get_option("kg_media_repair_snapshot") !== array_map("wp_get_attachment_metadata", get_option("kastaniengold_seed_media"))) { WP_CLI::error("Healthy media changed on repeat repair"); }'
 before=$(wp eval 'echo count(get_option("kastaniengold_seed_media")).":".wp_count_posts("attachment")->inherit.":".wp_count_posts("product")->publish;')
 wp eval '$p=wc_get_product(wc_get_product_id_by_sku("KG-V5-bluetenhonig")); $p->set_regular_price("9.25"); $p->set_stock_quantity(43); $p->save();'
 wp eval 'global $wpdb; $wpdb->update($wpdb->prefix."kg_deploy_bootstrap", ["state"=>"pending"], ["id"=>1]);'

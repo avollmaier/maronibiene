@@ -174,6 +174,6 @@ add_action( 'woocommerce_blocks_loaded', static function () {
 } );
 add_action( 'wp_enqueue_scripts', static function () {
     if ( is_cart() || is_checkout() ) {
-        wp_enqueue_script( 'kastaniengold-cart-items', plugins_url( 'cart-items.js', __FILE__ ), array( 'wc-blocks-checkout' ), '0.3.0', true );
+        wp_enqueue_script( 'kastaniengold-cart-items', plugins_url( 'cart-items.js', __FILE__ ), array( 'wc-blocks-checkout', 'wp-i18n' ), '0.3.1', true );
     }
 } );

@@ -17,8 +17,9 @@ final class Post_Shipping_Method extends \WC_Shipping_Method {
             'title' => array( 'title' => __( 'Bezeichnung', 'kastaniengold-core' ), 'type' => 'text', 'default' => __( 'Österreichische Post', 'kastaniengold-core' ) ),
             'tax_status' => array( 'title' => __( 'Steuerstatus', 'kastaniengold-core' ), 'type' => 'select', 'default' => 'taxable', 'options' => array( 'taxable' => __( 'Steuerpflichtig', 'kastaniengold-core' ), 'none' => __( 'Keine', 'kastaniengold-core' ) ) ),
         );
+        $this->instance_form_fields['prices_include_tax'] = array( 'title' => __( 'Versandpreise', 'kastaniengold-core' ), 'type' => 'select', 'default' => 'no', 'options' => array( 'yes' => __( 'Inklusive Umsatzsteuer', 'kastaniengold-core' ), 'no' => __( 'Exklusive Umsatzsteuer', 'kastaniengold-core' ) ) );
         foreach ( array( 'pm45', 'pm70', 'pm120' ) as $tier ) {
-            $this->instance_form_fields[ $tier ] = array( 'title' => strtoupper( $tier ) . ' (€ pro Paket)', 'type' => 'text', 'default' => '', 'description' => __( 'Post-Preis inklusive Maut; Steuerbehandlung entsprechend der Shopkonfiguration prüfen.', 'kastaniengold-core' ) );
+            $this->instance_form_fields[ $tier ] = array( 'title' => strtoupper( $tier ) . ' (€ pro Paket)', 'type' => 'text', 'default' => '', 'description' => __( 'Preis inklusive Maut; brutto oder netto gemäß der Auswahl Versandpreise.', 'kastaniengold-core' ) );
         }
         $this->init_settings();
         $this->init_instance_settings();
@@ -52,6 +53,10 @@ final class Post_Shipping_Method extends \WC_Shipping_Method {
         $plan = Post_Shipping::plan( Post_Shipping::units( $package['contents'], $settings ), $settings, $costs );
         if ( ! $plan ) { return; }
         $cost = array_sum( array_column( $plan, 'cost' ) );
+        // WooCommerce add_rate expects net costs even when product prices include tax.
+        if ( 'yes' === $this->get_option( 'prices_include_tax', 'no' ) && $this->is_taxable() ) {
+            $cost -= array_sum( \WC_Tax::calc_tax( $cost, \WC_Tax::get_shipping_tax_rates(), true ) );
+        }
         $label = $this->title . ' · ' . implode( ' + ', array_map( static fn( $parcel ) => strtoupper( $parcel['tier'] ), $plan ) );
         $this->add_rate( array( 'id' => $this->get_rate_id(), 'label' => $label, 'cost' => $cost, 'package' => $package, 'meta_data' => array( 'kg_post_parcels' => wp_json_encode( $plan ) ) ) );
     }

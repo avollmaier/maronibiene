@@ -24,7 +24,7 @@ try {
         $response = $api( array( 'shipping_address'=>$shipping,'billing_address'=>$billing ) );
         $assert( 200 === $response->get_status(), 'Store API accepts ' . $country . ': ' . wp_json_encode( $response->get_data()['message'] ?? '' ) );
         $expected = 'AT' === $country ? 5.21 : ( 'DE' === $country ? 12.62 : 16.54 );
-        $assert( abs( (float) WC()->cart->get_shipping_total() - $expected ) < 0.001, 'Server tariff ' . $country );
+        $assert( abs( (float) round( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2 ) - $expected ) < 0.001, 'Server tariff ' . $country );
     }
     foreach ( array( array('AT','12345'),array('DE','1234'),array('ES','35001'),array('ES','38001'),array('ES','51001'),array('FR','97100'),array('FI','22100'),array('DE','27498'),array('DE','78266'),array('IT','23041'),array('IT','22061'),array('GR','63086'),array('CH','8001'),array('GB','SW1A 1AA'),array('AX','22100') ) as $invalid ) {
         $response = $api( array( 'shipping_address'=>array_merge( $address, array( 'country'=>$invalid[0], 'postcode'=>$invalid[1] ) ) ) );
@@ -39,15 +39,15 @@ try {
         WC()->cart->empty_cart();
         WC()->cart->add_to_cart( $jar, $quantity );
         WC()->cart->calculate_totals();
-        $assert( abs( (float) WC()->cart->get_shipping_total() - $cost ) < 0.001, 'Native tier/multiple packages for ' . $quantity . ' jars' );
+        $assert( abs( (float) round( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2 ) - $cost ) < 0.001, 'Native tier/multiple packages for ' . $quantity . ' jars' );
     }
     WC()->cart->empty_cart();
     WC()->cart->add_to_cart( wc_get_product_id_by_sku( 'KG-V5-geschenkbox' ), 1 );
     WC()->cart->calculate_totals();
-    $assert( abs( (float) WC()->cart->get_shipping_total() - 7.83 ) < 0.001, 'Gift box reserves four spaces, no double-counted components' );
+    $assert( abs( (float) round( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2 ) - 7.83 ) < 0.001, 'Gift box reserves four spaces, no double-counted components' );
     WC()->cart->add_to_cart( $jar, 3 );
     WC()->cart->calculate_totals();
-    $assert( abs( (float) WC()->cart->get_shipping_total() - 10.47 ) < 0.001, 'Mixed box/jars moves to PM120' );
+    $assert( abs( (float) round( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2 ) - 10.47 ) < 0.001, 'Mixed box/jars moves to PM120' );
     $model = Post_Shipping::defaults();
     $model['jar_kg'] = '1.6';
     $plan = Post_Shipping::plan( array(1=>7), $model, Post_Shipping::tariffs()['AT'] );
@@ -56,7 +56,7 @@ try {
     $assert( ! Post_Shipping::plan(array(1=>1),$model,Post_Shipping::tariffs()['AT']), 'Invalid descending capacities do not yield invented rates' );
     WC()->cart->empty_cart();
     WC()->cart->calculate_totals();
-    $assert( 0.0 === (float) WC()->cart->get_shipping_total(), 'Empty cart has no shipping' );
+    $assert( 0.0 === (float) round( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2 ), 'Empty cart has no shipping' );
     foreach ( array('kastanienhonig','bluetenhonig','honigduo','geschenkbox') as $slug ) {
         $product = wc_get_product(wc_get_product_id_by_sku('KG-V5-'.$slug));
         $assert( ! str_contains($product->get_short_description(),'unserem Sortiment') && strlen($product->get_description()) > 80, 'Initial editorial product copy: '.$slug );

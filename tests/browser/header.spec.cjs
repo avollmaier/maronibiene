@@ -74,6 +74,13 @@ for (const width of [320, 390, 768, 900, 1024, 1440]) {
             expect(current, route).toEqual(reference);
             const headerBox = await header.boundingBox();
             expect(headerBox.height).toBe(width <= 900 ? 88 : 112);
+            const language = page.locator('header .kg-language-switcher');
+            const languageBox = await language.boundingBox();
+            if (width <= 900) {
+                expect(languageBox.y, route).toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
+            } else {
+                expect(languageBox.y, route).toBeLessThan(headerBox.y + headerBox.height / 2);
+            }
             await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
             const open = header.locator('.wp-block-navigation__responsive-container-open');
             if (width <= 900) {

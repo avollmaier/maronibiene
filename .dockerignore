@@ -16,9 +16,12 @@
 !deploy/performance.ini
 !deploy/apache-performance.conf
 !deploy/prepare-cache.php
+!deploy/repair-media.php
+!tools/repair-seed-media.php
 !tools/
 !tools/seed-site.php
 !tools/initial-prices.php
+!tools/seed-initial-tax.php
 !tools/initial-shipping.php
 !tools/seed-initial-shipping.php
 !tools/refine-copy.php

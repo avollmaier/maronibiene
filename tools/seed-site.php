@@ -18,6 +18,8 @@ require_once __DIR__ . '/site-content.php';
 // The pinned CLI image has GD with PNG/WebP support, but no Imagick PNG delegate.
 add_filter( 'wp_image_editors', static function () { return array( 'WP_Image_Editor_GD' ); } );
 
+require_once __DIR__ . '/repair-seed-media.php';
+\Kastaniengold\Setup\repair_seed_media( defined( 'KASTANIENGOLD_SEED_ASSETS' ) ? KASTANIENGOLD_SEED_ASSETS : '/project/design/assets' );
 $media = get_option( 'kastaniengold_seed_media', array() );
 foreach ( array( 'logo-original.png', 'honigduo-produkt.png', 'geschenkbox-produkt.png', 'kastanienhonig-produkt.png', 'bluetenhonig-produkt.png', 'kastanien.png', 'alois.jpg', 'nina.jpg', 'bienenwabe.jpg' ) as $file ) {
     $key = pathinfo( $file, PATHINFO_FILENAME );

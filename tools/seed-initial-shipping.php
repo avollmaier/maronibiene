@@ -23,7 +23,8 @@ foreach ( $rates as $group => $rate ) {
     if ( ! $instance ) { WP_CLI::error( 'Unable to add initial flat rate.' ); }
     update_option( 'woocommerce_kastaniengold_post_' . $instance . '_settings', array(
         'title' => 'Österreichische Post',
-        'tax_status' => 'taxable', // Merchant tax settings remain authoritative.
+        'tax_status' => 'taxable',
+        'prices_include_tax' => 'yes', // Approved public Post tariffs are gross prices.
         'pm45' => $rate['pm45'], 'pm70' => $rate['pm70'], 'pm120' => $rate['pm120'],
     ) );
 }

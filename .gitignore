@@ -8,3 +8,7 @@ wp-content/debug.log
 *.sql.gz
 !*.example
 
+
+# Local editor metadata
+.idea/
+*.iml

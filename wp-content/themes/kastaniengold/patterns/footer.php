@@ -12,7 +12,7 @@ $legal = get_option( 'kastaniengold_legal_pages', array() );
 <!-- wp:group {"className":"kg-footer kg-band","layout":{"type":"default"}} --><div class="wp-block-group kg-footer kg-band">
 <!-- wp:group {"className":"kg-wrap kg-footer-top","layout":{"type":"default"}} --><div class="wp-block-group kg-wrap kg-footer-top">
 <!-- wp:group {"layout":{"type":"default"}} --><div class="wp-block-group">
-<!-- wp:site-logo {"width":170,"shouldSyncIcon":false} /-->
+<!-- wp:site-logo {"width":260,"shouldSyncIcon":false} /-->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"kg-footer-links","layout":{"type":"default"}} --><div class="wp-block-group kg-footer-links">
 <!-- wp:paragraph {"className":"kg-eyebrow"} --><p class="kg-eyebrow">KASTANIENGOLD</p><!-- /wp:paragraph -->

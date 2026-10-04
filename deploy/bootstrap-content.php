@@ -43,6 +43,7 @@ foreach ( $ids as $slug => $id ) {
     $product->update_meta_data( '_kastaniengold_net_kg', in_array( $slug, array( 'honigduo', 'geschenkbox' ), true ) ? '1' : '0.5' );
     $product->save();
 }
+require dirname( __DIR__ ) . '/tools/seed-initial-tax.php';
 flush_rewrite_rules();
 require dirname( __DIR__ ) . '/tools/seed-initial-shipping.php';
 WP_CLI::success( 'Initial deployment content completed. No test orders, customers or demo dates imported.' );
