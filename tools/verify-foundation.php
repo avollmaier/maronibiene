@@ -14,7 +14,7 @@ $assert( wp_get_theme()->is_block_theme(), 'Block theme active' );
 $assert( 'kastaniengold' === get_stylesheet(), 'Kastaniengold theme active' );
 $assert( 'Europe/Vienna' === get_option( 'timezone_string' ), 'Vienna timezone' );
 $assert( 'EUR' === get_option( 'woocommerce_currency' ), 'EUR currency' );
-$assert( array( 'AT', 'DE' ) === array_values( get_option( 'woocommerce_specific_ship_to_countries' ) ), 'Shipping restricted to Austria and Germany' );
+$assert( ! array_diff( array( 'AT', 'DE' ), get_option( 'woocommerce_specific_ship_to_countries' ) ) && ! array_diff( get_option( 'woocommerce_specific_ship_to_countries' ), \Kastaniengold\Core\Post_Shipping::countries() ), 'Configured EU shipping countries with AT/DE' );
 $assert( 'all' === get_option( 'woocommerce_allowed_countries' ), 'Foreign billing country allowed' );
 $assert( 'yes' === get_option( 'woocommerce_custom_orders_table_enabled' ), 'HPOS enabled' );
 $assert( 'no' === get_option( 'woocommerce_coming_soon' ), 'WooCommerce Coming Soon disabled as requested' );

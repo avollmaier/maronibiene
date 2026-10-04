@@ -56,10 +56,16 @@ if ( 'kastanien' === get_post_field( 'post_name', $media['kastanien'] ) ) {
 // Minimum WooCommerce records supply genuine product URLs and editable data.
 // Prices, stock, taxes, shipping and bundle logic belong to the next step.
 $products = array(
-    array( 'kastanienhonig', 'Kastanienhonig', 'Ein Glas aus unserem Sortiment – mit allen Angaben direkt am Produkt.', 'Einzelglas', '1 Glas · 500 g', 'einzelglaeser', 'kastanienhonig-produkt', '0.5' ),
-    array( 'bluetenhonig', 'Blütenhonig', 'Ein Glas aus unserem Sortiment – mit allen Angaben direkt am Produkt.', 'Einzelglas', '1 Glas · 500 g', 'einzelglaeser', 'bluetenhonig-produkt', '0.5' ),
-    array( 'honigduo', 'Honigduo', 'Beide angebotenen Sorten zusammen in einer Bestellung.', 'Zwei Gläser', '2 × 500 g', 'sets', 'honigduo-produkt', '1' ),
-    array( 'geschenkbox', 'Geschenkbox', 'Das Honigduo als Geschenk verpackt, auf Wunsch mit Grußkarte.', 'Zum Verschenken', '2 × 500 g + Box', 'sets', 'geschenkbox-produkt', '1' ),
+    array( 'kastanienhonig', 'Kastanienhonig', 'Kräftig und herb. Passt auf Butterbrot und zu gereiftem Käse.', 'Einzelglas', '1 Glas · 500 g', 'einzelglaeser', 'kastanienhonig-produkt', '0.5' ),
+    array( 'bluetenhonig', 'Blütenhonig', 'Mild und blumig. Fürs Frühstück und ins Joghurt.', 'Einzelglas', '1 Glas · 500 g', 'einzelglaeser', 'bluetenhonig-produkt', '0.5' ),
+    array( 'honigduo', 'Honigduo', 'Je ein Glas Kastanienhonig und Blütenhonig zum Vergleichen.', 'Zwei Gläser', '2 × 500 g', 'sets', 'honigduo-produkt', '1' ),
+    array( 'geschenkbox', 'Geschenkbox', 'Beide Sorten in der Geschenkbox. Grußkarte auf Wunsch.', 'Zum Verschenken', '2 × 500 g + Box', 'sets', 'geschenkbox-produkt', '1' ),
+);
+$descriptions = array(
+    'kastanienhonig' => 'Kastanienhonig bringt eine kräftige, herbe Note mit. Probier ihn auf Butterbrot oder zu gereiftem Käse.',
+    'bluetenhonig' => 'Blütenhonig schmeckt mild und blumig. Damit passt er gut zum Frühstück, ins Joghurt und überall dorthin, wo der Honig nicht alles andere überdecken soll.',
+    'honigduo' => 'Ein 500-g-Glas Kastanienhonig und ein 500-g-Glas Blütenhonig. So kannst du zu Hause vergleichen, welcher Honig dir besser schmeckt. Das Duo enthält insgesamt 1 kg Honig.',
+    'geschenkbox' => 'Ein 500-g-Glas Kastanienhonig und ein 500-g-Glas Blütenhonig in der Geschenkbox. Eine kostenlose Grußkarte kommt auf Wunsch dazu. Du kannst eine Nachricht mit bis zu 240 Zeichen und einen Absender angeben oder eine leere Karte zum Selbstbeschriften wählen. Pro Bestellung gibt es eine Lieferadresse und höchstens eine Karte; für verschiedene Empfänger bitte getrennt bestellen.',
 );
 $urls = array();
 foreach ( $products as $index => $data ) {
@@ -73,7 +79,7 @@ foreach ( $products as $index => $data ) {
         $product->set_sku( 'KG-V5-' . $data[0] );
         $product->set_status( 'publish' );
         $product->set_short_description( $data[2] );
-        $product->set_description( 'Honig von unseren Bienen in den Bezirken Leibnitz und Deutschlandsberg.' );
+        $product->set_description( $descriptions[ $data[0] ] );
         $product->set_image_id( $media[ $data[6] ] );
         $product->set_weight( $data[7] );
         $product->set_menu_order( $index );

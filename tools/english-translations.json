@@ -345,5 +345,10 @@
   "Seite nicht gefunden.": "Page not found.",
   "Zur Startseite": "Back to the home page",
   "Versand · Österreich (Test)": "Shipping · Austria (test)",
-  "Versand · Deutschland (Test)": "Shipping · Germany (test)"
+  "Versand · Deutschland (Test)": "Shipping · Germany (test)",
+  "Wir versenden mit der Österreichischen Post. Für jede Bestellung wird eine Versandpauschale anhand des Lieferlands berechnet. Die aktuellen Versandkosten siehst du im Warenkorb und Checkout vor dem verbindlichen Abschluss.": "We ship with Österreichische Post. Each order has a flat shipping charge based on the delivery country. You can see the current shipping costs in your cart and at checkout before placing a binding order.",
+  "Bitte wähle ein unterstütztes EU-Lieferland.": "Please choose a supported EU delivery country.",
+  "An diese Postleitzahl liefern wir mit der Post-Paketmarke nicht. Bitte wähle eine Lieferadresse im unterstützten EU-Gebiet.": "We cannot deliver to this postcode using Post parcel labels. Please choose a delivery address within the supported EU territory.",
+  "Ein 500-g-Glas Kastanienhonig und ein 500-g-Glas Blütenhonig. So kannst du zu Hause vergleichen, welcher Honig dir besser schmeckt. Das Duo enthält insgesamt 1 kg Honig.": "One 500 g jar of chestnut honey and one 500 g jar of blossom honey. Compare the two varieties at home. The duo contains 1 kg of honey in total.",
+  "Ein 500-g-Glas Kastanienhonig und ein 500-g-Glas Blütenhonig in der Geschenkbox. Eine kostenlose Grußkarte kommt auf Wunsch dazu. Du kannst eine Nachricht mit bis zu 240 Zeichen und einen Absender angeben oder eine leere Karte zum Selbstbeschriften wählen. Pro Bestellung gibt es eine Lieferadresse und höchstens eine Karte; für verschiedene Empfänger bitte getrennt bestellen.": "One 500 g jar of chestnut honey and one 500 g jar of blossom honey in a gift box. A free greeting card is optional. Add a message of up to 240 characters and a sender, or choose a blank card to write yourself. Each order has one delivery address and at most one card; place separate orders for different recipients."
 }

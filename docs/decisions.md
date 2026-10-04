@@ -1,5 +1,11 @@
 # Umsetzungsentscheidungen
 
+## 4. Oktober 2026 – Erstpreise und mobiles Menü
+
+Ausdrücklicher Betreiberauftrag ersetzt die V5-Beispielpreise für neue Installationen: Blüten- und Kastanienhonig jeweils 16,00 EUR/kg, bei den bestehenden 500-g-Gläsern jeweils 8,00 EUR. Das Duo enthält 1 kg und kostet ohne Rabatt 16,00 EUR. Die Geschenkbox kostet auf abschließenden Auftrag 25,00 EUR; die optionale Karte bleibt kostenlos. Gemeinsame Preisvorgabe in `tools/initial-prices.php`, Übernahme über WooCommerce-CRUD beim lokalen Produkt-Erstaufbau und automatischen Deployment. Backend-Änderungen und abgeschlossene Installationen bleiben erhalten. Späterer Auftrag legt den Anfangsbestand auf 50 Gläser je Sorte fest. Die einmalige Erstversorgung konfiguriert AT/DE und Pauschalen auf Basis der Post-Paketmarke PM 45 (5,21/12,62 EUR inklusive Maut, [Quelle](https://www.post.at/p/a/paketmarke), geprüft 4. Oktober 2026). PM 45 ist ausdrücklich vom Betreiber gewählt. Kartonmaße/Mehrpakete und Steuerbehandlung bleiben zu bestätigen. Keine automatischen Etikettenbuchungen. Produkt-/Versandmarker schützen eine Wiederaufnahme des unterbrochenen Erstaufbaus; abgeschlossene Installationen werden bei späterem Deploy ausdrücklich nicht ergänzt. Der frühere 49er-Schritt bleibt historische lokale Migration und entfällt im Setup. V5-Originalexporte bleiben als historische Referenz unverändert.
+
+Theme 0.4.19: Der Header-Transform schränkte den nativen festen Menüdialog auf die Headerhöhe ein. Bei geöffnetem Menü entfällt der Transform; der Dialog füllt den Bildschirm und scrollt bei kleinen Höhen. Vier linksbündige, breite Navigationszeilen, hervorgehobener aktiver Bereich und klar umrandete Öffnen-/Schließenbuttons. WordPress steuert weiterhin Dialog, Fokus, Escape und Tastatur; die vorhandene Schließfunktion nach Linkauswahl bleibt bestehen.
+
 ## 4. Oktober 2026 · Warenkorbmeldung und 49 Gläser je Sorte
 
 Die zusätzliche ausdrückliche Vorgabe entfernt den öffentlichen Produkt-Testkasten sowie die Verfügbarkeitsformulierung „lokaler Testbestand“. Interne fachliche Prüfangabe bleibt bestehen; vorhandene Preise, Steuerkonfiguration und Bilder unverändert. Dies erklärt unbestätigte Produkt-/Verpackungsangaben nicht automatisch für freigegeben. Core 0.5.6.

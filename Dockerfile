@@ -36,6 +36,8 @@ COPY deploy/apache-performance.conf /etc/apache2/conf-available/kastaniengold-pe
 RUN a2enconf kastaniengold-performance
 COPY deploy/prepare-cache.php /opt/kastaniengold/deploy/
 COPY deploy/bootstrap.php deploy/bootstrap-plugins.php deploy/bootstrap-schema.php deploy/bootstrap-content.php /opt/kastaniengold/deploy/
+COPY tools/initial-prices.php /opt/kastaniengold/tools/
+COPY tools/initial-shipping.php tools/seed-initial-shipping.php /opt/kastaniengold/tools/
 COPY tools/seed-site.php tools/refine-copy.php tools/refine-navigation.php tools/refine-about.php tools/refine-faq.php tools/refine-media-labels.php tools/seed-legal.php tools/refine-imprint.php tools/seed-checkout.php tools/seed-search-branding.php tools/refine-seo-copy.php tools/seed-animations.php tools/configure-languages.php tools/seed-translations.php tools/site-content.php tools/media-labels.php tools/faq-copy.php tools/legal-layout.php tools/legal-withdrawal-content.php tools/english-translations.json /opt/kastaniengold/tools/
 COPY project-files/assets/logo-original.png project-files/assets/honigduo-produkt.png project-files/assets/geschenkbox-produkt.png project-files/assets/kastanienhonig-produkt.png project-files/assets/bluetenhonig-produkt.png project-files/assets/kastanien.png project-files/assets/alois.jpg project-files/assets/nina.jpg project-files/assets/bienenwabe.jpg /opt/kastaniengold/assets/
 

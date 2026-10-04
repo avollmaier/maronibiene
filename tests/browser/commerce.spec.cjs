@@ -7,6 +7,9 @@ test('Real Store API set: canonical components, prices, reload and removal', asy
     await page.goto('/product/geschenkbox/');
     const id = Number(await page.locator('[name="add-to-cart"]').getAttribute('value'));
     expect(id).toBeGreaterThan(0);
+    const configured = await (await page.request.get(`/wp-json/wc/store/v1/products/${id}`)).json();
+    const configuredPrice = configured.prices.price;
+    expect(Number(configuredPrice)).toBeGreaterThan(1);
     const add = await page.evaluate(async id => {
         const cart = await fetch('/wp-json/wc/store/v1/cart');
         const nonce = cart.headers.get('Nonce');
@@ -22,9 +25,9 @@ test('Real Store API set: canonical components, prices, reload and removal', asy
     expect(parts).toHaveLength(2);
     expect(parts.map(item => item.quantity)).toEqual([2, 2]);
     expect(parts.map(item => item.prices.price)).toEqual(['0', '0']);
-    expect(add.data.totals.total_items).toBe('5360');
+    expect(add.data.totals.total_items).toBe(String(Number(configuredPrice) * 2));
     const parent = add.data.items.find(item => !item.extensions.kastaniengold.component);
-    expect(parent.prices.price).toBe('2680');
+    expect(parent.prices.price).toBe(configuredPrice);
     await page.goto('/cart/');
     await expect(page.locator('.wc-block-cart-items__row:visible')).toHaveCount(1);
     await expect(page.locator('.wc-block-cart-items__row:visible')).toContainText('Geschenkbox');

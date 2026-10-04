@@ -18,6 +18,9 @@
 !deploy/prepare-cache.php
 !tools/
 !tools/seed-site.php
+!tools/initial-prices.php
+!tools/initial-shipping.php
+!tools/seed-initial-shipping.php
 !tools/refine-copy.php
 !tools/refine-navigation.php
 !tools/refine-about.php

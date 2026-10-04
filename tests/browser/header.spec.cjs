@@ -1,4 +1,37 @@
 const { test, expect } = require('@playwright/test');
+for (const width of [320, 390, 768, 900]) {
+    test(`Mobile menu covers the viewport and keeps all links usable at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 480 });
+        for (const route of ['/', '/kastanien/', '/en/']) {
+            await page.goto(route);
+            const open = page.locator('.wp-block-navigation__responsive-container-open');
+            await open.click();
+            const menu = page.locator('.is-menu-open');
+            await expect(menu).toBeVisible();
+            const bounds = await menu.boundingBox();
+            expect(bounds.x).toBe(0);
+            expect(bounds.y).toBe(0);
+            expect(bounds.width).toBe(width);
+            expect(bounds.height).toBe(480);
+            const links = menu.getByRole('link');
+            await expect(links).toHaveCount(4);
+            for (const link of await links.all()) {
+                await link.scrollIntoViewIfNeeded();
+                await expect(link).toBeInViewport();
+                const box = await link.boundingBox();
+                expect(box.height).toBeGreaterThanOrEqual(48);
+                expect(box.width).toBeGreaterThan(width / 2);
+                // The link must receive the tap, rather than header utility links.
+                expect(await link.evaluate(el => {
+                    const box = el.getBoundingClientRect();
+                    return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+                })).toBe(true);
+            }
+            await page.keyboard.press('Escape');
+            await expect(open).toBeFocused();
+        }
+    });
+}
 for (const width of [320, 390, 768, 900, 1024, 1440]) {
     test(`Shared header logo and navigation alignment at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });

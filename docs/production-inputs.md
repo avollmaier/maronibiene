@@ -23,9 +23,9 @@ Für jedes Produkt separat bestätigen:
 | Tatsächliche Sorte |  |  |  |  |
 | Geschmackstext freigegeben |  |  |  |  |
 | Nettoinhalt |  |  |  |  |
-| Verkaufspreis inkl. Steuer |  |  |  |  |
+| Beauftragter Erstpreis (Steuerbehandlung offen) | 8,00 EUR / 500 g | 8,00 EUR / 500 g | 16,00 EUR / 2 × 500 g | 25,00 EUR / 2 × 500 g + Box |
 | Steuersatz |  |  |  |  |
-| Reale Anfangsmenge |  |  |  |  |
+| Beauftragter Anfangsbestand | 50 Gläser | 50 Gläser | gemeinsamer Glasbestand | gemeinsamer Glasbestand |
 | Vollständige Online-Kennzeichnung geprüft |  |  |  |  |
 | Reales Foto / Verpackung freigegeben |  |  |  |  |
 
@@ -36,11 +36,11 @@ Für jedes Produkt separat bestätigen:
 ## Versand und Geschenkabwicklung
 
 - Liefergebiet: Österreich und Deutschland
-- Versandkosten inkl. Steuer: Entwurf 4,90 EUR AT / 8,90 EUR DE; Kalkulation und Steuerbestätigung offen
+- Versandkosten inkl. Steuer: Post-PM-45-Pauschale 5,21 EUR AT / 12,62 EUR DE inklusive Maut; Kartonmaße, größere Bestellungen und Steuerbehandlung prüfen
 - Kostenloser Versand ab, falls vorgesehen:
 - Bearbeitungszeit:
 - Angegebene Lieferzeit:
-- Versanddienstleister:
+- Versanddienstleister: Österreichische Post, Paketmarke PM 45 als Tarifbasis
 - Rücksendeadresse bei Widerruf: Alois Vollmaier, Kohlberg 29, 8455 Oberhaag, Österreich (bestätigt)
 - Unmittelbare Rücksendekosten bei Widerruf: Käufer trägt Kosten (bestätigt)
 - Tracking vorgesehen: ja / nein

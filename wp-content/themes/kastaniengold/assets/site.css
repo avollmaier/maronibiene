@@ -170,6 +170,24 @@ header.wp-block-template-part{transition:transform .32s cubic-bezier(.22,1,.36,1
 /* Switch the header before desktop links become cramped on tablets. */
 @media(max-width:900px){.kg-nav-inner{height:88px;gap:16px}.kg-nav-inner .kg-header-logo{width:126px}.kg-header-logo .custom-logo-link{height:76px}.kg-nav-inner .kg-header-logo .custom-logo{width:126px;height:94.5px;margin-top:-8px}.kg-navigation{order:3}.kg-cart-link{margin-left:auto!important;font-size:12px;min-width:0;flex:1}.kg-cart-link a{white-space:normal;overflow-wrap:anywhere;justify-content:flex-end}.kg-navigation .wp-block-navigation__responsive-container-open{display:flex;min-width:48px;min-height:48px;align-items:center;justify-content:center}.kg-navigation .wp-block-navigation__responsive-container:not(.is-menu-open){display:none}.kg-navigation .wp-block-navigation__responsive-container.is-menu-open{background:var(--kg-surface);color:var(--kg-ink);padding:24px}.kg-navigation .wp-block-navigation-item__content{font-family:var(--wp--preset--font-family--serif);font-size:29px}.kg-navigation .wp-block-navigation__responsive-container-close{min-width:48px;min-height:48px}}
 @media(max-width:900px){.kg-header-logo .custom-logo-link{height:73px}.kg-cart-link a{gap:8px}}
+/* A transformed ancestor constrains native fixed dialogs to the header height. */
+header.wp-block-template-part:has(.is-menu-open){transform:none!important;transition:none}
+@media(max-width:900px){
+    nav.kg-navigation{flex:none;margin-left:0!important}
+    .kg-navigation .wp-block-navigation__responsive-container-open{border:1px solid var(--kg-border);border-radius:4px;background:var(--kg-surface);color:var(--kg-ink)}
+    .kg-navigation .wp-block-navigation__responsive-container.is-menu-open{inset:0;background:var(--kg-surface)!important;color:var(--kg-ink)!important;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));overflow-y:auto;animation:none}
+    .kg-navigation .is-menu-open .wp-block-navigation__responsive-close{max-width:560px;margin-inline:auto;width:100%}
+    .kg-navigation .is-menu-open .wp-block-navigation__responsive-dialog{position:relative}
+    .kg-navigation .is-menu-open .wp-block-navigation__responsive-container-close{top:0;right:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--kg-border);border-radius:4px;background:var(--kg-page);color:var(--kg-ink)}
+    .kg-navigation .is-menu-open .wp-block-navigation__responsive-container-content{padding-top:80px;align-items:stretch}
+    .kg-navigation .is-menu-open .wp-block-navigation__container{width:100%;margin:0!important;gap:0;align-items:stretch;text-align:left}
+    .kg-navigation .is-menu-open .wp-block-navigation-item{width:100%;border-bottom:1px solid var(--kg-border)}
+    .kg-navigation .is-menu-open .wp-block-navigation-item:first-child{border-top:1px solid var(--kg-border)}
+    .kg-navigation .is-menu-open .wp-block-navigation-item__content{width:100%;min-height:72px;padding:16px 12px!important;font-size:32px;line-height:1.25;justify-content:flex-start;overflow-wrap:anywhere}
+    .kg-navigation .is-menu-open a[aria-current="page"]{background:var(--kg-section)}
+    .kg-navigation .is-menu-open .wp-block-navigation-item__content::after{left:12px;right:12px}
+}
+@media(max-width:360px){.kg-navigation .wp-block-navigation__responsive-container.is-menu-open{padding-inline:18px}}
 @media(max-width:360px){.kg-nav-inner{gap:8px}.kg-nav-inner .kg-header-logo{width:104px}.kg-header-logo .custom-logo-link{height:60px}.kg-nav-inner .kg-header-logo .custom-logo{width:104px;height:78px;margin-top:-6px}}
 .kg-legal.kg-imprint{max-width:960px!important}.kg-imprint h1{margin-bottom:48px}.kg-imprint-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px;row-gap:36px}.kg-imprint-section{margin-block:0!important;padding-top:24px;border-top:1px solid var(--kg-border);min-width:0}.kg-imprint-section:nth-child(n+3){grid-column:1/-1}.kg-imprint-section h2{font-size:30px;margin:0 0 18px}.kg-imprint-section p{max-width:70ch;margin:0 0 16px}.kg-imprint-section p:last-child{margin-bottom:0}.kg-imprint-section a{display:inline-block;padding-block:4px;text-underline-offset:4px}
 @media(max-width:760px){.kg-legal.kg-imprint{padding-block:42px 56px}.kg-imprint h1{font-size:46px;margin-bottom:32px}.kg-imprint-grid{grid-template-columns:minmax(0,1fr);gap:28px}.kg-imprint-section:nth-child(n+3){grid-column:auto}.kg-imprint-section h2{font-size:29px}}

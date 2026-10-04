@@ -42,10 +42,29 @@ wp eval '
     $media = get_option("kastaniengold_seed_media");
     if (count($media) !== 9) { WP_CLI::error("Image import missing"); }
     foreach ($media as $id) { if (!is_file(get_attached_file($id)) || fileowner(get_attached_file($id)) !== 33) { WP_CLI::error("Image file missing or not owned by the webserver"); } }
-    foreach (["kastanienhonig", "bluetenhonig", "honigduo", "geschenkbox"] as $slug) { $p = wc_get_product(wc_get_product_id_by_sku("KG-V5-".$slug)); if (!$p || $p->is_purchasable()) { WP_CLI::error("Missing product or public sale accidentally enabled"); } }
+    foreach (["kastanienhonig", "bluetenhonig", "honigduo", "geschenkbox"] as $slug) { $p = wc_get_product(wc_get_product_id_by_sku("KG-V5-".$slug)); if (!$p || !$p->is_in_stock()) { WP_CLI::error("Missing product or requested opening stock"); } }
+    foreach (["kastanienhonig", "bluetenhonig"] as $slug) { $p=wc_get_product(wc_get_product_id_by_sku("KG-V5-".$slug)); if (!$p->managing_stock() || $p->get_stock_quantity() !== 50 || $p->backorders_allowed()) { WP_CLI::error("Expected 50 jars per variety, without backorders"); } }
+    foreach (["honigduo", "geschenkbox"] as $slug) { $p=wc_get_product(wc_get_product_id_by_sku("KG-V5-".$slug)); if ($p->managing_stock() || count(\Kastaniengold\Core\Bundles::components($p)) !== 2) { WP_CLI::error("Shared set inventory missing"); } }
+    foreach (["kastanienhonig"=>8, "bluetenhonig"=>8, "honigduo"=>16] as $slug=>$price) {
+        $p=wc_get_product(wc_get_product_id_by_sku("KG-V5-".$slug));
+        if ((float)$p->get_regular_price() !== (float)$price || (float)$p->get_price() / (float)$p->get_meta("_kastaniengold_net_kg") !== 16.0) { WP_CLI::error("Approved initial price or EUR 16/kg unit price missing: ".$slug); }
+    }
+    if ((float)wc_get_product(wc_get_product_id_by_sku("KG-V5-geschenkbox"))->get_regular_price() !== 25.0) { WP_CLI::error("Initial gift box price missing"); }
+    if (get_option("woocommerce_specific_ship_to_countries") !== \Kastaniengold\Core\Post_Shipping::countries()) { WP_CLI::error("EU delivery countries missing"); }
+    wc_load_cart();
+    WC()->cart->add_to_cart(wc_get_product_id_by_sku("KG-V5-kastanienhonig"), 1);
+    foreach (["AT"=>5.21,"DE"=>12.62,"FR"=>16.54] as $country=>$cost) {
+        WC()->customer->set_shipping_country($country);
+        WC()->customer->set_shipping_postcode($country === "AT" ? "8455" : ($country === "DE" ? "10115" : "75001"));
+        WC()->customer->set_calculated_shipping(true);
+        WC()->cart->calculate_totals();
+        if (abs((float)WC()->cart->get_shipping_total() - $cost) > 0.001 || abs((float)WC()->cart->get_total("edit") - 8 - $cost) > 0.001) { WP_CLI::error("Native shipping/total mismatch for ".$country); }
+    }
+    WC()->cart->empty_cart();
     if (is_plugin_active("woocommerce-payments/woocommerce-payments.php") || is_plugin_active("woocommerce-paypal-payments/woocommerce-paypal-payments.php")) { WP_CLI::error("Payment activation unexpected"); }
-    WP_CLI::success("Fresh database automatically configured, images and gift checkout present, HPOS enabled, no real sales enabled.");
+    WP_CLI::success("Fresh database configured with approved prices, 50 jars per variety, shared sets and HPOS; payment gateways remain inactive.");
 '
+"${compose[@]}" exec -T wordpress wp --allow-root --path=/var/www/html eval-file /dev/stdin < tools/verify-post-shipping.php
 # The earlier deployed bootstrap enabled HPOS before creating its tables. An
 # empty missing order table is repaired additively, without reimporting content.
 wp eval 'global $wpdb; if (wc_orders_count("pending") || wc_orders_count("processing")) { WP_CLI::error("Unexpected orders in isolated fresh fixture"); } $wpdb->query("DROP TABLE `".$wpdb->prefix."wc_orders`");'
@@ -53,13 +72,16 @@ wp eval 'global $wpdb; if (wc_orders_count("pending") || wc_orders_count("proces
 wp eval 'global $wpdb; if (!in_array($wpdb->prefix."wc_orders", $wpdb->get_col("SHOW TABLES"), true)) { WP_CLI::error("Missing HPOS table not repaired"); } WP_CLI::success("Earlier incomplete HPOS schema repaired automatically.");'
 # Interrupted content setup resumes once; media/pages are not duplicated.
 before=$(wp eval 'echo count(get_option("kastaniengold_seed_media")).":".wp_count_posts("attachment")->inherit.":".wp_count_posts("product")->publish;')
+wp eval '$p=wc_get_product(wc_get_product_id_by_sku("KG-V5-bluetenhonig")); $p->set_regular_price("9.25"); $p->set_stock_quantity(43); $p->save();'
 wp eval 'global $wpdb; $wpdb->update($wpdb->prefix."kg_deploy_bootstrap", ["state"=>"pending"], ["id"=>1]);'
 "${compose[@]}" up -d --force-recreate --renew-anon-volumes --wait --wait-timeout 180 wordpress
 after=$(wp eval 'echo count(get_option("kastaniengold_seed_media")).":".wp_count_posts("attachment")->inherit.":".wp_count_posts("product")->publish;')
 [[ "$before" == "$after" ]]
+wp eval '$p=wc_get_product(wc_get_product_id_by_sku("KG-V5-bluetenhonig")); if ($p->get_regular_price() !== "9.25" || $p->get_stock_quantity() !== 43) { WP_CLI::error("Resumed bootstrap replaced backend price/stock"); } WP_CLI::success("Resumed bootstrap preserves backend prices and stock.");'
 wp eval '
     $pages=get_option("kastaniengold_seed_pages"); wp_update_post(["ID"=>$pages["geschichte"],"post_content"=>"Backend edit preserved"]);
     $p=wc_get_product(wc_get_product_id_by_sku("KG-V5-kastanienhonig")); $p->set_regular_price("17.23"); $p->set_stock_quantity(7); $p->save();
+    foreach (WC_Shipping_Zones::get_zones() as $zone) { foreach ($zone["shipping_methods"] as $method) { $settings=get_option("woocommerce_kastaniengold_post_".$method->instance_id."_settings"); $settings["pm45"]="19.99"; update_option("woocommerce_kastaniengold_post_".$method->instance_id."_settings",$settings); } }
     update_option("timezone_string","UTC");
     $order=wc_create_order(); $order->update_meta_data("_kg_test_preservation","preserve"); $order->save(); update_option("kg_deploy_test_order",$order->get_id());
 '
@@ -69,6 +91,8 @@ wp eval '
 wp eval '
     $pages=get_option("kastaniengold_seed_pages"); $p=wc_get_product(wc_get_product_id_by_sku("KG-V5-kastanienhonig")); $order=wc_get_order(get_option("kg_deploy_test_order"));
     if (get_post($pages["geschichte"])->post_content !== "Backend edit preserved" || $p->get_price() !== "17.23" || $p->get_stock_quantity() !== 7 || get_option("timezone_string") !== "UTC" || !$order || $order->get_meta("_kg_test_preservation") !== "preserve") { WP_CLI::error("Redeploy modified merchant data"); }
+    $zones=WC_Shipping_Zones::get_zones(); if (count($zones) !== 3) { WP_CLI::error("Redeploy added shipping zones"); }
+    foreach ($zones as $zone) { foreach ($zone["shipping_methods"] as $method) { if (get_option("woocommerce_kastaniengold_post_".$method->instance_id."_settings")["pm45"] !== "19.99") { WP_CLI::error("Redeploy replaced shipping price"); } } }
     WP_CLI::success("Redeploy preserves backend edits, price, stock, settings and HPOS order.");
 '
 if "${compose[@]}" run --rm -T -e WORDPRESS_TABLE_PREFIX=wrong_ wordpress >/tmp/"$project"-wrong-prefix.log 2>&1; then

@@ -6,7 +6,7 @@ $assert = static function ( $condition, $message ) { if ( ! $condition ) { WP_CL
 
 $assert( is_plugin_active( 'woocommerce-payments/woocommerce-payments.php' ), 'WooPayments plugin active' );
 $assert( is_plugin_active( 'woocommerce-paypal-payments/woocommerce-paypal-payments.php' ), 'official PayPal Payments plugin active' );
-$assert( array( 'AT', 'DE' ) === array_values( get_option( 'woocommerce_specific_ship_to_countries' ) ), 'shipping countries restricted to AT and DE' );
+$assert( ! array_diff( array( 'AT', 'DE' ), get_option( 'woocommerce_specific_ship_to_countries' ) ) && ! array_diff( get_option( 'woocommerce_specific_ship_to_countries' ), \Kastaniengold\Core\Post_Shipping::countries() ), 'configured EU shipping countries preserve merchant settings' );
 $countries = array();
 foreach ( WC_Shipping_Zones::get_zones() as $zone ) { foreach ( $zone['zone_locations'] as $location ) { if ( 'country' === $location->type ) { $countries[] = $location->code; } } }
 $assert( in_array( 'AT', $countries, true ) && in_array( 'DE', $countries, true ), 'native WooCommerce zones cover AT and DE' );

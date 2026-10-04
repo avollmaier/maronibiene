@@ -31,6 +31,8 @@ function fixture(action) {
         for (const [field, value] of Object.entries({ first_name: 'Alex', last_name: 'Testkäufer', address_1: 'Teststraße 2', postcode: '10115', city: 'Berlin' })) await page.locator(`#billing-${field}`).fill(value);
         await expect(page.locator('#kg-checkout-message')).toHaveValue('Danke fürs Helfen! 🌰');
         await expect(page.getByText('Lokale Test-Vorkasse (keine Zahlung)', { exact: true })).toBeVisible();
+        const quote = await page.evaluate(async () => (await (await fetch('/wp-json/wc/store/v1/cart')).json()).totals);
+        const expectedTotal = (Number(quote.total_price) / 10 ** quote.currency_minor_unit).toFixed(2);
         await page.getByRole('button', { name: 'Zahlungspflichtig bestellen', exact: true }).click();
         await expect(page).toHaveURL(/order-received/, { timeout: 30000 });
         await expect(page.locator('.kg-order-confirmation')).toBeVisible();
@@ -46,7 +48,7 @@ function fixture(action) {
         const first = fixture('inspect');
         assert.equal(first.orders.length, 1);
         const order = first.orders[0];
-        for (const [key, value] of Object.entries({ status: 'on-hold', paid: false, payment_method: 'bacs', total: '58.50', billing_country: 'DE', shipping_country: 'AT', billing_name: 'Alex', shipping_name: 'Nina', legal_snapshot: true, hpos: true })) assert.equal(order[key], value, key);
+        for (const [key, value] of Object.entries({ status: 'on-hold', paid: false, payment_method: 'bacs', total: expectedTotal, billing_country: 'DE', shipping_country: 'AT', billing_name: 'Alex', shipping_name: 'Nina', legal_snapshot: true, hpos: true })) assert.equal(order[key], value, key);
         for (const [key, value] of Object.entries({ mode: 'friend', card: true, message: 'Danke fürs Helfen! 🌰', sender: 'Alex' })) assert.equal(order.gift[key], value, key);
         assert.deepEqual(first.stock, [5, 5]);
         await page.reload();

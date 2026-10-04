@@ -68,7 +68,6 @@ Invoke-Compose @('run', '--rm', '-T', 'cli', 'language', 'plugin', 'install', 'w
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/configure-local.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/seed-site.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/seed-commerce.php')
-Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/seed-approved-stock.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/refactor-content.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/refine-copy.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/refine-navigation.php')
