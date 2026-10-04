@@ -99,7 +99,7 @@ Vor Löschung laufende Vorgänge und Aufbewahrungspflichten prüfen. Bei einer A
 
 ### Elektronischer Widerruf
 
-Der hervorgehobene Footer-Link „Vertrag widerrufen“ öffnet das Formular ohne Anmeldung. Endgültiges Absenden erfolgt mit „Widerruf bestätigen“. Auch Teilwiderrufe und eine Vertragsbeschreibung statt Bestellnummer sind möglich. Eine erfolgreiche automatische Bestellzuordnung ist keine Voraussetzung für den Eingang.
+Der Footer-Link „Vertrag widerrufen“ steht als schlichter Service-Link statt als hervorgehobener Kaufbutton und öffnet das Formular ohne Anmeldung. Endgültiges Absenden erfolgt mit „Widerruf bestätigen“. Auch Teilwiderrufe und eine Vertragsbeschreibung statt Bestellnummer sind möglich. Eine erfolgreiche automatische Bestellzuordnung ist keine Voraussetzung für den Eingang.
 
 Unter „Rücktrittserklärungen“ sehen Administratoren den gespeicherten Klartext, Eingangs-ID/-zeit und Mailstatus. Eine Erklärung verändert keinen WooCommerce-Zahlungs- oder Bestellstatus; Prüfung und Erstattung erfolgen über WooCommerce. Bei Mailfehler bleibt die Erklärung erhalten, die Seite weist auf den fehlgeschlagenen Versand hin. Die gespeicherte Kopie muss dann durch den Betreiber nachgesendet werden. Die vollständige lokale Belehrung samt gesetzlichem Musterformular verwendet die bestätigte Retourenadresse und Käufer-Kostentragung. Beim Checkout werden diese Texte und Versandinformationen unveränderlich in HPOS gespeichert und vollständig in Kundenmails eingebunden. Quellen und offene fachliche Prüfungen: [Rechtstextprüfung](docs/legal-review.md). SMTP-Zustellung, endgültige Texte und Aufbewahrungsprozess bleiben vor öffentlicher Freigabe erforderlich.
 
