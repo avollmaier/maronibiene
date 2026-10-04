@@ -1,6 +1,6 @@
 <?php
 /** Shared about intro; remove the two explicitly rejected lower sections. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected about-page target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected about-page target.' ); }
 require_once __DIR__ . '/site-content.php';
 $pages = get_option( 'kastaniengold_seed_pages', array() );
 $page = isset( $pages['geschichte'] ) ? get_post( $pages['geschichte'] ) : null;

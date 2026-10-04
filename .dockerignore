@@ -9,4 +9,12 @@
 !deploy/
 !deploy/railway-health.php
 !deploy/kastaniengold-entrypoint.sh
+!deploy/bootstrap.php
+!deploy/bootstrap-content.php
+!tools/
+!tools/*.php
+!tools/english-translations.json
+!project-files/
+!project-files/assets/
+!project-files/assets/**
 !Dockerfile

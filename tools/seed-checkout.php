@@ -1,6 +1,6 @@
 <?php
 /** Add our native blocks without replacing merchants' page content. Local only. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) {
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) {
     WP_CLI::error( 'Unexpected target. Checkout seed refused.' );
 }
 $box = wc_get_product( wc_get_product_id_by_sku( 'KG-V5-geschenkbox' ) );

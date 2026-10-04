@@ -1,6 +1,6 @@
 <?php
 /** Reversible local layout migration; all current backend wording is preserved. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected imprint target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected imprint target.' ); }
 require_once __DIR__ . '/legal-layout.php';
 $page = get_page_by_path( 'impressum', OBJECT, 'page' );
 if ( ! $page ) { WP_CLI::error( 'Imprint page missing.' ); }

@@ -1,6 +1,6 @@
 <?php
 /** Local legal-page drafts based on supplied operator facts; professional review remains required. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected target.' ); }
 
 require_once __DIR__ . '/legal-layout.php';
 function kg_legal_blocks( string $html, bool $imprint = false ): string { $classes = 'kg-wrap kg-legal kg-section' . ( $imprint ? ' kg-imprint' : '' ); return '<!-- wp:group {"className":"' . $classes . '","layout":{"type":"default"}} --><div class="wp-block-group ' . $classes . '">' . ( $imprint ? kg_imprint_sections( $html ) : $html ) . '</div><!-- /wp:group -->'; }

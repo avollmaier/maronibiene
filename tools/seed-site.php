@@ -1,6 +1,6 @@
 <?php
 /** Repeatable local-only import. Existing content, products and media are preserved. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) ) {
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) ) ) {
     WP_CLI::error( 'Unexpected target environment/database/site.' );
 }
 if ( ! class_exists( 'WooCommerce' ) ) { WP_CLI::error( 'WooCommerce is required.' ); }
@@ -22,7 +22,7 @@ $media = get_option( 'kastaniengold_seed_media', array() );
 foreach ( array( 'logo-original.png', 'honigduo-produkt.png', 'geschenkbox-produkt.png', 'kastanienhonig-produkt.png', 'bluetenhonig-produkt.png', 'kastanien.png', 'alois.jpg', 'nina.jpg', 'bienenwabe.jpg' ) as $file ) {
     $key = pathinfo( $file, PATHINFO_FILENAME );
     if ( isset( $media[ $key ] ) && get_post( $media[ $key ] ) ) { continue; }
-    $source = '/project/design/assets/' . $file;
+    $source = ( defined( 'KASTANIENGOLD_SEED_ASSETS' ) ? KASTANIENGOLD_SEED_ASSETS : '/project/design/assets' ) . '/' . $file;
     $temp = wp_tempnam( $file );
     if ( ! copy( $source, $temp ) ) { WP_CLI::error( 'Image source unavailable: ' . $file ); }
     $name = $file;

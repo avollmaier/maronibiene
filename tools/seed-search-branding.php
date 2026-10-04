@@ -1,6 +1,6 @@
 <?php
 /** Local-only native site icon and editable SEO plugin configuration. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected target.' ); }
 if ( ! is_plugin_active( 'autodescription/autodescription.php' ) ) { WP_CLI::error( 'The SEO Framework required.' ); }
 if ( ! function_exists( 'wc_get_page_id' ) ) { WP_CLI::error( 'WooCommerce required.' ); }
 require_once ABSPATH . 'wp-admin/includes/image.php';

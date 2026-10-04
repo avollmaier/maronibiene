@@ -10,14 +10,14 @@ trap cleanup EXIT
 for scenario in clean conflicting-mpm; do
     if [[ "$scenario" == conflicting-mpm ]]; then
         # Reproduce the reported AH00534 without touching a running shop.
-        container_id=$(docker run -d --entrypoint sh "$image" -ec '
+        container_id=$(docker run -d -e KG_AUTO_SETUP=0 --entrypoint sh "$image" -ec '
             ln -s ../mods-available/mpm_event.load /etc/apache2/mods-enabled/mpm_event.load
             if apache2ctl -t >/tmp/apache-conflict.txt 2>&1; then exit 41; fi
             grep -q "More than one MPM loaded" /tmp/apache-conflict.txt
             exec /usr/local/bin/kastaniengold-entrypoint apache2-foreground
         ')
     else
-        container_id=$(docker run -d "$image")
+        container_id=$(docker run -d -e KG_AUTO_SETUP=0 "$image")
     fi
     ready=false
     for attempt in {1..30}; do

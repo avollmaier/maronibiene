@@ -1,6 +1,6 @@
 <?php
 /** Replace only known filename-based media labels; retain authored backend descriptions. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected media target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected media target.' ); }
 require_once __DIR__ . '/media-labels.php';
 $media = get_option( 'kastaniengold_seed_media', array() );
 $updated = 0;

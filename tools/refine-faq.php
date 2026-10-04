@@ -1,6 +1,6 @@
 <?php
 /** Known FAQ revision only; preserve backend edits, revisions and translations. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected FAQ target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected FAQ target.' ); }
 require_once __DIR__ . '/site-content.php';
 $pages = get_option( 'kastaniengold_seed_pages', array() );
 $page = isset( $pages['honig'] ) ? get_post( $pages['honig'] ) : null;

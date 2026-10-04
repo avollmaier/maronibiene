@@ -1,6 +1,6 @@
 <?php
 /** Native editable SEO fields, exact known revisions only. No indexing/publication. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected SEO target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected SEO target.' ); }
 $copy = array(
     'geschichte' => array( 'Über Kastaniengold: Bienen und Edelkastanien', 'Seit 2026 betreuen wir gemeinsam Bienen in der Südsteiermark. Wie wir unsere Völker wesensgemäß halten und wo die Edelkastanien dazugehören.' ),
     'impressum' => array( 'Impressum', 'Betreiber und Kontakt von Kastaniengold in der Südsteiermark: Anschrift, Telefon und E-Mail-Adresse.' ),

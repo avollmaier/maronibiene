@@ -1,6 +1,6 @@
 <?php
 /** Remove only the exact old managed collecting shortcut; retain custom navigation. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) {
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) {
     WP_CLI::error( 'Unexpected navigation update target.' );
 }
 $nav = get_post( (int) get_theme_mod( 'kastaniengold_navigation' ) );

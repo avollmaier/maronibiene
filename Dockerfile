@@ -1,3 +1,4 @@
+FROM docker.io/library/wordpress:cli-php8.3@sha256:36243da432a0f0a3b56dc3240ecee9b159108d71305e7c064d987a20a465bfde AS cli
 FROM docker.io/library/wordpress:7.1.2-php8.3-apache@sha256:4abf7a450ee477dde967584f8174d7e03221d224c4971a0c38d84e7254426e64
 
 RUN set -eux; \
@@ -27,6 +28,10 @@ COPY --chown=www-data:www-data wp-content/themes/kastaniengold /usr/src/wordpres
 COPY --chown=www-data:www-data wp-content/plugins/kastaniengold-core /usr/src/wordpress/wp-content/plugins/kastaniengold-core
 COPY --chown=www-data:www-data deploy/railway-health.php /usr/src/wordpress/railway-health.php
 COPY --chmod=755 deploy/kastaniengold-entrypoint.sh /usr/local/bin/kastaniengold-entrypoint
+COPY --from=cli /usr/local/bin/wp /usr/local/bin/wp
+COPY deploy/bootstrap.php deploy/bootstrap-content.php /opt/kastaniengold/deploy/
+COPY tools /opt/kastaniengold/tools
+COPY project-files/assets /opt/kastaniengold/assets
 
 ENTRYPOINT ["/usr/local/bin/kastaniengold-entrypoint"]
 CMD ["apache2-foreground"]

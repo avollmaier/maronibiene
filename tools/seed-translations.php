@@ -1,6 +1,6 @@
 <?php
 /** Seed the verified TranslatePress dictionary API, not a parallel runtime translator. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected translation seed target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected translation seed target.' ); }
 if ( ! class_exists( 'TRP_Translate_Press' ) ) { WP_CLI::error( 'TranslatePress missing.' ); }
 $translations = json_decode( file_get_contents( __DIR__ . '/english-translations.json' ), true, 512, JSON_THROW_ON_ERROR );
 $query = TRP_Translate_Press::get_trp_instance()->get_component( 'query' );
