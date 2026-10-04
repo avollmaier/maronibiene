@@ -26,6 +26,10 @@ RUN set -eux; \
 COPY --chown=www-data:www-data wp-content/themes/kastaniengold /usr/src/wordpress/wp-content/themes/kastaniengold
 COPY --chown=www-data:www-data wp-content/plugins/kastaniengold-core /usr/src/wordpress/wp-content/plugins/kastaniengold-core
 COPY --chown=www-data:www-data deploy/railway-health.php /usr/src/wordpress/railway-health.php
+COPY --chmod=755 deploy/kastaniengold-entrypoint.sh /usr/local/bin/kastaniengold-entrypoint
+
+ENTRYPOINT ["/usr/local/bin/kastaniengold-entrypoint"]
+CMD ["apache2-foreground"]
 
 ENV WORDPRESS_CONFIG_EXTRA="define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'production'); define('DISALLOW_FILE_EDIT', true); define('FORCE_SSL_ADMIN', true); if (isset(\$_SERVER['HTTP_X_FORWARDED_PROTO']) && \$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { \$_SERVER['HTTPS']='on'; }"
 

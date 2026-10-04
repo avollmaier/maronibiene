@@ -8,4 +8,5 @@
 !wp-content/plugins/kastaniengold-core/**
 !deploy/
 !deploy/railway-health.php
+!deploy/kastaniengold-entrypoint.sh
 !Dockerfile

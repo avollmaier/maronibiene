@@ -82,6 +82,8 @@ jobs:
           unzip -t .local/dist/kastaniengold-core.zip
       - name: Build Railway image
         run: docker build --pull -t kastaniengold:${{ github.sha }} .
+      - name: Verify Apache startup and conflicting MPM recovery
+        run: bash tools/verify-image-apache.sh kastaniengold:${{ github.sha }}
       - name: Verify image contents and PHP syntax
         run: |
           docker run --rm --entrypoint sh kastaniengold:${{ github.sha }} -ec '

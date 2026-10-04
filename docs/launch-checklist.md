@@ -1,6 +1,6 @@
 # Offene Angaben und Freischaltung
 
-Entwicklungsstand: lokaler Shop mit V5-Hauptseiten, Produktansichten, gemeinsamem Glasbestand, Geschenk-Checkout, HPOS, Packansicht, Terminbuchung, elektronischem Widerruf und Datenschutzwerkzeugen. Aktueller Stand Theme 0.4.16/Core 0.5.9: gemeinsame Navigation, dezente Bewegung, TranslatePress 3.3.7, Live-Warenkorbmarke, reduzierter Footer, einheitliches Impressum und überarbeitete FAQ. Die zwei zuletzt beanstandeten Über-uns-Blöcke sind entfernt. Vollständige Suite mit **119 Browserprüfungen** bestanden, siehe Prüfchronik. Je 49 Gläser als Eröffnungsbestand übernommen. Anbieter-Onboarding, fachliche Angaben und öffentliche Freischaltung bleiben offen. Technische Kaufsperre auf ausdrücklichen Wunsch entfernt.
+Entwicklungsstand: lokaler Shop mit V5-Hauptseiten, Produktansichten, gemeinsamem Glasbestand, Geschenk-Checkout, HPOS, Packansicht, Terminbuchung, elektronischem Widerruf und Datenschutzwerkzeugen. Aktueller Stand Theme 0.4.16/Core 0.5.10: gemeinsame Navigation, dezente Bewegung, TranslatePress 3.3.7, Live-Warenkorbmarke, reduzierter Footer, einheitliches Impressum, überarbeitete FAQ und englische Browser-/Social-Metadaten. Die zwei zuletzt beanstandeten Über-uns-Blöcke sind entfernt. Vollständige Suite mit **121 Browserprüfungen** laut Abschlussmarker bestanden, siehe Prüfchronik. Apache-MPM-Startabsicherung zusätzlich isoliert geprüft; tatsächliches Railway-Redeploy bleibt offen. Je 49 Gläser als Eröffnungsbestand übernommen. Anbieter-Onboarding, fachliche Angaben und öffentliche Freischaltung bleiben offen. Technische Kaufsperre auf ausdrücklichen Wunsch entfernt.
 
 - [ ] Sorten, Geschmack, Herkunft, Füllmengen, reale Verpackung und Erntemengen bestätigen.
 - [ ] Produktpreise, Steuerbehandlung, Grundpreise und Versandkosten kalkulieren.
@@ -25,7 +25,10 @@ Entwicklungsstand: lokaler Shop mit V5-Hauptseiten, Produktansichten, gemeinsame
 - [ ] Getrennte Rechnungsadresse im Freund-Modus zusätzlich mit Tastatur und angemeldetem Kunden prüfen; komfortable automatische Trennung nur mit dokumentierter API.
 - [x] V5-Seiten, Produkte, Warenkorb und Checkout bei 320, 390, 768 und 1440 px automatisiert auf Bilder, Überläufe, JavaScript-Fehler und definierte WCAG-Regeln prüfen; aktuelle Screenshots visuell kontrollieren.
 - [x] Deutsch-/English-Sprachwechsel, native Geschenk-/Warenkorbdaten, übersetzte FAQ und aktuelle Bildbeschreibungen lokal prüfen.
-- [ ] Englische SEO-/Browser-Titel und vollständige sprachbezogene SEO-Ausgabe abschließend integrieren und prüfen.
+- [x] Englische Browser-/Social-Titel und Beschreibungen sowie Canonical-/Sprachverweise lokal integrieren und prüfen (Core 0.5.10).
+- [ ] Englische WebSite-/Produktbeschreibungen in JSON-LD und vollständige mehrsprachige Sitemap-Ausgabe integrieren/abnehmen.
+- [x] Apache-Start im Deployment-Image absichern; gemeldeten MPM-Konflikt lokal reproduzieren und Behebung per PHP-Healthcheck prüfen.
+- [ ] Neues Image auf Railway übernehmen und dort Start/Healthcheck/Betrieb prüfen; lokaler Container-Test ersetzt das nicht.
 - [ ] Tastatur, Fokus, Vergrößerung, Kontrast und gezielten Screenreader-Test durchführen.
 - [x] Sprunglink und Mobilmenü mit reiner Tastatur sowie doppelte Textgröße auf den vier Haupt-/Geschenkseiten bei 320/390/1440 px automatisiert prüfen. Dies ersetzt nicht die übrige manuelle Zugänglichkeitsabnahme.
 - [ ] Wiederherstellung auf Staging testen.

@@ -1,5 +1,11 @@
 # Abschlussabgleich mit Auftrag, AGENTS.md und V5
 
+## Fortsetzung · englische Metadaten und gemeldeter Apache-Startfehler
+
+Konkreter Fortschritt: englische Browser-/Social-Titel und Beschreibungen mit bestehenden Plugins integriert und überprüft, aktuelle Core-Version 0.5.10. Gefüllter Checkout hält Grußtexte aus Metadaten heraus. Vollständiger 121er-Lauf laut Abschlussmarker bestanden. Nachfolgend auf ausdrückliche Fehlermeldung des Betreibers Container-Start gegen konkurrierende MPMs abgesichert; gemeldeten Fehler in temporärem Container reproduziert und Behebung mit PHP-HTTP-Healthcheck nachgewiesen. Externes Railway-Image/Deployment nicht zugänglich und nicht als repariert behauptet.
+
+Neuer direkter Restbefund: allgemeine WebSite- und WooCommerce-Produktbeschreibung im JSON-LD bleiben englischen URLs zufolge deutsch. Die Internationalisierung ist daher noch nicht insgesamt abgeschlossen. [Aktueller Prüfstand](verification.md) hält Belege und Grenzen fest. Kein vollständiger Zielabschluss, keine Rückfragen und keine reale Zahlung.
+
 ## Fortgesetzter Abschlusscheck · 4. Oktober 2026, FAQ-/Inhaltsrevision
 
 Vorherige Zielrunde: **Fortschritt**, mit nativem Live-Warenkorbzählwerk, Sprachintegration, reduziertem Footer und einheitlichem Impressum. Aktuelle Anweisungen und Arbeitsstand erneut geprüft. Die früheren R3-/0.4.12-Nachweise sind historische Prüfstände, keine Beweise für jeden späteren Inhaltseingriff.

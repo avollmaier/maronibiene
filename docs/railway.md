@@ -12,6 +12,14 @@ Railway führt die lokale `compose.yaml` nicht als Produktionsstack aus. Die Ums
 6. Eine separate Railway-Staging-Domain erzeugen. Produktionsdomain ist `kastaniengold.at`; erst nach Abnahme verbinden und HTTPS abwarten. Keine lokale URL auf die Produktionsdomain umstellen.
 7. `WP_ENVIRONMENT_TYPE=staging` verwenden. Produktion erst nach vollständiger Staging-Abnahme auf `production` umstellen.
 
+## Apache-Start: `More than one MPM loaded`
+
+Dieser Fehler bedeutet, dass die Apache-Konfiguration mehrere MPMs aktiviert. Das Image verwendet mod_php mit `mpm_prefork`. Der eigene Startwrapper deaktiviert die konkurrierenden Paketmodule `mpm_event`/`mpm_worker`, aktiviert Prefork und prüft die Apache-Konfiguration vor dem Start. Danach läuft weiterhin der originale WordPress-Entrypoint; Initialisierung und Umgebungsvariablen bleiben erhalten. Benutzerdefinierte Apache-Konfigurationsdateien werden nicht pauschal überschrieben.
+
+`railway.json` legt den Startbefehl auf `/usr/local/bin/kastaniengold-entrypoint apache2-foreground` fest. Nach Übernahme dieser Änderung ist ein **neuer Build/Redeploy desselben Quellstands** erforderlich; ein Restart des alten Images enthält die Korrektur nicht. Root Directory muss das Verzeichnis mit `Dockerfile` und `railway.json` sein. Keine zusätzlichen Apache-Konfigurationen oder Volumes unter `/etc/apache2` einhängen. Ein weiterhin auftretender Konfigurationsfehler muss anhand der tatsächlichen Deployment-Konfiguration geprüft werden; lokale Tests belegen nicht, welches Image Railway bisher ausgeführt hat.
+
+Lokaler Regressionstest: `bash tools/verify-image-apache.sh kastaniengold-railway:test`. Er startet zwei eigene kurzlebige Container ohne Shopdatenbank: normal und mit absichtlich zusätzlich geladenem Event-MPM. Der zweite reproduziert zuerst die Fehlermeldung und prüft danach den regulären Startwrapper, genau ein aktives Prefork-Modul und den PHP-Healthcheck. Nur diese Testcontainer werden anschließend entfernt. CI führt denselben Test vor dem Image-Export aus.
+
 ## GitHub-Build und Freigabe
 
 `.github/workflows/build.yml` prüft jeden Push/PR und baut nach erfolgreichen Tests Theme-/Plugin-ZIPs und das vollständige Docker-Image als GitHub-Artefakt. Das Image enthält WordPress 7.1.2/PHP 8.3, WooCommerce 11.1.2, WooPayments 11.1.0, WooCommerce PayPal Payments 4.1.3, The SEO Framework 5.1.4, Blocks Animation 3.2.7 sowie eigenen Code. WordPress de_AT und WooCommerce de_DE inklusive JavaScript-Übersetzungen sind im Image enthalten und bleiben bei Redeploy erhalten. Keine automatische Aktivierung oder Kontoverknüpfung der Zahlungsanbieter.

@@ -1,5 +1,17 @@
 # Tatsächlich ausgeführte Prüfungen
 
+## 4. Oktober 2026 · Apache-Startfehler und englische Metadaten
+
+Gemeldeter Deployment-Log: `AH00534: More than one MPM loaded`. Lokal gebautes unverändertes Image hatte genau ein Prefork-Modul und `Syntax OK`; der Fehler war dort zunächst nicht reproduzierbar. Neue Startabsicherung im eigenen Image deaktiviert Event/Worker, aktiviert Prefork und prüft die Konfiguration, bevor der originale WordPress-Entrypoint ausgeführt wird. Railway-Startbefehl in `railway.json` festgelegt, Docker-Kontext und CI ergänzt. Keine externe Railway-Konfiguration eingesehen oder verändert; nicht behauptet, der dort laufende Service sei bereits repariert.
+
+Neues Image `3b0f83b4056038cf0267b476c3eaf7a2eaf7864bea949ac3c1144cc716f50d8e` gebaut. `bash tools/verify-image-apache.sh` bestanden: normaler Start und absichtlich doppelt aktiviertes MPM. Der zweite Test reproduziert zunächst exakt die Fehlermeldung, danach korrigiert der reguläre Wrapper sie; beide PHP-Healthchecks antworten `ok`, genau ein Prefork-Modul geladen, Apache-Syntaxprüfung erfolgreich. Nur eigene kurzlebige Testcontainer entfernt, keine Shopdatenbank oder Volumes verändert. Der erste Testversuch verwendete irrtümlich den datenbankabhängigen Installer und erhielt HTTP 500; nicht als bestandener Starttest gezählt. Danach den eigenständigen vorhandenen PHP-Healthcheck verwendet. Shell- und Railway-JSON-Syntax geprüft.
+
+Vor dieser Deploymentänderung: Theme **0.4.16**, Core **0.5.10**, [englische Browser-/SEO-Metadaten](seo-language-2026-10-04.md) über vorhandene TSF-/TranslatePress-Filter integriert. Neue zwei gezielte Browserprüfungen bestanden. Gesamtsuite mit **121 Tests** gestartet; Prozess danach beendet, `.local/browser-results/.last-run.json` bestätigt `status: passed` und keine fehlgeschlagenen Tests. Terminal-Abschlusssummary nach der Kontextfortsetzung nicht mehr abrufbar; keine Laufzeit daraus behauptet. Keine Theme-/Core-Laufzeitänderung seit diesem Lauf, anschließend nur Container-Startabsicherung/CI/Dokumentation geändert.
+
+Eigene Theme-/Core-PHP-Dateien im SEO-Image und alle PHP-Tools syntaxgeprüft. Pluginprüfung bestätigt Core 0.5.10, native Cart/Checkout und HPOS; Anbieter weiter deaktiviert/unverbunden. 346 Wörterbucheinträge und neu kompilierte eigene Kataloge. Wiederholte SEO-Migration erfolgreich. ZIPs `.local/dist/seo-2026-10-04/` mit 31 Theme-/34 Core-Dateien bytegleich: Theme SHA256 `36ef3357895ca7bb95c56d2726c0bd0eea827b7afb4721d5839df0a3a41bae9b`, Core `8d5383eabd115f4792b8246eb16ec5d92da64f9b6ebfbfde4e670e74542f6914`. Diese ZIPs enthalten Theme/Core, nicht die spätere Apache-Startänderung im Dockerfile.
+
+Offen: tatsächliches Railway-Redeploy und dessen Betriebsabnahme, englische WebSite-/Produktbeschreibungen in JSON-LD, Sitemap-Abnahme sowie unveränderte fachliche, rechtliche, Zahlungs- und manuelle Zugänglichkeitsfreigaben. Kein Produktionsabschluss.
+
 ## 4. Oktober 2026 · Alle FAQ-Antworten und reduzierte Über-uns-Seite
 
 Theme **0.4.16**, Core **0.5.9**. Fachliche Änderungen gegenüber dem unmittelbar vorigen Stand: [FAQ-/Inhaltsrevision](faq-revision-2026-10-04.md).
