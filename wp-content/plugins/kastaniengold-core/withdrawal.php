@@ -57,20 +57,20 @@ function receive_withdrawal( array $data ) {
             return array( 'id' => $existing, 'sent' => 'sent' === $state, 'pending' => '' === $state );
         }
         if ( ! reserve_withdrawal_budget( withdrawal_budget_keys( $email ) ) ) { return new \WP_Error( 'kg_withdrawal_limited' ); }
-    $order = function_exists( 'wc_get_order' ) && ctype_digit( $order_number ) ? wc_get_order( (int) $order_number ) : false;
-    $matches = $order && hash_equals( strtolower( (string) $order->get_billing_email() ), strtolower( $email ) );
-    $received = time();
-    /* translators: 1: contract reference, 2: customer name. */
-    $id = wp_insert_post( array( 'post_type' => 'kg_withdrawal', 'post_status' => 'private', 'post_title' => sprintf( __( 'Bestellung %1$s · %2$s', 'kastaniengold-core' ), $order_number, $name ), 'meta_input' => array( 'kg_withdrawal_name' => $name, 'kg_withdrawal_email' => $email, 'kg_withdrawal_order_number' => $order_number, 'kg_withdrawal_message' => $message, 'kg_withdrawal_order_matched' => $matches ? 'yes' : 'no', 'kg_withdrawal_received_utc' => gmdate( 'Y-m-d\TH:i:s\Z', $received ) ) ), true );
-    if ( is_wp_error( $id ) || ! $id ) { return is_wp_error( $id ) ? $id : new \WP_Error( 'kg_withdrawal_storage' ); }
-    /* translators: 1: received date/time with UTC offset, 2: contract reference, 3: customer name, 4: email, 5: statement, 6: receipt ID. */
-    $copy = sprintf( __( "Rücktrittserklärung vom %1\$s\nBestellung: %2\$s\nName: %3\$s\nE-Mail: %4\$s\n\n%5\$s\n\nEingangs-ID: %6\$d", 'kastaniengold-core' ), wp_date( 'd.m.Y H:i:s P', $received ), $order_number, $name, $email, $message, $id );
-    update_post_meta( $id, 'kg_withdrawal_receipt_copy', $copy );
-    if ( ! set_transient( $replay_key, $id, DAY_IN_SECONDS ) ) {
-        // Fail closed: retain the legal receipt, but do not dispatch unbounded mail.
-        update_post_meta( $id, 'kg_withdrawal_customer_mail', 'failed' );
-        return array( 'id' => $id, 'sent' => false );
-    }
+        $order = function_exists( 'wc_get_order' ) && ctype_digit( $order_number ) ? wc_get_order( (int) $order_number ) : false;
+        $matches = $order && hash_equals( strtolower( (string) $order->get_billing_email() ), strtolower( $email ) );
+        $received = time();
+        /* translators: 1: contract reference, 2: customer name. */
+        $id = wp_insert_post( array( 'post_type' => 'kg_withdrawal', 'post_status' => 'private', 'post_title' => sprintf( __( 'Bestellung %1$s · %2$s', 'kastaniengold-core' ), $order_number, $name ), 'meta_input' => array( 'kg_withdrawal_name' => $name, 'kg_withdrawal_email' => $email, 'kg_withdrawal_order_number' => $order_number, 'kg_withdrawal_message' => $message, 'kg_withdrawal_order_matched' => $matches ? 'yes' : 'no', 'kg_withdrawal_received_utc' => gmdate( 'Y-m-d\TH:i:s\Z', $received ) ) ), true );
+        if ( is_wp_error( $id ) || ! $id ) { return is_wp_error( $id ) ? $id : new \WP_Error( 'kg_withdrawal_storage' ); }
+        /* translators: 1: received date/time with UTC offset, 2: contract reference, 3: customer name, 4: email, 5: statement, 6: receipt ID. */
+        $copy = sprintf( __( "Rücktrittserklärung vom %1\$s\nBestellung: %2\$s\nName: %3\$s\nE-Mail: %4\$s\n\n%5\$s\n\nEingangs-ID: %6\$d", 'kastaniengold-core' ), wp_date( 'd.m.Y H:i:s P', $received ), $order_number, $name, $email, $message, $id );
+        update_post_meta( $id, 'kg_withdrawal_receipt_copy', $copy );
+        if ( ! set_transient( $replay_key, $id, DAY_IN_SECONDS ) ) {
+            // Fail closed: retain the legal receipt, but do not dispatch unbounded mail.
+            update_post_meta( $id, 'kg_withdrawal_customer_mail', 'failed' );
+            return array( 'id' => $id, 'sent' => false );
+        }
     } finally { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); }
     // SMTP is outside the admission lock; counters and receipt already exist.
     $sent = wp_mail( $email, __( 'Eingangsbestätigung deiner Rücktrittserklärung', 'kastaniengold-core' ), $copy );

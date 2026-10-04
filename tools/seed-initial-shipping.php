@@ -11,6 +11,9 @@ if ( WC_Shipping_Zones::get_zones() || WC_Shipping_Zones::get_zone( 0 )->get_shi
     update_option( 'kastaniengold_initial_shipping_seeded', 'existing-preserved', false );
     return;
 }
+// All zones and the completion marker commit together, so a interrupted setup
+// can safely retry without mistaking half-created zones for merchant settings.
+wc_transaction_query( 'start' );
 $rates = require __DIR__ . '/initial-shipping.php';
 if ( ! get_option( 'woocommerce_kastaniengold_post_settings' ) ) { update_option( 'woocommerce_kastaniengold_post_settings', \Kastaniengold\Core\Post_Shipping::defaults(), false ); }
 foreach ( $rates as $group => $rate ) {
@@ -31,4 +34,5 @@ foreach ( $rates as $group => $rate ) {
 update_option( 'woocommerce_ship_to_countries', 'specific' );
 update_option( 'woocommerce_specific_ship_to_countries', \Kastaniengold\Core\Post_Shipping::countries() );
 update_option( 'kastaniengold_initial_shipping_seeded', 'post-pm45-2026-10-04', false );
+wc_transaction_query( 'commit' );
 WP_CLI::success( 'Initial Post-based EU parcel tiers configured; no postage purchased.' );

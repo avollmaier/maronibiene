@@ -4,6 +4,10 @@ const { randomBytes } = require('node:crypto');
 function fixture(action, reference) {
     return JSON.parse(execFileSync('docker', ['compose', 'run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/withdrawal-test-fixture.php', action, reference], { encoding: 'utf8' }).trim());
 }
+test.describe.configure({ mode: 'serial' });
+test.beforeAll(() => fixture('reset-budgets', ''));
+test.afterAll(() => fixture('reset-budgets', ''));
+
 test('Guest withdrawal: nonce, actual HTTP submission, private receipt and local mail', async ({ page, request }) => {
     test.setTimeout(90000);
     const reference = 'KG-HTTP-' + randomBytes(10).toString('hex');
