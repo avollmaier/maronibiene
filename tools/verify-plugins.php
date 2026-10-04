@@ -10,7 +10,7 @@ $expected = array(
     'woocommerce-paypal-payments/woocommerce-paypal-payments.php' => '4.1.3',
     'autodescription/autodescription.php' => '5.1.4',
     'blocks-animation/blocks-animation.php' => '3.2.7',
-    'kastaniengold-core/kastaniengold-core.php' => '0.5.10',
+    'kastaniengold-core/kastaniengold-core.php' => '0.5.12',
     'translatepress-multilingual/index.php' => '3.3.7',
 );
 $report = array();

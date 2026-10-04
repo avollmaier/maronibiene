@@ -30,6 +30,10 @@ test('English browser and social metadata use translated native SEO fields and m
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'http://localhost:8080/en' + path);
         await expect(page.locator('link[hreflang="en-US"]')).toHaveAttribute('href', 'http://localhost:8080/en' + path);
         await expect(page.locator('link[hreflang="de-AT"]')).toHaveAttribute('href', 'http://localhost:8080' + path);
+        const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+        const websites = schemas.flatMap(text => JSON.parse(text)['@graph'] || []).filter(node => node['@type'] === 'WebSite');
+        expect(websites, path).toHaveLength(1);
+        expect(websites[0].description).toBe('Honey and sweet chestnuts from southern Styria');
         // This remains a local, non-indexable shop, not a public SEO launch.
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     }
@@ -37,6 +41,28 @@ test('English browser and social metadata use translated native SEO fields and m
     await expect(page).toHaveTitle('Honig aus der Südsteiermark - Kastaniengold');
     await page.goto('/geschichte/');
     await expect(page).toHaveTitle('Über Kastaniengold: Bienen und Edelkastanien - Kastaniengold');
+});
+
+test('Native product JSON-LD translates descriptions without changing prices, availability or German source text', async ({ page }) => {
+    test.setTimeout(90000);
+    for (const path of routes.map(route => route[0]).filter(path => path.startsWith('/product/'))) {
+        const read = async prefix => {
+            await page.goto(prefix + path);
+            const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+            const products = schemas.flatMap(text => JSON.parse(text)['@graph'] || []).filter(node => node['@type'] === 'Product');
+            expect(products, prefix + path).toHaveLength(1);
+            const product = products[0];
+            return { product, metadata: await page.locator('meta[name="description"]').getAttribute('content') };
+        };
+        const german = await read('');
+        const english = await read('/en');
+        expect(english.product.description, path).toBe(english.metadata);
+        expect(english.product.description).not.toBe(german.product.description);
+        expect(english.product.sku).toBe(german.product.sku);
+        const amounts = product => product.offers.map(offer => ({ price: offer.price, currency: offer.priceCurrency, availability: offer.availability, specification: offer.priceSpecification }));
+        expect(amounts(english.product)).toEqual(amounts(german.product));
+        expect((await read('')).product.description).toBe(german.product.description);
+    }
 });
 
 test('Filled English checkout has translated metadata without reflecting private greeting-card text', async ({ page }) => {

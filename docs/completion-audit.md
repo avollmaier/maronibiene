@@ -1,5 +1,15 @@
 # Abschlussabgleich mit Auftrag, AGENTS.md und V5
 
+## Fortsetzung · externe CI-Assertionen
+
+Die aktuelle 122er-Suite für 0.4.16/0.5.11 ist vollständig bestanden und per JSON belegt. Anschließend lieferte der Betreiber konkrete Fehler aus einer frischen GitHub-Umgebung. Sie haben Vorrang vor der Annahme, ein lokaler grüner Lauf belege jeden Erstaufbau. Externen Emoji-Fallback, regionale HTML-Kennung und hart angenommenes Editor-i18n-Label in 0.4.17/0.5.12 korrigiert. Elf betroffene Tests und ein neuer native-Ersteinstiegsfall lokal bestanden. Kein externer grüner Lauf behauptet; GitHub-Workflow-Liste über verfügbare Verbindung nicht zugänglich (404). Kein Retry als Ersatz für Korrekturen und keine Netzwerkassertion entfernt. Details in der Prüfchronik.
+
+## Fortsetzung · strukturierte Beschreibungen
+
+Vorige Runde: tatsächlicher Fortschritt durch Apache-Startabsicherung. Den anschließend offen festgehaltenen JSON-LD-Befund jetzt in Core 0.5.11 korrigiert. Regressionstest vor der Korrektur fehlgeschlagen, anschließend **7/7** gezielte Sprach-/Commerce-/Cookieprüfungen bestanden. Allgemeine Website-Beschreibung auf zwölf englischen URLs und Beschreibungen aller vier Produkte geprüft; Preise, Währung, Angebotsdaten und Verfügbarkeit stimmen mit deutschen Ausgaben überein. Keine Backend-Texte überschrieben, keine Rezensionen erfunden, kein neuer Generator. Image neu gebaut und beide MPM-Startfälle erneut bestanden.
+
+Der letzte vollständige 121er-Lauf gehört zu Core 0.5.10; für die zwei zusätzlichen Beschreibungsfilter wurde die betroffene Oberfläche gezielt geprüft, kein vollständiger 122er-Lauf behauptet. Sitemap-/externe Suchmaschinenabnahme, tatsächliches Railway-Redeploy, Händlerverbindungen, fachliche/rechtliche Freigaben und manuelle Zugänglichkeitsabnahme bleiben offen. Kein Zielabschluss allein aufgrund der lokalen Tests.
+
 ## Fortsetzung · englische Metadaten und gemeldeter Apache-Startfehler
 
 Konkreter Fortschritt: englische Browser-/Social-Titel und Beschreibungen mit bestehenden Plugins integriert und überprüft, aktuelle Core-Version 0.5.10. Gefüllter Checkout hält Grußtexte aus Metadaten heraus. Vollständiger 121er-Lauf laut Abschlussmarker bestanden. Nachfolgend auf ausdrückliche Fehlermeldung des Betreibers Container-Start gegen konkurrierende MPMs abgesichert; gemeldeten Fehler in temporärem Container reproduziert und Behebung mit PHP-HTTP-Healthcheck nachgewiesen. Externes Railway-Image/Deployment nicht zugänglich und nicht als repariert behauptet.

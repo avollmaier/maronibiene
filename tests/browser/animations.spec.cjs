@@ -1,7 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 
-test('Animation settings are available on the selected native image in the real editor', async ({ page }) => {
+for (const firstUse of [false, true]) {
+test(`Animation settings are available on the selected native image in the real editor${firstUse ? ' with first-use guide' : ''}`, async ({ page }) => {
     const password = fs.readFileSync('.env', 'utf8').match(/^ADMIN_PASSWORD=(.+)$/m)[1].trim();
     await page.goto('/wp-login.php');
     await page.locator('#user_login').fill('kastaniengold-local');
@@ -10,6 +11,25 @@ test('Animation settings are available on the selected native image in the real 
     await page.goto('/wp-admin/edit.php?post_type=page');
     await page.getByRole('link', { name: 'Honig', exact: true }).first().click();
     await page.waitForFunction(() => window.wp?.data?.select('core/block-editor').getBlocks().length > 0);
+    if (firstUse) {
+        // Reproduce a fresh editor without changing the administrator's saved preferences.
+        await page.evaluate(async () => {
+            await wp.data.dispatch('core/preferences').setPersistenceLayer({
+                get: async () => ({ 'core/edit-post': { welcomeGuide: true } }),
+                set: () => {},
+            });
+        });
+    }
+    const labels = await page.evaluate(() => ({
+        settingsButton: wp.i18n._x('Settings', 'panel button label'),
+        settingsTab: wp.i18n.__('Settings'),
+        blockTab: wp.i18n.__('Block'),
+        welcome: wp.i18n.__('Welcome to the editor'),
+        close: wp.i18n.__('Close'),
+    }));
+    const welcome = page.getByRole('dialog', { name: labels.welcome, exact: true });
+    if (firstUse) await expect(welcome).toBeVisible();
+    if (await welcome.isVisible()) await welcome.getByRole('button', { name: labels.close, exact: true }).click();
     await page.evaluate(() => {
         const find = blocks => {
             for (const block of blocks) {
@@ -23,11 +43,12 @@ test('Animation settings are available on the selected native image in the real 
         wp.data.dispatch('core/block-editor').selectBlock(image.clientId);
     });
     const animations = page.getByRole('button', { name: 'Animations', exact: true });
-    if (await page.getByRole('button', { name: 'Einstellungen', exact: true }).getAttribute('aria-expanded') !== 'true') {
-        await page.getByRole('button', { name: 'Einstellungen', exact: true }).click();
+    const settings = page.getByRole('button', { name: labels.settingsButton, exact: true });
+    if (await settings.getAttribute('aria-expanded') !== 'true') {
+        await settings.click();
     }
-    await page.getByRole('tab', { name: 'Block', exact: true }).click();
-    await page.getByRole('tab', { name: 'Einstellungen', exact: true }).click();
+    await page.getByRole('tab', { name: labels.blockTab, exact: true }).click();
+    await page.getByRole('tab', { name: labels.settingsTab, exact: true }).click();
     await animations.click();
     await expect(page.locator('.o-animations-control')).toBeVisible();
     await expect(page.locator('.o-animations-control')).toContainText('Fade In');
@@ -37,6 +58,7 @@ test('Animation settings are available on the selected native image in the real 
         return invalid(wp.data.select('core/block-editor').getBlocks());
     })).toEqual([]);
 });
+}
 
 test('Official animation engine fades selected images once and leaves purchase UI untouched', async ({ page }) => {
     const requests = [];

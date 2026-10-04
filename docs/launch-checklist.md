@@ -26,7 +26,8 @@ Entwicklungsstand: lokaler Shop mit V5-Hauptseiten, Produktansichten, gemeinsame
 - [x] V5-Seiten, Produkte, Warenkorb und Checkout bei 320, 390, 768 und 1440 px automatisiert auf Bilder, Überläufe, JavaScript-Fehler und definierte WCAG-Regeln prüfen; aktuelle Screenshots visuell kontrollieren.
 - [x] Deutsch-/English-Sprachwechsel, native Geschenk-/Warenkorbdaten, übersetzte FAQ und aktuelle Bildbeschreibungen lokal prüfen.
 - [x] Englische Browser-/Social-Titel und Beschreibungen sowie Canonical-/Sprachverweise lokal integrieren und prüfen (Core 0.5.10).
-- [ ] Englische WebSite-/Produktbeschreibungen in JSON-LD und vollständige mehrsprachige Sitemap-Ausgabe integrieren/abnehmen.
+- [x] Englische WebSite-/Produktbeschreibungen in JSON-LD integrieren; zwölf Seiten/all vier Produkte sowie unveränderte native Angebotsdaten lokal prüfen (Core 0.5.11).
+- [ ] Vollständige mehrsprachige Sitemap-Ausgabe und externe Suchmaschinenabnahme prüfen.
 - [x] Apache-Start im Deployment-Image absichern; gemeldeten MPM-Konflikt lokal reproduzieren und Behebung per PHP-Healthcheck prüfen.
 - [ ] Neues Image auf Railway übernehmen und dort Start/Healthcheck/Betrieb prüfen; lokaler Container-Test ersetzt das nicht.
 - [ ] Tastatur, Fokus, Vergrößerung, Kontrast und gezielten Screenreader-Test durchführen.

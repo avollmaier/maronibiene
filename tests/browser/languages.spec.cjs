@@ -31,7 +31,12 @@ for (const width of [320, 390, 768, 1440]) {
 test('Switching language preserves the native cart and gift message; native English checkout and live +/- work', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('console', message => {
+        if (message.type() !== 'error') return;
+        const source = message.location().url;
+        const url = source ? new URL(source) : null;
+        errors.push(message.text() + (url ? ` [${url.host}${url.pathname}]` : ''));
+    });
     await page.goto('/en/product/geschenkbox/');
     await page.getByLabel('Add a greeting card · free draft option').check();
     await page.getByLabel('Your message (optional)').fill('Honig 🌰 — Für Nina');

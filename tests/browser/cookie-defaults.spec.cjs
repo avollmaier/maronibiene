@@ -9,6 +9,8 @@ test('Fresh guest shopping works without attribution cookies or external request
     });
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/');
+    await expect(page.locator('script[src*="wp-emoji"],img[src*="s.w.org"]')).toHaveCount(0);
+    expect(await page.evaluate(() => typeof window._wpemojiSettings)).toBe('undefined');
     await page.goto('/product/kastanienhonig/');
     await page.getByRole('button', { name: 'In den Warenkorb', exact: true }).click();
     await page.goto('/en/cart/');

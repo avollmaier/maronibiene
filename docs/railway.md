@@ -40,3 +40,5 @@ Beim verbundenen Railway-Service [„Wait for CI“](https://docs.railway.com/de
 Railway-Volumes sind erst zur Laufzeit verfügbar. Deshalb liegen Core, Theme und Plugins im Image; nur `uploads` und MariaDB sind beschreibbare persistente Daten. Keine Plugin-Installation im Produktions-Backend als regulären Deploymentweg verwenden. Cache/CDN müssen Warenkorb, Checkout, Konto, Store API und Bestellbestätigungen ausnehmen.
 
 Nach jedem Deployment: Healthcheck, Startseite, Store API, Warenkorb, Gast-Checkout, Testzahlung, Webhook, Mailzustellung und geschützte Packansicht prüfen. Staging und Produktion erhalten getrennte Datenbanken, Volumes, Domains, Mail- und Zahlungszugänge.
+
+Für einen direkten Deployment-Abgleich wurde der verfügbare Railway-Connector gefunden und angeboten; er ist **noch nicht installiert/verbunden**. Daher wurden keine Railway-Logs, Umgebungsvariablen, Dienste oder Deployments darüber gelesen oder verändert. Die lokalen Image-/MPM-Prüfungen ersetzen diese Betriebsprüfung nicht. Kein fremder Hosting-Anbieter als Ersatz vorgeschlagen und keine kostenpflichtige Verbindung eingerichtet.

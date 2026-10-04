@@ -1,6 +1,11 @@
 <?php
 /** Presentation assets only. Business rules belong to kastaniengold-core. */
 defined( 'ABSPATH' ) || exit;
+// Some de_AT core catalogues return the generic "de" HTML language label.
+// Preserve every other language/direction attribute and expose our actual region.
+add_filter( 'language_attributes', static function ( $attributes ) {
+    return 'de_AT' === determine_locale() ? preg_replace( '/\b(lang|xml:lang)="de"/', '$1="de-AT"', $attributes ) : $attributes;
+}, 20 );
 add_action( 'after_setup_theme', static function () {
     load_theme_textdomain( 'kastaniengold', get_template_directory() . '/languages' );
     add_theme_support( 'editor-styles' );
