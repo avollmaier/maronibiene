@@ -138,13 +138,13 @@ WooCommerce 11.1.2 hat kein de_AT-Sprachpaket. Setup installiert de_DE als WooCo
 
 Staging ist noch nicht eingerichtet. Die Railway-Struktur steht in [docs/railway.md](docs/railway.md); `Dockerfile`, `railway.json`, Healthcheck und Variablenvorlage sind versioniert. Staging erhält eigene Datenbank, Upload-Volume, Domain, Zugangsschutz und Mailfänger. Keine echten Kundendaten übernehmen. Zahlungsintegration dort ausschließlich im Testmodus verbinden. Das lokale Compose-Setup und seine Zugangsdaten nicht produktiv einsetzen.
 
-Deployment umfasst nur Theme und Core-Plugin; `tools/local-mail.php` nicht deployen. Core-Plugin zusammen mit WooCommerce betreiben. Geschenkfunktion, Checkout-Store-API, HPOS-Speicherung und Packansicht sind lokal geprüft; Staging, gewählter Zahlungsanbieter und reale Betriebsabläufe bleiben eigene Freigabeschritte.
+Das Railway-Image enthält WordPress, die dokumentierten Plugins sowie die freigegebenen Inhaltsgeneratoren und Originalbilder. Bei leerer Ziel-Datenbank erfolgt die Einrichtung automatisch; bereits eingerichtete Shops bleiben erhalten. `tools/local-mail.php` und Test-Fixtures werden nicht deployt. Core-Plugin zusammen mit WooCommerce betreiben. Geschenkfunktion, Checkout-Store-API, HPOS-Speicherung und Packansicht sind lokal geprüft; Staging, gewählter Zahlungsanbieter und reale Betriebsabläufe bleiben eigene Freigabeschritte.
 
 Vor Updates Datenbank und Uploads sichern, genaue Versionen protokollieren und zunächst auf Staging prüfen. Danach passende Geschäftsregel-/Integrationstests und relevante Browserabläufe ausführen. Keine kopierten WooCommerce-PHP-Templates; eigene Block-Templates gestalten Produkt, Warenkorb, Checkout und Bestellbestätigung. Die Bestellbestätigung verwendet die nativen Status-, Summen-, Adress- und Zusatzinformationsblöcke (geprüft mit WooCommerce 11.1.2); deren Berechtigungs- und Statuslogik bleibt unverändert.
 
 ## Sicherung und Wiederherstellung
 
-Für Railway ist zusätzlich eine geprüfte Inhaltsmigration erforderlich: Das Docker-Image enthält weder die lokale Shopdatenbank noch Uploads. Eine Weiterleitung auf `/wp-admin/install.php` ist kein erfolgreich übernommener Shop. Datenbank/Präfix zuerst prüfen und lokale Testbackups nicht ungeprüft produktiv importieren; Ablauf und Sicherheitsgrenzen in [Railway-Erstübernahme](docs/railway.md#warum-wp-admininstallphp-erscheint).
+Railway richtet eine leere Datenbank beim ersten Start automatisch mit den versionierten Seiten und Originalbildern ein. Wiederholte Deployments erhalten Backend-Änderungen und Bestellungen. Vorhandene fremde Installationen werden nicht überschrieben. Betrieb, optionale Administratorvariablen und die gezielte Übernahme zusätzlicher vorhandener Inhalte: [Railway-Erstinstallation](docs/railway.md#automatische-erstinstallation-und-updates). Lokale Testbackups nicht ungeprüft produktiv importieren.
 
 Lokale Sicherung in den ignorierten Ordner `.local`:
 

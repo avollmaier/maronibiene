@@ -29,9 +29,9 @@ COPY --chown=www-data:www-data wp-content/plugins/kastaniengold-core /usr/src/wo
 COPY --chown=www-data:www-data deploy/railway-health.php /usr/src/wordpress/railway-health.php
 COPY --chmod=755 deploy/kastaniengold-entrypoint.sh /usr/local/bin/kastaniengold-entrypoint
 COPY --from=cli /usr/local/bin/wp /usr/local/bin/wp
-COPY deploy/bootstrap.php deploy/bootstrap-content.php /opt/kastaniengold/deploy/
-COPY tools /opt/kastaniengold/tools
-COPY project-files/assets /opt/kastaniengold/assets
+COPY deploy/bootstrap.php deploy/bootstrap-plugins.php deploy/bootstrap-schema.php deploy/bootstrap-content.php /opt/kastaniengold/deploy/
+COPY tools/seed-site.php tools/refine-copy.php tools/refine-navigation.php tools/refine-about.php tools/refine-faq.php tools/refine-media-labels.php tools/seed-legal.php tools/refine-imprint.php tools/seed-checkout.php tools/seed-search-branding.php tools/refine-seo-copy.php tools/seed-animations.php tools/configure-languages.php tools/seed-translations.php tools/site-content.php tools/media-labels.php tools/faq-copy.php tools/legal-layout.php tools/legal-withdrawal-content.php tools/english-translations.json /opt/kastaniengold/tools/
+COPY project-files/assets/logo-original.png project-files/assets/honigduo-produkt.png project-files/assets/geschenkbox-produkt.png project-files/assets/kastanienhonig-produkt.png project-files/assets/bluetenhonig-produkt.png project-files/assets/kastanien.png project-files/assets/alois.jpg project-files/assets/nina.jpg project-files/assets/bienenwabe.jpg /opt/kastaniengold/assets/
 
 ENTRYPOINT ["/usr/local/bin/kastaniengold-entrypoint"]
 CMD ["apache2-foreground"]

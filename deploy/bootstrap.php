@@ -36,7 +36,17 @@ $statement->execute();
 if ( 1 !== (int) $statement->get_result()->fetch_row()[0] ) { kg_deploy_fail( 'Another setup is still running. Retry this deployment.' ); }
 register_shutdown_function( static function () use ( $connection ) { $connection->close(); } );
 
+$request_url = kg_deploy_env( 'KG_SITE_URL', 'https://' . ( getenv( 'RAILWAY_PUBLIC_DOMAIN' ) ?: 'localhost' ) );
+$_SERVER['HTTP_HOST'] = (string) ( parse_url( $request_url, PHP_URL_HOST ) ?: 'localhost' );
+$_SERVER['HTTPS'] = 'https' === parse_url( $request_url, PHP_URL_SCHEME ) ? 'on' : 'off';
+$_SERVER['REQUEST_URI'] = '/';
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['SERVER_PROTOCOL'] = 'HTTP/1.1';
+$_SERVER['REQUEST_METHOD'] = 'GET';
 define( 'WP_INSTALLING', true );
+// All code, translations and media are already in the image. Background
+// update/onboarding HTTP requests must not delay this unattended first start.
+define( 'WP_HTTP_BLOCK_EXTERNAL', true );
 require '/var/www/html/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 // wp-load is included at global scope so wp-config and wpdb keep their globals.
@@ -47,6 +57,12 @@ $owned = in_array( $marker, $tables, true );
 $state = $owned ? $wpdb->get_var( "SELECT state FROM `$marker` WHERE id = 1" ) : null;
 $installed = is_blog_installed();
 if ( $installed && ( ! $owned || 'complete' === $state ) ) {
+    // Repair only the known earlier bootstrap defect: HPOS was enabled before
+    // its tables existed. Never reseed or reset content in a completed shop.
+    if ( $owned && 'yes' === get_option( 'woocommerce_custom_orders_table_enabled' ) ) {
+        $required = array_map( static fn( $name ) => $wpdb->prefix . $name, array( 'wc_orders', 'wc_order_addresses', 'wc_order_operational_data', 'wc_orders_meta' ) );
+        if ( array_diff( $required, $tables ) ) { kg_deploy_wp( array( 'eval-file', __DIR__ . '/bootstrap-schema.php' ) ); }
+    }
     echo "Kastaniengold setup: existing installation preserved; no seeds or settings reapplied.\n";
     exit;
 }
@@ -95,7 +111,7 @@ if ( ! $installed ) {
         'permalink_structure' => '/%postname%/', 'woocommerce_currency' => 'EUR',
         'woocommerce_default_country' => 'AT', 'woocommerce_allowed_countries' => 'all',
         'woocommerce_ship_to_countries' => 'specific', 'woocommerce_specific_ship_to_countries' => array( 'AT' ),
-        'woocommerce_enable_guest_checkout' => 'yes', 'woocommerce_custom_orders_table_enabled' => 'yes',
+        'woocommerce_enable_guest_checkout' => 'yes',
         'woocommerce_feature_order_attribution_enabled' => 'no',
         'woocommerce_currency_pos' => 'right_space', 'woocommerce_price_decimal_sep' => ',', 'woocommerce_price_thousand_sep' => '.',
     ) as $key => $value ) { update_option( $key, $value ); }
@@ -103,11 +119,18 @@ if ( ! $installed ) {
 }
 
 function kg_deploy_wp( array $arguments ): void {
-    $command = array_merge( array( PHP_BINARY, '/usr/local/bin/wp', '--allow-root', '--path=/var/www/html' ), $arguments );
+    $command = array_merge( array( '/usr/sbin/runuser', '-u', 'www-data', '--', PHP_BINARY, '/usr/local/bin/wp', '--path=/var/www/html', '--exec=define("WP_HTTP_BLOCK_EXTERNAL", true);' ), $arguments );
     $process = proc_open( $command, array( 0 => array( 'file', '/dev/null', 'r' ), 1 => STDOUT, 2 => STDERR ), $pipes );
     if ( ! is_resource( $process ) || 0 !== proc_close( $process ) ) { kg_deploy_fail( 'Setup step failed; it will resume on the next start.' ); }
 }
-kg_deploy_wp( array( 'plugin', 'activate', 'woocommerce', 'kastaniengold-core', 'autodescription', 'blocks-animation', 'translatepress-multilingual' ) );
+// The upload volume may initially be root-owned. Content generation must run
+// as the same user as Apache so later media edits remain possible in wp-admin.
+$uploads = ABSPATH . 'wp-content/uploads';
+if ( ! is_dir( $uploads ) && ! mkdir( $uploads, 0755, true ) ) { kg_deploy_fail( 'Cannot prepare the uploads volume.' ); }
+$ownership = proc_open( array( 'chown', '-R', 'www-data:www-data', $uploads ), array( 0 => array( 'file', '/dev/null', 'r' ), 1 => STDOUT, 2 => STDERR ), $pipes );
+if ( ! is_resource( $ownership ) || 0 !== proc_close( $ownership ) ) { kg_deploy_fail( 'Cannot prepare writable media storage.' ); }
+putenv( 'WP_CLI_CACHE_DIR=/tmp/kastaniengold-wp-cli-cache' );
+kg_deploy_wp( array( 'eval-file', __DIR__ . '/bootstrap-plugins.php' ) );
 kg_deploy_wp( array( 'theme', 'activate', 'kastaniengold' ) );
 kg_deploy_wp( array( 'eval-file', __DIR__ . '/bootstrap-content.php' ) );
 if ( false === $wpdb->update( $marker, array( 'state' => 'complete' ), array( 'id' => 1 ) ) ) { kg_deploy_fail( 'Cannot record completed setup.' ); }

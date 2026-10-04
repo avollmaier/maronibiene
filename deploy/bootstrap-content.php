@@ -7,6 +7,7 @@ if ( 'pending' !== $wpdb->get_var( "SELECT state FROM `$marker` WHERE id = 1" ) 
 define( 'KASTANIENGOLD_DEPLOY_INITIALIZING', true );
 define( 'KASTANIENGOLD_SEED_ASSETS', dirname( __DIR__ ) . '/assets' );
 add_filter( 'pre_wp_mail', '__return_true' );
+require __DIR__ . '/bootstrap-schema.php';
 foreach ( array(
     'seed-site', 'refine-copy', 'refine-navigation', 'refine-about', 'refine-faq', 'refine-media-labels',
     'seed-legal', 'refine-imprint', 'seed-checkout', 'seed-search-branding', 'refine-seo-copy',

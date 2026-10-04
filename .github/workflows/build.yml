@@ -87,6 +87,8 @@ jobs:
         run: docker build --pull -t kastaniengold:${{ github.sha }} .
       - name: Verify Apache startup and conflicting MPM recovery
         run: bash tools/verify-image-apache.sh kastaniengold:${{ github.sha }}
+      - name: Verify automatic first deployment and preservation on redeploy
+        run: bash tools/verify-deployment.sh kastaniengold:${{ github.sha }}
       - name: Verify image contents and PHP syntax
         run: |
           docker run --rm --entrypoint sh kastaniengold:${{ github.sha }} -ec '
@@ -97,6 +99,9 @@ jobs:
             test -f /usr/src/wordpress/wp-content/languages/de_AT.mo
             test -f /usr/src/wordpress/wp-content/languages/plugins/woocommerce-de_DE.mo
             php -l /usr/src/wordpress/railway-health.php
+            test ! -e /opt/kastaniengold/tools/local-mail.php
+            test ! -e /opt/kastaniengold/tools/checkout-rehearsal.php
+            find /opt/kastaniengold -name "*.php" -print0 | xargs -0 -n1 php -l
             find /usr/src/wordpress/wp-content/plugins/kastaniengold-core /usr/src/wordpress/wp-content/themes/kastaniengold -name "*.php" -print0 | xargs -0 -n1 php -l
           '
       - name: Export Docker image and checksums

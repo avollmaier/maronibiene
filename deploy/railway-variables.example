@@ -22,3 +22,13 @@ WORDPRESS_AUTH_SALT=replace-in-railway
 WORDPRESS_SECURE_AUTH_SALT=replace-in-railway
 WORDPRESS_LOGGED_IN_SALT=replace-in-railway
 WORDPRESS_NONCE_SALT=replace-in-railway
+
+# First installation is automatic when the target database is empty.
+# Railway provides RAILWAY_PUBLIC_DOMAIN; KG_SITE_URL overrides it for a custom domain.
+# KG_SITE_URL=https://kastaniengold.at
+# Optional administrator credentials, used only at first installation.
+# KG_ADMIN_USER=kastaniengold
+# KG_ADMIN_EMAIL=alois.vollm@gmail.com
+# KG_ADMIN_PASSWORD=replace-with-a-long-secret-at-least-16-characters
+# Without KG_ADMIN_PASSWORD, a private password file is generated in the container.
+# KG_AUTO_SETUP=0 disables automatic setup (default is 1).
