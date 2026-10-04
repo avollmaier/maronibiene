@@ -1,0 +1,51 @@
+# Abschlussabgleich mit Auftrag, AGENTS.md und V5
+
+## Fortgesetzter Abschlusscheck · 4. Oktober 2026, FAQ-/Inhaltsrevision
+
+Vorherige Zielrunde: **Fortschritt**, mit nativem Live-Warenkorbzählwerk, Sprachintegration, reduziertem Footer und einheitlichem Impressum. Aktuelle Anweisungen und Arbeitsstand erneut geprüft. Die früheren R3-/0.4.12-Nachweise sind historische Prüfstände, keine Beweise für jeden späteren Inhaltseingriff.
+
+Neuer konkreter Befund: englische Hauptseiten hatten noch deutsche bzw. dateinamenbasierte Bildbeschreibungen und eine deutsche Produkt-FAQ-Regionsbezeichnung. In der [Revision 0.4.16/0.5.9](faq-revision-2026-10-04.md) korrigiert. Alle FAQ-Antworten auf ausdrücklichen Folgeauftrag verbessert; die beiden unteren Über-uns-Blöcke nach neuestem Screenshot entfernt. Keine ausgedachten Betriebs- oder Rechtsangaben ergänzt. Wiederholte Migrationen erhalten den neuen Zustand und spätere Backend-Bearbeitungen.
+
+Ein weiterer belegter Restpunkt ist die teilweise noch deutsche SEO-/Browser-Titelausgabe unter englischen URLs. Die vollständige Internationalisierung ist daher **nicht abschließend belegt**. Händlerkonten, echte Anbieter-Testereignisse, externe Betriebsabnahme, fachliche Daten und manuelle Zugänglichkeitsabnahme bleiben unverändert offen. Ziel nicht als abgeschlossen markiert und keine Rückfragen gestellt.
+
+## Erneute Prüfung · 4. Oktober 2026
+
+Die vorherige Zielrunde brachte tatsächlichen Fortschritt: neue CSS-Korrekturen, drei zusätzliche Textvergrößerungsprüfungen, vollständiger 81/81-Lauf, isolierte Bestellung/Wiederherstellung und bytegeprüfte R3-Pakete. Keine abgeschlossene Produktionsfreigabe daraus abgeleitet.
+
+Aktuellen Quellstand, AGENTS.md, V5-Abschlussprüfung und Versand-Freischaltungsblatt erneut gelesen. Die zwischenzeitlich gestoppten lokalen Dienste ohne Datenreset wieder gestartet; WordPress, Datenbank und Mailpit sind erreichbar. Gezielte neue HTTP-/Browserprüfung der 14 öffentlichen Seiten einschließlich Titel/Social-Metadaten bestanden: keine 2027-Verkaufsankündigung oder benannten generischen Floskeln. Hero und Geschichte führen weiterhin die Wir-Perspektive und wesensgemäße Haltung; Namen stehen bei den Personenporträts. Kein weiterer redaktioneller Eingriff ohne konkreten Befund.
+
+Aktuelle Pluginprüfung erneut bestanden: WooCommerce, WooPayments, PayPal Payments, SEO Framework und Core aktiv; native Cart/Checkout-Blöcke und HPOS vorhanden. Alle drei vorgesehenen Zahlungs-Gateways registriert, aber weiterhin deaktiviert und nicht verfügbar. Der Quellenhinweis auf Österreich/Deutschland entspricht dem dokumentierten aktuellen Versandentwurf; kein unbelegtes Lieferland ergänzt oder entfernt.
+
+Weiterhin nicht bewiesen: verbundene Händlerkonten und echte Anbieter-Testereignisse, produktive Infrastruktur/Mailzustellung, bestätigte Produkt-/Rechtsdaten und vollständige manuelle Zugänglichkeitsabnahme einschließlich des bekannten nativen Autocomplete-Befunds. Keine zusätzliche Frage, keine reale Zahlung, kein öffentliches Deployment und keine Freigabe von Entwurfsdaten. R3 bleibt das am 3. Oktober geprüfte Installations-/Quellpaket; diese neue Auditnotiz ist eine spätere Dokumentationsänderung, kein neuer Runtime-Release.
+
+## Abgleich · 3. Oktober 2026
+
+Stand: 3. Oktober 2026. Vorherige Zielrunde: **Fortschritt** durch Header-/Checkout-Korrektur, komplette native Bestellung, Wiederherstellungsnachweis und geprüfte Installationspakete. Dieser Abgleich setzt Erfolg nicht mit einer grünen Testsuite gleich.
+
+Nach ausdrücklicher Wiederaufnahme zusätzliche Warenkorb-/Checkout-Fehler bei 200 % Text korrigiert. Theme 0.4.10, vollständige Suite 81/81 bestanden; Eingabe- und Checkboxdetails zusätzlich visuell geprüft. Externe Freischaltungspunkte bleiben unverändert offen.
+
+## Anforderungen und Belegumfang
+
+| Anforderung | Autoritativer Beleg | Einordnung |
+| --- | --- | --- |
+| Echter WordPress-/WooCommerce-Shop statt HTML-Simulation | Aktive Plugins, native Cart/Checkout, HPOS und vollständige isolierte Browserbestellung | Lokal belegt; externe Händlerfreigabe fehlt |
+| V5-Marke, Seitenstruktur, lokale Schriften, Themen, Bilder | Theme/Tokens, byteidentisches Originalbild, Haupt-/Produktseiten und vier Layoutbreiten im Browser | Lokal geprüft; spätere Logo-/Textvorgaben haben dokumentiert Vorrang |
+| 2027-Verkaufsankündigung überall aus der Website entfernen | Gerenderte Texte und Titel/Social-Metadaten auf 14 öffentlichen Seiten; eigener Code ohne aktive Jahresankündigung | Für laufende öffentliche Shopseiten belegt; historische V5-Referenzen archiviert |
+| Natürlichere gemeinsame Geschichte, keine kontextlosen Namenszeilen | Gerenderter Hero ohne Personen-Aufzählung; Wir-Geschichte und wesensgemäße Haltung; Namen bei Porträts/Betreiberinformationen | Haupt-/Geschichtsseiten geprüft, keine erfundenen Erlebnisse |
+| Konsistente Header, Karten, responsive Gestaltung und dezente Bewegung | Sechs Headerbreiten, vier Seitenbreiten, Textverdopplung, Screenshots, reduzierte Bewegung | Automatisiert und gezielt visuell geprüft; keine visuelle Perfektionsbehauptung auf allen Geräten |
+| Editierbare Inhalte, echte URLs, Warenkorb nach Reload und Bestandsstrategie | Wiederholbarer Import, Editor-/Navigationstests, Store-API-/HPOS-Integration, Sets und Storno | Lokal belegt |
+| Geschenke: eine Karte, Unicode-Grenze, Abwählen/Entfernen, Absender, getrennte Adressen | Integrationsprüfungen, nativer Testabschluss, Packansicht, Browser-/Tastaturprüfungen | Lokal belegt; realer Druck-/Packprozess fehlt |
+| Gast-Eigenkauf, Pflichtfelder und ungültige Eingaben | Store-API-/Checkout-Prüfungen und sichtbare native E-Mail-Fehler | Lokal geprüft; Anbieterzahlung fehlt |
+| Sammeltage | HTTP-Anmeldung, Kapazitätsprüfung, Mailpit, Backend | Lokaler ausdrücklich markierter Demo-Termin; keine bestätigten realen Termine |
+| Pluginverwendung und Anbieterintegration | Vier offizielle Prüfsummen, native Block-/Gateway-Registrierung und HPOS | Einbau geprüft; Konten unverbunden, Erfolg/Abbruch/Fehler/Webhooks nicht belegt |
+| Zahlungserfolg nicht aus Klick ableiten, offene Bestellung erklären | Native Test-Vorkasse bleibt on-hold/unbezahlt, Reload ohne Doppelanlage | Offline-Szenario belegt; keine Übertragung auf Visa/Klarna/PayPal |
+| Recht, echte Produkte, Kennzeichnung, Preise, Steuer, Versand, Datenschutzfristen | Backend-Entwurfsstatus und offene Freischaltungsdokumentation | Betriebsangaben nicht abschließend bestätigt; keine rechtssichere Freigabe |
+| Mails | Lokale Mailpit-Bestätigung und Fehlerbehandlung | Transportannahme geprüft, produktive Zustellung nicht belegt |
+| Zugänglichkeit | Automatische WCAG-Regeln, Tastatur, Fehlerzuordnung, Fokus, doppelte Schrift | Teilprüfung; nativer Autocomplete-Befund und manueller Screenreader-/Zoomtest offen |
+| Wiederherstellung, Staging, Deployment und Übergabe | Lokaler Restore mit positiver HPOS-Bestellung/Medienvergleich; Docker-Build, ZIP-Prüfung, README | Lokal belegt; externes Staging und öffentliches Deployment fehlen |
+
+## Keine abgeschlossene Produktionsfreigabe
+
+Offene Händlerverbindungen, echte Anbieterereignisse, bestätigte Produkt-/Rechtsdaten, externe Infrastruktur und manuelle Zugänglichkeitsabnahme verhindern die Aussage „vollständig fertig und verkaufsbereit“. Sie werden nicht durch erfundene Angaben, einen Fake-Gateway oder einen angeblichen Zahlungserfolg ersetzt.
+
+Der Nutzer hat Rückfragen ausgeschlossen und übernimmt die PayPal-Verbindung selbst. Deshalb keine erneute Zugangsdaten- oder Entscheidungsabfrage. Ziel-Domain kastaniengold.at und angegebener PayPal-Kontakt sind dokumentiert, aber keine verbundenen Dienste. Das Ziel bleibt bis zu hinreichender Gesamtbeweisführung offen.

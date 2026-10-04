@@ -1,0 +1,269 @@
+# Copyright (C) 2026 
+# This file is distributed under the same license as the Kastaniengold theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: Kastaniengold 0.4.16\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/kastaniengold\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-04T09:52:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: kastaniengold\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Kastaniengold"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Eigenes Block-Theme auf Grundlage des V5-Designpakets."
+msgstr ""
+
+#: functions.php:101
+msgid "Hauptnavigation"
+msgstr ""
+
+#: patterns/cart-link.php
+msgctxt "Pattern title"
+msgid "Warenkorb-Link"
+msgstr ""
+
+#. translators: %d: Number of buyer-facing cart items, excluding internal set components.
+#: patterns/cart-link.php:10
+#: assets/site.js:18
+#, php-format,js-format
+msgid "%d Artikel"
+msgid_plural "%d Artikel"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of buyer-facing cart items, excluding internal set components.
+#: patterns/cart-link.php:10
+#: assets/site.js:18
+msgid "leer"
+msgstr ""
+
+#: patterns/cart-link.php:13
+msgid "Warenkorb"
+msgstr ""
+
+#: patterns/development-start.php
+msgctxt "Pattern title"
+msgid "Lokaler Projektstart"
+msgstr ""
+
+#: patterns/development-start.php:9
+msgid "ALOIS & NINA · SÜDSTEIERMARK"
+msgstr ""
+
+#: patterns/development-start.php:10
+msgid "Honig aus der<br>Südsteiermark."
+msgstr ""
+
+#: patterns/development-start.php:11
+msgid "Honig von unseren Bienen in den Bezirken Leibnitz und Deutschlandsberg."
+msgstr ""
+
+#: patterns/development-start.php:12
+msgid "Die lokale WordPress-Grundlage steht. Die V5-Seiten und Produkte folgen im nächsten Umsetzungsschritt."
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Kastaniengold Fußbereich"
+msgstr ""
+
+#: patterns/footer.php:19
+msgid "Unser Honig"
+msgstr ""
+
+#: patterns/footer.php:20
+msgid "Kastanien selber sammeln"
+msgstr ""
+
+#: patterns/footer.php:21
+msgid "Über uns"
+msgstr ""
+
+#: patterns/footer.php:24
+msgid "SERVICE"
+msgstr ""
+
+#: patterns/footer.php:25
+msgid "Geschenke & Grußkarten"
+msgstr ""
+
+#: patterns/footer.php:26
+msgid "Versand & Zahlung"
+msgstr ""
+
+#: patterns/footer.php:27
+msgid "Vertrag widerrufen"
+msgstr ""
+
+#: patterns/footer.php:30
+msgid "Kastaniengold · Südsteiermark"
+msgstr ""
+
+#: patterns/footer.php:31
+msgid "Impressum"
+msgstr ""
+
+#: patterns/footer.php:31
+msgid "Datenschutz"
+msgstr ""
+
+#: patterns/footer.php:31
+msgid "Widerruf"
+msgstr ""
+
+#: patterns/language-switcher.php
+msgctxt "Pattern title"
+msgid "Kastaniengold Sprachwahl"
+msgstr ""
+
+#: patterns/language-switcher.php:14
+msgid "Sprache wählen"
+msgstr ""
+
+#: patterns/mobile-tabs.php
+msgctxt "Pattern title"
+msgid "Honig und Kastanien mobil"
+msgstr ""
+
+#: patterns/mobile-tabs.php:12
+msgid "Honig"
+msgstr ""
+
+#: patterns/mobile-tabs.php:13
+msgid "Kastanien"
+msgstr ""
+
+#: patterns/not-found.php
+msgctxt "Pattern title"
+msgid "Seite nicht gefunden"
+msgstr ""
+
+#: patterns/not-found.php:8
+msgid "SEITE NICHT GEFUNDEN"
+msgstr ""
+
+#: patterns/not-found.php:9
+msgid "Hier sind wir<br>noch nicht gelandet."
+msgstr ""
+
+#: patterns/not-found.php:10
+msgid "Diese Seite gibt es nicht oder sie wurde verschoben. Unseren Honig und die Geschichte von Kastaniengold findest du auf der Startseite."
+msgstr ""
+
+#: patterns/not-found.php:11
+msgid "Zur Honig-Startseite"
+msgstr ""
+
+#: patterns/section-heading.php
+msgctxt "Pattern title"
+msgid "Abschnittstitel mit Einleitung"
+msgstr ""
+
+#: patterns/section-heading.php:11
+msgid "Dein Abschnittstitel."
+msgstr ""
+
+#: patterns/section-heading.php:12
+msgid "Hier kannst du die Einleitung zu diesem Abschnitt ergänzen."
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Leinen"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Creme"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Sand"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Sekundärtext"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Hinweistext"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Honiggold"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Linie"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "DM Sans"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Libre Caslon Display"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Klein"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Fließtext"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Überschrift 3"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Überschrift 2"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Titel"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Kastanien · braunes Thema"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Kopfbereich"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Fußbereich"
+msgstr ""

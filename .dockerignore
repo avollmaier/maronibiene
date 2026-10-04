@@ -1,0 +1,11 @@
+**
+!wp-content/
+!wp-content/themes/
+!wp-content/themes/kastaniengold/
+!wp-content/themes/kastaniengold/**
+!wp-content/plugins/
+!wp-content/plugins/kastaniengold-core/
+!wp-content/plugins/kastaniengold-core/**
+!deploy/
+!deploy/railway-health.php
+!Dockerfile

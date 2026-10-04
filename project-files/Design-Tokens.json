@@ -1,0 +1,212 @@
+{
+  "name": "Kastaniengold",
+  "version": "5.0",
+  "colors": {
+    "bg/page": "#F2EBDD",
+    "bg/surface": "#FFFCF5",
+    "bg/section": "#EBDFC9",
+    "text/primary": "#22150B",
+    "text/secondary": "#5D3A21",
+    "text/muted": "#685C4E",
+    "text/inverse": "#FFFCF5",
+    "action/default": "#CB963E",
+    "action/hover": "#B58231",
+    "action/pressed": "#94663B",
+    "action/disabled": "#DACBB4",
+    "border/default": "#D7C8B1",
+    "border/focus": "#5D3A21",
+    "status/success": "#4A5A38",
+    "status/error": "#913E2E"
+  },
+  "spacing": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    40,
+    48,
+    56,
+    64,
+    80,
+    88,
+    96,
+    120,
+    160
+  ],
+  "radius": {
+    "none": 0,
+    "small": 4,
+    "medium": 8,
+    "pill": 999
+  },
+  "layout": {
+    "desktop": 1440,
+    "desktopContent": 1200,
+    "desktopMargin": 120,
+    "mobile": 390,
+    "mobileContent": 342,
+    "mobileMargin": 24,
+    "controlHeight": 48,
+    "narrowMobile": {
+      "width": 320,
+      "sideMargin": 18
+    },
+    "breakpoints": [
+      360,
+      760,
+      1260
+    ],
+    "documentation": "Tokens describe core styles; responsive and component-specific rules remain in source/shop-v4.css."
+  },
+  "typography": {
+    "display": {
+      "family": "Libre Caslon Display",
+      "weight": 400,
+      "size": 76,
+      "lineHeight": 82
+    },
+    "displayMobile": {
+      "family": "Libre Caslon Display",
+      "weight": 400,
+      "size": 49,
+      "lineHeight": 53
+    },
+    "heading1": {
+      "family": "Libre Caslon Display",
+      "weight": 400,
+      "size": 58,
+      "lineHeight": 62.64
+    },
+    "heading2": {
+      "family": "Libre Caslon Display",
+      "weight": 400,
+      "size": 48,
+      "lineHeight": 51.84
+    },
+    "heading3": {
+      "family": "Libre Caslon Display",
+      "weight": 400,
+      "size": 30,
+      "lineHeight": 32.4
+    },
+    "body": {
+      "family": "DM Sans",
+      "weight": 400,
+      "size": 16,
+      "lineHeight": 25
+    },
+    "small": {
+      "family": "DM Sans",
+      "weight": 400,
+      "size": 13,
+      "lineHeight": 20.8
+    },
+    "label": {
+      "family": "DM Sans",
+      "weight": 500,
+      "size": 14,
+      "lineHeight": 20
+    },
+    "eyebrow": {
+      "family": "DM Sans",
+      "weight": 500,
+      "size": 11,
+      "lineHeight": 18,
+      "letterSpacing": 1.8
+    },
+    "aboutTitle": {
+      "family": "Libre Caslon Display",
+      "weight": 400,
+      "size": 70,
+      "lineHeight": 75.6
+    },
+    "aboutBody": {
+      "family": "DM Sans",
+      "weight": 400,
+      "size": 17,
+      "lineHeight": 28.9
+    }
+  },
+  "modes": {
+    "honig": {
+      "page": "#F2EBDD",
+      "surface": "#FFFCF5",
+      "section": "#EBDFC9",
+      "ink": "#22150B",
+      "secondary": "#5D3A21",
+      "muted": "#685C4E",
+      "border": "#D7C8B1",
+      "honey": "#CB963E",
+      "hover": "#B58231",
+      "pressed": "#94663B",
+      "disabled": "#DACBB4",
+      "sage": "#7E8179",
+      "success": "#4A5A38",
+      "error": "#913E2E"
+    },
+    "kastanien": {
+      "page": "#EFE5DA",
+      "surface": "#FBF6EF",
+      "section": "#DDC7B3",
+      "ink": "#2D1B13",
+      "secondary": "#65402C",
+      "muted": "#655244",
+      "border": "#C8AF96",
+      "honey": "#75452D",
+      "hover": "#613721",
+      "pressed": "#452719",
+      "disabled": "#D5C2B0",
+      "sage": "#7E8179",
+      "success": "#4A5A38",
+      "error": "#913E2E"
+    }
+  },
+  "behavior": {
+    "landingPage": "honig",
+    "honeySalesStart": 2027,
+    "chestnuts": "self-collection information; brown theme; no online sales or founder story",
+    "gifting": {
+      "recipient": "self or friend; self by default",
+      "greetingCard": "optional; one per order; proposed free",
+      "messageMaxLength": 240,
+      "billing": "separate from recipient when sending to friend"
+    },
+    "checkout": "guest checkout; visible shipping and total; edit before final review",
+    "demo": "no orders, payments, email or persistent personal data"
+  },
+  "logo": {
+    "source": "assets/logo-original.png",
+    "unchanged": true
+  },
+  "products": [
+    {
+      "id": "kastanie",
+      "name": "Kastanienhonig",
+      "grams": 500,
+      "proposedPriceEUR": 12.9
+    },
+    {
+      "id": "bluete",
+      "name": "Blütenhonig",
+      "grams": 500,
+      "proposedPriceEUR": 9.9
+    },
+    {
+      "id": "duo",
+      "name": "Honigduo",
+      "grams": 1000,
+      "proposedPriceEUR": 22.8
+    },
+    {
+      "id": "geschenk",
+      "name": "Geschenkbox",
+      "grams": 1000,
+      "proposedPriceEUR": 26.8
+    }
+  ]
+}

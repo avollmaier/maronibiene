@@ -1,0 +1,12 @@
+{
+  "apiVersion": 3,
+  "name": "kastaniengold/gift-message",
+  "title": "Kastaniengold Grußkarte",
+  "category": "woocommerce",
+  "icon": "heart",
+  "textdomain": "kastaniengold-core",
+  "parent": ["woocommerce/checkout-fields-block"],
+  "supports": { "html": false },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

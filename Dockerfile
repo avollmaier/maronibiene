@@ -1,0 +1,32 @@
+FROM docker.io/library/wordpress:7.1.2-php8.3-apache@sha256:4abf7a450ee477dde967584f8174d7e03221d224c4971a0c38d84e7254426e64
+
+RUN set -eux; \
+    apt-get update; apt-get install -y --no-install-recommends unzip; \
+    a2enmod headers expires rewrite; \
+    curl -fsSL -o /tmp/woocommerce.zip https://downloads.wordpress.org/plugin/woocommerce.11.1.2.zip; \
+    curl -fsSL -o /tmp/woopayments.zip https://downloads.wordpress.org/plugin/woocommerce-payments.11.1.0.zip; \
+    curl -fsSL -o /tmp/paypal.zip https://downloads.wordpress.org/plugin/woocommerce-paypal-payments.4.1.3.zip; \
+    curl -fsSL -o /tmp/seo.zip https://downloads.wordpress.org/plugin/autodescription.5.1.4.zip; \
+    curl -fsSL -o /tmp/animation.zip https://downloads.wordpress.org/plugin/blocks-animation.3.2.7.zip; \
+    curl -fsSL -o /tmp/translation.zip https://downloads.wordpress.org/plugin/translatepress-multilingual.3.3.7.zip; \
+    curl -fsSL -o /tmp/core-language.zip https://downloads.wordpress.org/translation/core/7.1.2/de_AT.zip; \
+    curl -fsSL -o /tmp/woo-language.zip https://downloads.wordpress.org/translation/plugin/woocommerce/11.1.2/de_DE.zip; \
+    mkdir -p /usr/src/wordpress/wp-content/languages/plugins; \
+    unzip -q /tmp/core-language.zip -d /usr/src/wordpress/wp-content/languages; \
+    unzip -q /tmp/woo-language.zip -d /usr/src/wordpress/wp-content/languages/plugins; \
+    unzip -q /tmp/seo.zip -d /usr/src/wordpress/wp-content/plugins; \
+    unzip -q /tmp/animation.zip -d /usr/src/wordpress/wp-content/plugins; \
+    unzip -q /tmp/translation.zip -d /usr/src/wordpress/wp-content/plugins; \
+    unzip -q /tmp/woopayments.zip -d /usr/src/wordpress/wp-content/plugins; \
+    unzip -q /tmp/paypal.zip -d /usr/src/wordpress/wp-content/plugins; \
+    unzip -q /tmp/woocommerce.zip -d /usr/src/wordpress/wp-content/plugins; \
+    rm -f /tmp/woopayments.zip /tmp/paypal.zip /tmp/woocommerce.zip /tmp/seo.zip /tmp/animation.zip /tmp/translation.zip /tmp/core-language.zip /tmp/woo-language.zip; \
+    apt-get purge -y --auto-remove unzip; rm -rf /var/lib/apt/lists/*
+
+COPY --chown=www-data:www-data wp-content/themes/kastaniengold /usr/src/wordpress/wp-content/themes/kastaniengold
+COPY --chown=www-data:www-data wp-content/plugins/kastaniengold-core /usr/src/wordpress/wp-content/plugins/kastaniengold-core
+COPY --chown=www-data:www-data deploy/railway-health.php /usr/src/wordpress/railway-health.php
+
+ENV WORDPRESS_CONFIG_EXTRA="define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'production'); define('DISALLOW_FILE_EDIT', true); define('FORCE_SSL_ADMIN', true); if (isset(\$_SERVER['HTTP_X_FORWARDED_PROTO']) && \$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { \$_SERVER['HTTPS']='on'; }"
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=5 CMD curl -fsS http://127.0.0.1/railway-health.php || exit 1

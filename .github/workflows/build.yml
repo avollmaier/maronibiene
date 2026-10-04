@@ -1,0 +1,106 @@
+name: Shop tests and build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.19.0'
+          cache: npm
+      - name: Install browser dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Set up isolated shop (WordPress 7.1.2, PHP 8.3, WooCommerce 11.1.2)
+        shell: pwsh
+        run: ./tools/setup-local.ps1
+      - name: Verify local foundation and PHP syntax
+        shell: pwsh
+        run: ./tools/verify-local.ps1
+      - name: Verify imports, stock, gifts, HPOS and operations
+        run: |
+          for check in import commerce gifts operations withdrawal legal privacy plugins product-editor; do
+            docker compose run --rm -T cli eval-file "/project/tools/verify-${check}.php"
+          done
+      - name: Check JavaScript and JSON syntax
+        run: |
+          find wp-content tests tools \( -name '*.js' -o -name '*.cjs' \) -print0 | xargs -0 -r -n1 node --check
+          node -e 'const fs=require("fs"); for(const f of process.argv.slice(1)) JSON.parse(fs.readFileSync(f,"utf8"));' $(find wp-content -name '*.json') railway.json tools/english-translations.json
+      - name: Browser tests
+        run: npm run test:browser
+      - name: Backup, isolated restore and complete native test order
+        run: bash tools/verify-restore.sh --checkout
+      - name: Browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-evidence
+          path: |
+            .local/screens/
+            .local/browser-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Stop test environment
+        if: always()
+        run: docker compose stop
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Package theme and plugin
+        run: |
+          mkdir -p .local/dist
+          (cd wp-content/themes && zip -qr ../../.local/dist/kastaniengold-theme.zip kastaniengold)
+          (cd wp-content/plugins && zip -qr ../../.local/dist/kastaniengold-core.zip kastaniengold-core)
+          unzip -t .local/dist/kastaniengold-theme.zip
+          unzip -t .local/dist/kastaniengold-core.zip
+      - name: Build Railway image
+        run: docker build --pull -t kastaniengold:${{ github.sha }} .
+      - name: Verify image contents and PHP syntax
+        run: |
+          docker run --rm --entrypoint sh kastaniengold:${{ github.sha }} -ec '
+            for plugin in woocommerce woocommerce-payments woocommerce-paypal-payments autodescription blocks-animation translatepress-multilingual kastaniengold-core; do
+              test -d "/usr/src/wordpress/wp-content/plugins/$plugin"
+            done
+            test -f /usr/src/wordpress/wp-content/themes/kastaniengold/theme.json
+            test -f /usr/src/wordpress/wp-content/languages/de_AT.mo
+            test -f /usr/src/wordpress/wp-content/languages/plugins/woocommerce-de_DE.mo
+            php -l /usr/src/wordpress/railway-health.php
+            find /usr/src/wordpress/wp-content/plugins/kastaniengold-core /usr/src/wordpress/wp-content/themes/kastaniengold -name "*.php" -print0 | xargs -0 -n1 php -l
+          '
+      - name: Export Docker image and checksums
+        run: |
+          docker save kastaniengold:${{ github.sha }} | gzip > .local/dist/kastaniengold-image.tar.gz
+          (cd .local/dist && sha256sum *.zip *.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: shop-build-${{ github.sha }}
+          path: .local/dist/
+          if-no-files-found: error
+          retention-days: 14

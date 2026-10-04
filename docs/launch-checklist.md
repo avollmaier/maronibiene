@@ -1,0 +1,34 @@
+# Offene Angaben und Freischaltung
+
+Entwicklungsstand: lokaler Shop mit V5-Hauptseiten, Produktansichten, gemeinsamem Glasbestand, Geschenk-Checkout, HPOS, Packansicht, Terminbuchung, elektronischem Widerruf und Datenschutzwerkzeugen. Aktueller Stand Theme 0.4.16/Core 0.5.9: gemeinsame Navigation, dezente Bewegung, TranslatePress 3.3.7, Live-Warenkorbmarke, reduzierter Footer, einheitliches Impressum und überarbeitete FAQ. Die zwei zuletzt beanstandeten Über-uns-Blöcke sind entfernt. Vollständige Suite mit **119 Browserprüfungen** bestanden, siehe Prüfchronik. Je 49 Gläser als Eröffnungsbestand übernommen. Anbieter-Onboarding, fachliche Angaben und öffentliche Freischaltung bleiben offen. Technische Kaufsperre auf ausdrücklichen Wunsch entfernt.
+
+- [ ] Sorten, Geschmack, Herkunft, Füllmengen, reale Verpackung und Erntemengen bestätigen.
+- [ ] Produktpreise, Steuerbehandlung, Grundpreise und Versandkosten kalkulieren.
+- [ ] Liefergebiet, Lieferbeginn und Lieferzeit bestätigen.
+- [ ] Geschenkbox, kostenlose Karte und Pack-/Druckprozess bestätigen.
+- [x] Gemeinsame Lagerbestände für Sets/Einzelgläser implementieren und native Rückbuchung bei Storno/Fehler lokal mit HPOS prüfen. Reale Bestände und Abwicklung noch abnehmen.
+- [x] Ausdrücklich vorgegebenen Eröffnungsbestand von 49 Gläsern je Sorte lokal übernehmen; keine unabhängigen zusätzlichen Setbestände und kein Auffüllen bei Setup-Wiederholung.
+- [ ] Betreiber-/Kontaktdaten ergänzen.
+- [x] WooPayments und offizielle PayPal-Integration ausgewählt und lokal installiert; Visa/Mastercard/Klarna vorgesehen.
+- [ ] Händler-Onboarding und echte Anbieter-Testabläufe/Webhooks abnehmen.
+- [ ] Rechnungserstellung und Versandprozess festlegen; Umgang mit Rechnung im Geschenk prüfen.
+- [ ] Impressum, Datenschutz, Versand-, Rücktritts-/Widerrufsinformationen fachlich prüfen.
+- [x] Elektronische Rücktrittsfunktion technisch umsetzen und lokal über HTTP, HPOS und Mailfehlerprüfungen testen.
+- [ ] Vollständige Belehrung/Musterformular und produktive Bestätigungszustellung abnehmen.
+- [ ] Vollständige Lebensmittelkennzeichnung und online erforderliche Informationen prüfen.
+- [ ] Datenschutzprozesse, Aufbewahrung, Export-/Löschanfragen festlegen.
+- [ ] Sammeltage, Ort, Bedingungen und gegebenenfalls Anmeldung bestätigen.
+- [ ] Backend, Geschenkfunktion, HPOS, Preis/Bestand, Zahlungen, Mails und personalisierte Cache-Ausnahmen abnehmen.
+- [x] Geschenkmodell lokal mit echter Store API und HPOS prüfen: eine Karte, 240 Unicode-Zeichen, leere Karte, Abwählen, entfernte Box und neue Bestellung ohne alte Nachricht.
+- [x] Packansicht gegen Gäste/ungültige Nonce absichern und HTML-Ausgabe prüfen.
+- [ ] Zugänglichkeitsbefund des nativen WooCommerce-E-Mail-Autocomplete-Feldes beheben (siehe Entscheidungen); gesamte Checkout-Abnahme durchführen.
+- [ ] Getrennte Rechnungsadresse im Freund-Modus zusätzlich mit Tastatur und angemeldetem Kunden prüfen; komfortable automatische Trennung nur mit dokumentierter API.
+- [x] V5-Seiten, Produkte, Warenkorb und Checkout bei 320, 390, 768 und 1440 px automatisiert auf Bilder, Überläufe, JavaScript-Fehler und definierte WCAG-Regeln prüfen; aktuelle Screenshots visuell kontrollieren.
+- [x] Deutsch-/English-Sprachwechsel, native Geschenk-/Warenkorbdaten, übersetzte FAQ und aktuelle Bildbeschreibungen lokal prüfen.
+- [ ] Englische SEO-/Browser-Titel und vollständige sprachbezogene SEO-Ausgabe abschließend integrieren und prüfen.
+- [ ] Tastatur, Fokus, Vergrößerung, Kontrast und gezielten Screenreader-Test durchführen.
+- [x] Sprunglink und Mobilmenü mit reiner Tastatur sowie doppelte Textgröße auf den vier Haupt-/Geschenkseiten bei 320/390/1440 px automatisiert prüfen. Dies ersetzt nicht die übrige manuelle Zugänglichkeitsabnahme.
+- [ ] Wiederherstellung auf Staging testen.
+- [x] Lokale separate Wiederherstellung einschließlich HPOS-Testbestellung, Medienfingerprints und vollständigem nativen Testkauf prüfen. Keine Abnahme eines externen Stagings.
+- [ ] Pflichtangaben auch für einen reinen Vorverkaufsauftritt vervollständigen.
+- [ ] Fachliche und technische Shop-Abnahme abschließen; Veröffentlichung gesondert beauftragen. Keine zusätzliche technische Kaufsperre gemäß aktueller Vorgabe.

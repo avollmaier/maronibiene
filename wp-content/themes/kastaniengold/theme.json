@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "1200px", "wideSize": "1200px" },
+    "useRootPaddingAwareAlignments": true,
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "page", "name": "Leinen", "color": "#F2EBDD" },
+        { "slug": "surface", "name": "Creme", "color": "#FFFCF5" },
+        { "slug": "section", "name": "Sand", "color": "#EBDFC9" },
+        { "slug": "ink", "name": "Text", "color": "#22150B" },
+        { "slug": "secondary", "name": "Sekundärtext", "color": "#5D3A21" },
+        { "slug": "muted", "name": "Hinweistext", "color": "#685C4E" },
+        { "slug": "action", "name": "Honiggold", "color": "#CB963E" },
+        { "slug": "border", "name": "Linie", "color": "#D7C8B1" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        { "slug": "sans", "name": "DM Sans", "fontFamily": "\"DM Sans\", sans-serif", "fontFace": [{ "fontFamily": "DM Sans", "fontStyle": "normal", "fontWeight": "100 900", "src": ["file:./assets/fonts/DMSans-Variable.ttf"] }] },
+        { "slug": "serif", "name": "Libre Caslon Display", "fontFamily": "\"Libre Caslon Display\", Georgia, serif", "fontFace": [{ "fontFamily": "Libre Caslon Display", "fontStyle": "normal", "fontWeight": "400", "src": ["file:./assets/fonts/LibreCaslonDisplay-Regular.ttf"] }] }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Klein", "size": "13px" },
+        { "slug": "body", "name": "Fließtext", "size": "16px" },
+        { "slug": "heading-3", "name": "Überschrift 3", "size": "30px" },
+        { "slug": "heading-2", "name": "Überschrift 2", "size": "clamp(32px, 4vw, 48px)" },
+        { "slug": "display", "name": "Titel", "size": "clamp(43px, 5.3vw, 76px)" }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "var:preset|color|page", "text": "var:preset|color|ink" },
+    "spacing": { "padding": { "left": "0", "right": "0" } },
+    "typography": { "fontFamily": "var:preset|font-family|sans", "fontSize": "16px", "lineHeight": "1.5625" },
+    "elements": {
+      "heading": { "typography": { "fontFamily": "var:preset|font-family|serif", "fontWeight": "400", "lineHeight": "1.08", "letterSpacing": "-0.02em" } },
+      "h1": { "typography": { "fontSize": "var:preset|font-size|display" } },
+      "h2": { "typography": { "fontSize": "var:preset|font-size|heading-2" } },
+      "button": { "color": { "background": "var:preset|color|action", "text": "var:preset|color|ink" }, "border": { "radius": "28px" }, "spacing": { "padding": { "top": "13px", "bottom": "13px", "left": "25px", "right": "25px" } }, "typography": { "fontSize": "14px", "fontWeight": "500" } }
+    }
+  },
+  "customTemplates": [
+    { "name": "kastanien", "title": "Kastanien · braunes Thema", "postTypes": ["page"] }
+  ],
+  "templateParts": [
+    { "name": "header", "title": "Kopfbereich", "area": "header" },
+    { "name": "footer", "title": "Fußbereich", "area": "footer" }
+  ]
+}

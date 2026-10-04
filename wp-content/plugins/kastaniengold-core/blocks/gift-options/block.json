@@ -1,0 +1,11 @@
+{
+  "apiVersion": 3,
+  "name": "kastaniengold/gift-options",
+  "title": "Kastaniengold Geschenkoptionen",
+  "category": "widgets",
+  "icon": "heart",
+  "textdomain": "kastaniengold-core",
+  "supports": { "html": false },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

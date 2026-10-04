@@ -1,0 +1,56 @@
+# Disposable recovery rehearsal only; never points at the development database.
+services:
+  db:
+    image: mariadb:11.4.13@sha256:70cc072b29b4a89ae07abb2d4da2c64678a7f2dfe092751bb51c87d67dc1338b
+    environment:
+      MARIADB_DATABASE: kastaniengold_restore
+      MARIADB_USER: kastaniengold
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Local .env required}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Local .env required}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  wordpress:
+    image: wordpress:7.1.2-php8.3-apache@sha256:4abf7a450ee477dde967584f8174d7e03221d224c4971a0c38d84e7254426e64
+    ports:
+      - "127.0.0.1:8091:80"
+    environment: &restore_environment
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: kastaniengold_restore
+      WORDPRESS_DB_USER: kastaniengold
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Local .env required}
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', 'staging' );
+        define( 'DISALLOW_FILE_MODS', true );
+        define( 'DISABLE_WP_CRON', true );
+        define( 'WP_HTTP_BLOCK_EXTERNAL', true );
+        define( 'WP_MEMORY_LIMIT', '256M' );
+    volumes: &restore_volumes
+      - wordpress:/var/www/html
+      - ./tools:/project/tools:ro,z
+      - ./tools/restore-mail.php:/var/www/html/wp-content/mu-plugins/kastaniengold-restore-mail.php:ro,z
+    depends_on:
+      db:
+        condition: service_healthy
+  cli:
+    image: wordpress:cli-php8.3@sha256:36243da432a0f0a3b56dc3240ecee9b159108d71305e7c064d987a20a465bfde
+    user: "33:33"
+    entrypoint: [wp]
+    environment: *restore_environment
+    volumes: *restore_volumes
+    profiles: [tools]
+    depends_on:
+      db:
+        condition: service_healthy
+  mailpit:
+    image: axllent/mailpit:v1.27.10@sha256:b1f1be18af530d939a11ee8820b379e0c88eeec204d904bfad68862adced3a5a
+    ports:
+      - "127.0.0.1:8026:8025"
+volumes:
+  database:
+  wordpress:

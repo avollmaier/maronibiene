@@ -1,0 +1,83 @@
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const { chromium, expect } = require('@playwright/test');
+const project = process.env.KG_RESTORE_PROJECT;
+if (!/^kastaniengold-restore-restore-[a-z0-9]+$/.test(project || '')) throw new Error('Explicit disposable project required.');
+function fixture(action) {
+    const args = ['compose', '--env-file', '.env', '-f', 'compose.restore.yaml', '-p', project, 'run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/checkout-rehearsal.php', action];
+    return JSON.parse(execFileSync('docker', args, { encoding: 'utf8' }).trim());
+}
+(async () => {
+    const products = fixture('setup');
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(`http://localhost:8091${products.path}`);
+        const gift = page.locator('[data-kg-gift="product"]');
+        await gift.getByRole('radio', { name: 'An einen Freund', exact: true }).check();
+        await gift.getByRole('checkbox').check();
+        await gift.getByLabel('Deine Nachricht (optional)').fill('Danke fürs Helfen! 🌰');
+        await gift.getByLabel('Von (optional)').fill('Alex');
+        await page.locator('.quantity input').fill('2');
+        await page.getByRole('button', { name: 'In den Warenkorb', exact: true }).click();
+        await page.goto('http://localhost:8091/checkout/');
+        await page.locator('#email').fill('checkout-rehearsal@example.invalid');
+        await page.locator('#shipping-country').selectOption('AT');
+        for (const [field, value] of Object.entries({ first_name: 'Nina', last_name: 'Testempfänger', address_1: 'Teststraße 1', postcode: '8455', city: 'Oberhaag' })) await page.locator(`#shipping-${field}`).fill(value);
+        await page.getByRole('checkbox', { name: 'Gleiche Adresse als Rechnungsadresse verwenden', exact: true }).uncheck();
+        await page.locator('#billing-country').selectOption('DE');
+        for (const [field, value] of Object.entries({ first_name: 'Alex', last_name: 'Testkäufer', address_1: 'Teststraße 2', postcode: '10115', city: 'Berlin' })) await page.locator(`#billing-${field}`).fill(value);
+        await expect(page.locator('#kg-checkout-message')).toHaveValue('Danke fürs Helfen! 🌰');
+        await expect(page.getByText('Lokale Test-Vorkasse (keine Zahlung)', { exact: true })).toBeVisible();
+        await page.getByRole('button', { name: 'Zahlungspflichtig bestellen', exact: true }).click();
+        await expect(page).toHaveURL(/order-received/, { timeout: 30000 });
+        await expect(page.locator('.kg-order-confirmation')).toBeVisible();
+        await expect(page.locator('.kg-order-gift')).toContainText('Danke fürs Helfen! 🌰');
+        await expect(page.locator('.kg-order-gift')).toContainText('Von: Alex');
+        await expect(page.locator('.kg-order-gift')).toHaveCount(1);
+        for (const width of [320, 390, 768, 1440]) {
+            await page.setViewportSize({ width, height: 1000 });
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Receipt overflow at ${width}px`);
+            await expect(page.locator('main h1')).toHaveCount(1);
+            await page.screenshot({ path: `.local/screens/order-confirmation-${width}.png`, fullPage: true });
+        }
+        const first = fixture('inspect');
+        assert.equal(first.orders.length, 1);
+        const order = first.orders[0];
+        for (const [key, value] of Object.entries({ status: 'on-hold', paid: false, payment_method: 'bacs', total: '58.50', billing_country: 'DE', shipping_country: 'AT', billing_name: 'Alex', shipping_name: 'Nina', legal_snapshot: true, hpos: true })) assert.equal(order[key], value, key);
+        for (const [key, value] of Object.entries({ mode: 'friend', card: true, message: 'Danke fürs Helfen! 🌰', sender: 'Alex' })) assert.equal(order.gift[key], value, key);
+        assert.deepEqual(first.stock, [5, 5]);
+        await page.reload();
+        assert.deepEqual(fixture('inspect'), first, 'Receipt reload must not duplicate order/stock changes.');
+        const invalid = new URL(page.url());
+        invalid.searchParams.set('key', 'invalid-rehearsal-key');
+        const outsider = await browser.newContext();
+        const privatePage = await outsider.newPage();
+        await privatePage.goto(invalid.toString());
+        await expect(privatePage.locator('.kg-order-gift')).toHaveCount(0);
+        await expect(privatePage.locator('main')).not.toContainText('Danke fürs Helfen!');
+        await outsider.close();
+        const mail = await page.request.get('http://localhost:8026/api/v1/search', { params: { query: 'to:checkout-rehearsal@example.invalid' } });
+        assert.equal(mail.ok(), true);
+        assert.ok((await mail.json()).messages.length >= 1, 'Customer confirmation reached isolated Mailpit.');
+        const receipt = page.url();
+        assert.deepEqual(fixture('expire'), { expired: true });
+        const expiredContext = await browser.newContext();
+        const expiredPage = await expiredContext.newPage();
+        await expiredPage.goto(receipt);
+        await expect(expiredPage.locator('.kg-order-gift')).toHaveCount(0);
+        await expect(expiredPage.locator('main')).not.toContainText('Danke fürs Helfen!');
+        await expect(expiredPage.locator('input[name="email"]')).toBeVisible();
+        await expiredContext.close();
+        await page.goto('http://localhost:8091/cart/');
+        await expect(page.locator('.kg-gift-form')).toBeHidden();
+        const cart = await page.evaluate(async () => (await (await fetch('/wp-json/wc/store/v1/cart')).json()));
+        assert.equal(cart.items.length, 0);
+        assert.deepEqual(fixture('cancel'), { stock: [7, 7], status: 'cancelled' });
+        assert.deepEqual(fixture('cancel'), { stock: [7, 7], status: 'cancelled' });
+        assert.deepEqual(errors, []);
+        console.log(JSON.stringify({ native_checkout: 'passed', payment: 'native offline BACS only; no provider payment', order: order.id, total: order.total, customer_mail: 'captured', cancellation_stock: 'restored exactly once' }, null, 2));
+    } finally { await browser.close(); }
+})().catch(error => { console.error(error.stack); process.exitCode = 1; });

@@ -1,0 +1,47 @@
+const { test, expect } = require('@playwright/test');
+
+test('Gift product → cart → Checkout block preserves a single greeting', async ({ page }) => {
+    test.setTimeout(60000); // Includes native Checkout autosave and several reloads.
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto('/product/geschenkbox/');
+    const product = page.locator('[data-kg-gift="product"]');
+    await expect(product).toBeVisible();
+    await product.getByRole('radio', { name: 'An einen Freund', exact: true }).check();
+    await product.getByRole('checkbox').check();
+    await product.getByLabel('Deine Nachricht (optional)').fill('Danke fürs Helfen! 🌰');
+    await product.getByLabel('Von (optional)').fill('Alex');
+    await page.locator('.quantity input').fill('2');
+    await page.getByRole('button', { name: 'In den Warenkorb', exact: true }).click();
+    await page.goto('/cart/');
+    const cart = page.locator('[data-kg-gift="cart"]');
+    await expect(cart.getByLabel('Deine Nachricht (optional)')).toHaveValue('Danke fürs Helfen! 🌰');
+    await expect(cart.getByRole('radio', { name: 'An einen Freund', exact: true })).toBeChecked();
+    await cart.getByLabel('Deine Nachricht (optional)').fill('Danke aus dem Warenkorb!');
+    await expect(cart.locator('.kg-gift-status')).toHaveText('Geschenkangaben gespeichert.');
+    await page.reload();
+    await expect(cart.getByLabel('Deine Nachricht (optional)')).toHaveValue('Danke aus dem Warenkorb!');
+    await page.goto('/checkout/');
+    expect(errors).toEqual([]);
+    await expect(page.locator('#kg-checkout-message')).toHaveValue('Danke aus dem Warenkorb!');
+    await expect(page.getByRole('textbox', { name: 'Von (optional)', exact: true })).toHaveValue('Alex');
+    await expect(page.locator('.kg-checkout-card')).toContainText('Die Lieferadresse gehört deinem Freund');
+    await expect(page.locator('.kg-card-preview')).toContainText('Danke aus dem Warenkorb!');
+    await page.locator('#kg-checkout-message').fill('Gruß aus dem Checkout 🌰');
+    await expect.poll(async () => page.evaluate(async () => (await (await fetch('/wp-json/wc/store/v1/cart')).json()).extensions['kastaniengold-gift'].message), { timeout: 15000 }).toBe('Gruß aus dem Checkout 🌰');
+    await page.reload();
+    await expect(page.locator('#kg-checkout-message')).toHaveValue('Gruß aus dem Checkout 🌰');
+    await expect(page.getByRole('textbox', { name: 'Von (optional)', exact: true })).toHaveValue('Alex');
+    await page.getByRole('textbox', { name: 'Von (optional)', exact: true }).fill('');
+    await expect.poll(async () => page.evaluate(async () => (await (await fetch('/wp-json/wc/store/v1/cart')).json()).extensions['kastaniengold-gift'].sender), { timeout: 15000 }).toBe('');
+    await page.reload();
+    await expect(page.getByRole('textbox', { name: 'Von (optional)', exact: true })).toHaveValue('');
+    await page.getByRole('checkbox', { name: 'Eine Grußkarte dazulegen (kostenloser Entwurf)', exact: true }).uncheck();
+    await expect(page.locator('#kg-checkout-message')).toHaveCount(0);
+    await expect(page.getByRole('textbox', { name: 'Von (optional)', exact: true })).toHaveCount(0);
+    await expect.poll(async () => page.evaluate(async () => (await (await fetch('/wp-json/wc/store/v1/cart')).json()).extensions['kastaniengold-gift'].sender), { timeout: 15000 }).toBe('');
+    await page.getByRole('checkbox', { name: 'Eine Grußkarte dazulegen (kostenloser Entwurf)', exact: true }).check();
+    await expect(page.locator('#kg-checkout-message')).toHaveValue('');
+    await expect(page.getByRole('textbox', { name: 'Von (optional)', exact: true })).toHaveValue('');
+    expect(errors).toEqual([]);
+});

@@ -1,0 +1,17 @@
+# Configure these in Railway Variables. Never commit real values.
+WORDPRESS_DB_HOST=${{MariaDB.MARIADB_PRIVATE_DOMAIN}}:${{MariaDB.MARIADB_PORT}}
+WORDPRESS_DB_NAME=${{MariaDB.MARIADB_DATABASE}}
+WORDPRESS_DB_USER=${{MariaDB.MARIADB_USER}}
+WORDPRESS_DB_PASSWORD=${{MariaDB.MARIADB_PASSWORD}}
+WORDPRESS_TABLE_PREFIX=wp_
+WP_ENVIRONMENT_TYPE=staging
+
+# Generate long independent random values for every environment.
+WORDPRESS_AUTH_KEY=replace-in-railway
+WORDPRESS_SECURE_AUTH_KEY=replace-in-railway
+WORDPRESS_LOGGED_IN_KEY=replace-in-railway
+WORDPRESS_NONCE_KEY=replace-in-railway
+WORDPRESS_AUTH_SALT=replace-in-railway
+WORDPRESS_SECURE_AUTH_SALT=replace-in-railway
+WORDPRESS_LOGGED_IN_SALT=replace-in-railway
+WORDPRESS_NONCE_SALT=replace-in-railway

@@ -1,0 +1,10 @@
+.env
+.local/
+node_modules/
+vendor/
+wp-content/uploads/
+wp-content/debug.log
+*.sql
+*.sql.gz
+!*.example
+

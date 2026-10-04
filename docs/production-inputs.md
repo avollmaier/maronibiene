@@ -1,0 +1,102 @@
+# Produktionsangaben für die finale Freigabe
+
+Diese Datei ist die Übergabevorlage für die noch fehlenden fachlichen Angaben. Keine Zugangsdaten, API-Schlüssel, echten Kundendaten oder Ausweiskopien eintragen. Geheimnisse werden ausschließlich in der Zielumgebung hinterlegt.
+
+## Betrieb
+
+- Betreibername / Rechtsform: Alois Vollmaier, Landwirt (weitere Rechtsformangaben offen)
+- Vollständige ladungsfähige Anschrift: Kohlberg 29, 8455 Oberhaag, Österreich
+- Öffentliche E-Mail-Adresse: alois.vollm@gmail.com (vom Betreiber bestätigt)
+- Öffentliche Telefonnummer: +43 664 163 66 88
+- Firmenbuchnummer und -gericht, falls vorhanden:
+- UID-Nummer, falls vorhanden:
+- Weitere vorgeschriebene Aufsichts-/Kammerangaben:
+- Verantwortliche Person für Shopfreigabe:
+
+## Produkte
+
+Für jedes Produkt separat bestätigen:
+
+| Feld | Kastanienhonig | Blütenhonig | Honigduo | Geschenkbox |
+| --- | --- | --- | --- | --- |
+| Öffentlicher Produktname |  |  |  |  |
+| Tatsächliche Sorte |  |  |  |  |
+| Geschmackstext freigegeben |  |  |  |  |
+| Nettoinhalt |  |  |  |  |
+| Verkaufspreis inkl. Steuer |  |  |  |  |
+| Steuersatz |  |  |  |  |
+| Reale Anfangsmenge |  |  |  |  |
+| Vollständige Online-Kennzeichnung geprüft |  |  |  |  |
+| Reales Foto / Verpackung freigegeben |  |  |  |  |
+
+- Grundpreisberechnung fachlich bestätigt durch:
+- Umgang mit Verpackungsanteil der Geschenkbox:
+- Rückbuchung bei Storno/Retoure fachlich bestätigt:
+
+## Versand und Geschenkabwicklung
+
+- Liefergebiet: Österreich und Deutschland
+- Versandkosten inkl. Steuer: Entwurf 4,90 EUR AT / 8,90 EUR DE; Kalkulation und Steuerbestätigung offen
+- Kostenloser Versand ab, falls vorgesehen:
+- Bearbeitungszeit:
+- Angegebene Lieferzeit:
+- Versanddienstleister:
+- Rücksendeadresse bei Widerruf: Alois Vollmaier, Kohlberg 29, 8455 Oberhaag, Österreich (bestätigt)
+- Unmittelbare Rücksendekosten bei Widerruf: Käufer trägt Kosten (bestätigt)
+- Tracking vorgesehen: ja / nein
+- Geschenkbox tatsächlich verfügbar: ja / nein
+- Grußkarte kostenlos: ja / nein
+- Karte wird gedruckt / handschriftlich erstellt:
+- Rechnung wird im Paket beigelegt: ja / nein
+- Getrennte Bestellungen für unterschiedliche Empfänger bestätigt: ja / nein
+- Verantwortliche Person für Pack- und Kartenansicht:
+
+## Zahlung und Rechnung
+
+- Gewählter Zahlungsanbieter: WooPayments sowie PayPal
+- PayPal-Kontakt: `alois.vollm@gmail.com`; Kontoverbindung übernimmt der Betreiber. Die E-Mail allein aktiviert keine Zahlungsintegration.
+- Offizielles WooCommerce-Plugin und gewünschte Version: WooPayments 11.1.0; WooCommerce PayPal Payments 4.1.3, vor Updates neu prüfen
+- Zahlungsarten: Visa, Mastercard, Klarna über WooPayments; PayPal über WooCommerce PayPal Payments
+- Händlerkonto im Testmodus vorhanden: ja / nein
+- Testzugang in Staging hinterlegt: ja / nein
+- Webhook-Ziel und Signaturprüfung eingerichtet: ja / nein
+- Rechnungsplugin / externer Rechnungsprozess:
+- Nummernkreis und steuerliche Rechnungsvorgaben geprüft durch:
+
+API-Schlüssel und Webhook-Secrets gehören nicht in diese Datei oder in Git.
+
+## Recht, Datenschutz und E-Mail
+
+- Fachlich freigegebenes Impressum erhalten: ja / nein
+- Datenschutzerklärung erhalten: ja / nein
+- Versandinformationen erhalten: ja / nein
+- Rücktritts-/Widerrufsinformationen erhalten: ja / nein
+- Elektronische Rücktrittsfunktion fachlich geprüft: ja / nein
+- Verantwortlicher für Datenschutzanfragen:
+- Aufbewahrungsfrist für Geschenktexte:
+- Transaktionaler Mailanbieter:
+- Absenderadresse:
+- SPF, DKIM und DMARC auf Staging geprüft: ja / nein
+
+## Zielumgebung
+
+- Hosting / Staging-URL: Railway; Produktionsdomain `kastaniengold.at` bestätigt, Staging-URL und Projektzugang offen
+- WordPress-/WooCommerce-Zielversionen bestätigt:
+- PHP-/Datenbankversionen:
+- HTTPS und Zugangsschutz auf Staging: ja / nein
+- Getrennte Staging-Datenbank: ja / nein
+- Mailfänger statt realem Versand auf Staging: ja / nein
+- Backup vor Deployment vorhanden: ja / nein
+- Wiederherstellungsprobe erfolgreich: ja / nein
+- Cache-Ausnahmen für Warenkorb, Checkout, Konto und Bestellseiten gesetzt: ja / nein
+
+## Freigabeprotokoll
+
+- Produktdaten freigegeben von / Datum:
+- Rechtstexte freigegeben von / Datum:
+- Zahlungs- und Steuerablauf freigegeben von / Datum:
+- Versand-/Packprozess freigegeben von / Datum:
+- Technische Staging-Abnahme von / Datum:
+- Produktionsveröffentlichung ausdrücklich beauftragt von / Datum:
+
+Erst nach diesen Bestätigungen werden Testhinweise entfernt, reale Produkte und Steuern konfiguriert, der ausgewählte Zahlungsanbieter im Testmodus integriert und die Produktionsfreigabe geprüft.

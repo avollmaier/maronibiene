@@ -1,0 +1,156 @@
+[
+  {
+    "file": "01-honig-startseite-desktop.svg",
+    "name": "Honig · Startseite · desktop",
+    "width": 1440,
+    "height": 4130,
+    "overflow": []
+  },
+  {
+    "file": "01-honig-startseite-mobil.svg",
+    "name": "Honig · Startseite · mobil",
+    "width": 390,
+    "height": 5663,
+    "overflow": []
+  },
+  {
+    "file": "02-kastanienhonig-desktop.svg",
+    "name": "Kastanienhonig · Produkt · desktop",
+    "width": 1440,
+    "height": 1452,
+    "overflow": []
+  },
+  {
+    "file": "02-kastanienhonig-mobil.svg",
+    "name": "Kastanienhonig · Produkt · mobil",
+    "width": 390,
+    "height": 2067,
+    "overflow": []
+  },
+  {
+    "file": "03-geschenk-gestalten-desktop.svg",
+    "name": "Geschenk gestalten · desktop",
+    "width": 1440,
+    "height": 1613,
+    "overflow": []
+  },
+  {
+    "file": "03-geschenk-gestalten-mobil.svg",
+    "name": "Geschenk gestalten · mobil",
+    "width": 390,
+    "height": 2477,
+    "overflow": []
+  },
+  {
+    "file": "04-warenkorb-desktop.svg",
+    "name": "Warenkorb · desktop",
+    "width": 1440,
+    "height": 1628,
+    "overflow": []
+  },
+  {
+    "file": "04-warenkorb-mobil.svg",
+    "name": "Warenkorb · mobil",
+    "width": 390,
+    "height": 2467,
+    "overflow": []
+  },
+  {
+    "file": "05-adresse-zahlung-desktop.svg",
+    "name": "Adresse & Zahlung · desktop",
+    "width": 1440,
+    "height": 2450,
+    "overflow": []
+  },
+  {
+    "file": "05-adresse-zahlung-mobil.svg",
+    "name": "Adresse & Zahlung · mobil",
+    "width": 390,
+    "height": 3375,
+    "overflow": []
+  },
+  {
+    "file": "06-bestellung-pruefen-desktop.svg",
+    "name": "Bestellung prüfen · desktop",
+    "width": 1440,
+    "height": 1634,
+    "overflow": []
+  },
+  {
+    "file": "06-bestellung-pruefen-mobil.svg",
+    "name": "Bestellung prüfen · mobil",
+    "width": 390,
+    "height": 2702,
+    "overflow": []
+  },
+  {
+    "file": "07-abschluss-desktop.svg",
+    "name": "Abschluss · desktop",
+    "width": 1440,
+    "height": 1135,
+    "overflow": []
+  },
+  {
+    "file": "07-abschluss-mobil.svg",
+    "name": "Abschluss · mobil",
+    "width": 390,
+    "height": 1325,
+    "overflow": []
+  },
+  {
+    "file": "08-leerer-warenkorb-desktop.svg",
+    "name": "Leerer Warenkorb · desktop",
+    "width": 1440,
+    "height": 1041,
+    "overflow": []
+  },
+  {
+    "file": "08-leerer-warenkorb-mobil.svg",
+    "name": "Leerer Warenkorb · mobil",
+    "width": 390,
+    "height": 1190,
+    "overflow": []
+  },
+  {
+    "file": "09-kastanien-sammeln-desktop.svg",
+    "name": "Kastanien · Selbst sammeln · desktop",
+    "width": 1440,
+    "height": 2249,
+    "overflow": []
+  },
+  {
+    "file": "09-kastanien-sammeln-mobil.svg",
+    "name": "Kastanien · Selbst sammeln · mobil",
+    "width": 390,
+    "height": 3278,
+    "overflow": []
+  },
+  {
+    "file": "12-unsere-geschichte-desktop.svg",
+    "name": "Unsere Geschichte · desktop",
+    "width": 1440,
+    "height": 2591,
+    "overflow": []
+  },
+  {
+    "file": "12-unsere-geschichte-mobil.svg",
+    "name": "Unsere Geschichte · mobil",
+    "width": 390,
+    "height": 3936,
+    "overflow": []
+  },
+  {
+    "file": "10-designsystem-desktop.svg",
+    "name": "Designsystem · desktop",
+    "width": 1440,
+    "height": 2399,
+    "overflow": []
+  },
+  {
+    "file": "11-user-flow-desktop.svg",
+    "name": "User Flow · desktop",
+    "width": 1440,
+    "height": 2142,
+    "overflow": []
+  }
+]
