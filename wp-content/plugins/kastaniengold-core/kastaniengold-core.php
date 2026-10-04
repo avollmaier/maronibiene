@@ -20,6 +20,7 @@ add_action( 'before_woocommerce_init', static function () {
 require_once __DIR__ . '/harvest-bookings.php';
 require_once __DIR__ . '/withdrawal.php';
 require_once __DIR__ . '/privacy.php';
+require_once __DIR__ . '/performance.php';
 require_once __DIR__ . '/multilingual.php';
 // Personalised cards and addresses must never enter a translation dictionary.
 add_filter( 'trp_no_translate_selectors', static function ( $selectors ) {

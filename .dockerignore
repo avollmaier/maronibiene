@@ -13,6 +13,9 @@
 !deploy/bootstrap-content.php
 !deploy/bootstrap-plugins.php
 !deploy/bootstrap-schema.php
+!deploy/performance.ini
+!deploy/apache-performance.conf
+!deploy/prepare-cache.php
 !tools/
 !tools/seed-site.php
 !tools/refine-copy.php

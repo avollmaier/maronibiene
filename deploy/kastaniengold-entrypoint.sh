@@ -13,6 +13,14 @@ if [ "${1:-}" = apache2-foreground ]; then
     /usr/local/bin/docker-ensure-installed.sh
     if [ "${KG_AUTO_SETUP:-1}" = 1 ]; then
         php /opt/kastaniengold/deploy/bootstrap.php
+        if [ "${KG_PAGE_CACHE:-1}" = 1 ]; then
+            # Retain operator configuration and add the official cache drop-in.
+            WORDPRESS_CONFIG_EXTRA="${WORDPRESS_CONFIG_EXTRA:-}
+if (!defined('WP_CACHE')) { define('WP_CACHE', true); }
+if (!defined('WPCACHEHOME')) { define('WPCACHEHOME', __DIR__ . '/wp-content/plugins/wp-super-cache/'); }"
+            export WORDPRESS_CONFIG_EXTRA
+            php /opt/kastaniengold/deploy/prepare-cache.php
+        fi
     fi
     exec apache2-foreground
 fi

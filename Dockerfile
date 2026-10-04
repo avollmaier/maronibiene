@@ -10,6 +10,7 @@ RUN set -eux; \
     curl -fsSL -o /tmp/seo.zip https://downloads.wordpress.org/plugin/autodescription.5.1.4.zip; \
     curl -fsSL -o /tmp/animation.zip https://downloads.wordpress.org/plugin/blocks-animation.3.2.7.zip; \
     curl -fsSL -o /tmp/translation.zip https://downloads.wordpress.org/plugin/translatepress-multilingual.3.3.7.zip; \
+    curl -fsSL -o /tmp/cache.zip https://downloads.wordpress.org/plugin/wp-super-cache.3.1.4.zip; \
     curl -fsSL -o /tmp/core-language.zip https://downloads.wordpress.org/translation/core/7.1.2/de_AT.zip; \
     curl -fsSL -o /tmp/woo-language.zip https://downloads.wordpress.org/translation/plugin/woocommerce/11.1.2/de_DE.zip; \
     mkdir -p /usr/src/wordpress/wp-content/languages/plugins; \
@@ -18,10 +19,11 @@ RUN set -eux; \
     unzip -q /tmp/seo.zip -d /usr/src/wordpress/wp-content/plugins; \
     unzip -q /tmp/animation.zip -d /usr/src/wordpress/wp-content/plugins; \
     unzip -q /tmp/translation.zip -d /usr/src/wordpress/wp-content/plugins; \
+    unzip -q /tmp/cache.zip -d /usr/src/wordpress/wp-content/plugins; \
     unzip -q /tmp/woopayments.zip -d /usr/src/wordpress/wp-content/plugins; \
     unzip -q /tmp/paypal.zip -d /usr/src/wordpress/wp-content/plugins; \
     unzip -q /tmp/woocommerce.zip -d /usr/src/wordpress/wp-content/plugins; \
-    rm -f /tmp/woopayments.zip /tmp/paypal.zip /tmp/woocommerce.zip /tmp/seo.zip /tmp/animation.zip /tmp/translation.zip /tmp/core-language.zip /tmp/woo-language.zip; \
+    rm -f /tmp/woopayments.zip /tmp/paypal.zip /tmp/woocommerce.zip /tmp/seo.zip /tmp/animation.zip /tmp/translation.zip /tmp/cache.zip /tmp/core-language.zip /tmp/woo-language.zip; \
     apt-get purge -y --auto-remove unzip; rm -rf /var/lib/apt/lists/*
 
 COPY --chown=www-data:www-data wp-content/themes/kastaniengold /usr/src/wordpress/wp-content/themes/kastaniengold
@@ -29,6 +31,10 @@ COPY --chown=www-data:www-data wp-content/plugins/kastaniengold-core /usr/src/wo
 COPY --chown=www-data:www-data deploy/railway-health.php /usr/src/wordpress/railway-health.php
 COPY --chmod=755 deploy/kastaniengold-entrypoint.sh /usr/local/bin/kastaniengold-entrypoint
 COPY --from=cli /usr/local/bin/wp /usr/local/bin/wp
+COPY deploy/performance.ini /usr/local/etc/php/conf.d/kastaniengold-performance.ini
+COPY deploy/apache-performance.conf /etc/apache2/conf-available/kastaniengold-performance.conf
+RUN a2enconf kastaniengold-performance
+COPY deploy/prepare-cache.php /opt/kastaniengold/deploy/
 COPY deploy/bootstrap.php deploy/bootstrap-plugins.php deploy/bootstrap-schema.php deploy/bootstrap-content.php /opt/kastaniengold/deploy/
 COPY tools/seed-site.php tools/refine-copy.php tools/refine-navigation.php tools/refine-about.php tools/refine-faq.php tools/refine-media-labels.php tools/seed-legal.php tools/refine-imprint.php tools/seed-checkout.php tools/seed-search-branding.php tools/refine-seo-copy.php tools/seed-animations.php tools/configure-languages.php tools/seed-translations.php tools/site-content.php tools/media-labels.php tools/faq-copy.php tools/legal-layout.php tools/legal-withdrawal-content.php tools/english-translations.json /opt/kastaniengold/tools/
 COPY project-files/assets/logo-original.png project-files/assets/honigduo-produkt.png project-files/assets/geschenkbox-produkt.png project-files/assets/kastanienhonig-produkt.png project-files/assets/bluetenhonig-produkt.png project-files/assets/kastanien.png project-files/assets/alois.jpg project-files/assets/nina.jpg project-files/assets/bienenwabe.jpg /opt/kastaniengold/assets/

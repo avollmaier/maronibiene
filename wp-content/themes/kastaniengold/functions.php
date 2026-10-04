@@ -1,6 +1,9 @@
 <?php
 /** Presentation assets only. Business rules belong to kastaniengold-core. */
 defined( 'ABSPATH' ) || exit;
+// Operator request: omit WordPress' additional skip-to-content link from V5.
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_block_template_skip_link' );
+remove_action( 'wp_footer', 'the_block_template_skip_link' );
 // Some de_AT core catalogues return the generic "de" HTML language label.
 // Preserve every other language/direction attribute and expose our actual region.
 add_filter( 'language_attributes', static function ( $attributes ) {
