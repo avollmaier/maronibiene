@@ -36,7 +36,7 @@ test('General origin uses districts; exact places remain for locations and activ
     await expect(page.locator('main')).not.toContainText('Bedingungen veröffentlichen wir');
 });
 
-for (const width of [320, 390, 1440]) {
+for (const width of [320, 390, 900, 1440]) {
     test(`Header count follows native cart changes without counting set components at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 1000 });
         await page.goto('/product/geschenkbox/');
@@ -59,17 +59,21 @@ for (const width of [320, 390, 1440]) {
         await row.locator('.wc-block-components-quantity-selector__button--minus').click();
         await expect(badge).toHaveText('3');
         const spacing = await badge.evaluate(e => {
-            const link = e.closest('a').getBoundingClientRect(), number = e.getBoundingClientRect();
-            return { offset: number.left - link.left, top: number.top - link.top, radius: getComputedStyle(e).borderRadius, overflow: document.documentElement.scrollWidth > innerWidth };
+            const icon = e.closest('.kg-cart-icon').getBoundingClientRect(), number = e.getBoundingClientRect();
+            const label = e.closest('a').querySelector('.kg-cart-label').getBoundingClientRect();
+            return { touchesIcon: number.left < icon.right && number.right > icon.left && number.bottom > icon.top,
+                coversLabel: number.right > label.left, inViewport: number.left >= 0 && number.right <= innerWidth,
+                overflow: document.documentElement.scrollWidth > innerWidth };
         });
-        expect(spacing.offset).toBe(13);
-        expect(spacing.top).toBe(5);
-        expect(spacing.radius).toBe('50%');
+        expect(spacing.touchesIcon).toBe(true);
+        expect(spacing.coversLabel).toBe(false);
+        expect(spacing.inViewport).toBe(true);
         expect(spacing.overflow).toBe(false);
         await page.reload();
         await expect(badge).toHaveText('3');
         await page.goto('/geschichte/');
         await expect(badge).toHaveText('3');
+        await page.locator('.kg-nav-inner').screenshot({ path: `.local/screens/cart-count-${width}.png` });
         await page.goto('/cart/');
         await row.locator('.wc-block-cart-item__remove-link').click();
         await expect(badge).toBeHidden();

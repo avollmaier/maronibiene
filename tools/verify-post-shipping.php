@@ -2,7 +2,7 @@
 /** Integration checks only in the disposable deployment database. */
 if ( 'staging' !== wp_get_environment_type() || 'kg_deploy_test' !== DB_NAME || 'https://deploy-test.example.invalid' !== get_option( 'home' ) ) { WP_CLI::error( 'Isolated deployment test only.' ); }
 use Kastaniengold\Core\Post_Shipping;
-$assert = static function ( $condition, $message ) { if ( ! $condition ) { throw new RuntimeException( $message ); } WP_CLI::log( 'PASS: ' . $message ); };
+$assert = static function ( $condition, $message ) { if ( ! $condition ) { WP_CLI::error( $message ); } WP_CLI::log( 'PASS: ' . $message ); };
 $api = static function ( $data, $route = 'cart/update-customer' ) {
     $request = new WP_REST_Request( 'POST', '/wc/store/v1/' . $route );
     $request->set_header( 'Nonce', wp_create_nonce( 'wc_store_api' ) );

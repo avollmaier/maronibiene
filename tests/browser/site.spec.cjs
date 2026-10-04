@@ -59,7 +59,7 @@ test('Filters preserve focus, reload, back/forward and work without JavaScript',
 test('Mobile menu closes after anchor selection and supports Escape', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    await expect(page.locator('.kg-mobile-tabs')).toBeVisible();
+    await expect(page.locator('.kg-mobile-tabs')).toHaveCount(0);
     const open = page.locator('.wp-block-navigation__responsive-container-open');
     await open.click();
     await expect(page.locator('.is-menu-open')).toBeVisible();

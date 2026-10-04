@@ -2,12 +2,18 @@ const { test, expect } = require('@playwright/test');
 for (const width of [320, 390, 768, 900]) {
     test(`Mobile menu covers the viewport and keeps all links usable at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 480 });
-        for (const route of ['/', '/kastanien/', '/en/']) {
+        let referenceStyle;
+        for (const route of ['/', '/kastanien/', '/geschichte/', '/product/geschenkbox/', '/cart/', '/checkout/', '/en/']) {
             await page.goto(route);
             const open = page.locator('.wp-block-navigation__responsive-container-open');
+            expect(await open.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, border: getComputedStyle(el).borderWidth, shadow: getComputedStyle(el).boxShadow }))).toEqual({ background: 'rgba(0, 0, 0, 0)', border: '0px', shadow: 'none' });
             await open.click();
             const menu = page.locator('.is-menu-open');
             await expect(menu).toBeVisible();
+            await expect(menu.locator('.kg-menu-brand img')).toBeVisible();
+            const style = await menu.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color, font: getComputedStyle(el.querySelector('a')).fontFamily }));
+            referenceStyle ??= style;
+            expect(style, route).toEqual(referenceStyle);
             const bounds = await menu.boundingBox();
             expect(bounds.x).toBe(0);
             expect(bounds.y).toBe(0);
@@ -15,6 +21,9 @@ for (const width of [320, 390, 768, 900]) {
             expect(bounds.height).toBe(480);
             const links = menu.getByRole('link');
             await expect(links).toHaveCount(4);
+            const brandBox = await menu.locator('.kg-menu-brand').boundingBox();
+            const firstLinkBox = await links.first().boundingBox();
+            expect(firstLinkBox.y).toBeGreaterThan(brandBox.y + brandBox.height);
             for (const link of await links.all()) {
                 await link.scrollIntoViewIfNeeded();
                 await expect(link).toBeInViewport();
@@ -29,9 +38,24 @@ for (const width of [320, 390, 768, 900]) {
             }
             await page.keyboard.press('Escape');
             await expect(open).toBeFocused();
+            await expect(open).toHaveCSS('outline-style', 'solid');
+            await expect(open).toHaveCSS('outline-width', '2px');
         }
     });
 }
+test('Mobile touch closes the menu without leaving a framed burger button', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto('http://localhost:8080/');
+    const open = page.locator('.wp-block-navigation__responsive-container-open');
+    await open.tap();
+    const close = page.locator('.is-menu-open .wp-block-navigation__responsive-container-close');
+    await expect(close).toBeVisible();
+    await close.tap();
+    await expect(page.locator('.is-menu-open')).toHaveCount(0);
+    expect(await open.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, border: getComputedStyle(el).borderWidth, shadow: getComputedStyle(el).boxShadow, outline: getComputedStyle(el).outlineStyle }))).toEqual({ background: 'rgba(0, 0, 0, 0)', border: '0px', shadow: 'none', outline: 'none' });
+    await context.close();
+});
 for (const width of [320, 390, 768, 900, 1024, 1440]) {
     test(`Shared header logo and navigation alignment at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });

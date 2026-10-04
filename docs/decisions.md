@@ -1,6 +1,16 @@
 # Umsetzungsentscheidungen
 
+## 4. Oktober 2026 · Mobiler Warenkorbzähler und rahmenloser Burger
+
+Theme 0.4.21: Betreiber meldet einen fehlenden mobilen Zähler und den hellen Rahmen um den Menübutton. Der Zählerstand aktualisierte sich in der lokalen nativen Warenkorbprüfung bereits korrekt; seine absolute Position war jedoch an die volle, mobil rechtsbündige Linkfläche gebunden. Ein eigener dekorativer Symbolbereich bindet die Zahl jetzt direkt an die Tasche, unabhängig von der Linkbreite. Text und Live-Status bleiben getrennt, WooCommerce bleibt die Datenquelle. Keine Aussage über einen untersuchten produktiven Warenkorbzustand.
+
+Öffnen-/Schließenbutton haben transparente Fläche, keinen Rand und keinen Schatten. Nach Touch-Bedienung bleibt kein Fokusrahmen stehen; bei Tastaturbedienung ist ein brauner 2-px-Fokus sichtbar. Zielgröße bleibt mindestens 48 px. Die gemeinsame Navigation gilt weiterhin für alle Seiten; keine Initialversorgung oder Shopdaten geändert.
+
 ## 4. Oktober 2026 – Erstpreise und mobiles Menü
+
+Theme 0.4.20: Auf ausdrücklichen Betreiberauftrag entfallen die zusätzlichen mobilen Honig-/Kastanien-Tabs aus dem gemeinsamen Header. Alle Templates verwenden denselben Header und denselben nativen Menüdialog mit Original-Logo, Libre Caslon Display, cremefarbener Fläche und vier großen Linkzeilen. Auch auf der Kastanienseite bleibt die Menüpalette gleich; der Seiteninhalt behält sein Kastanienthema. Warenkorb und Sprachwahl bleiben direkt erreichbar. Keine fünf seitenabhängigen Menüvarianten. Die Prüfansicht bei 390 px wurde visuell kontrolliert; Logo und Linkliste erhalten einen getrennten Bereich.
+
+Core 0.5.15: Der WooCommerce-Zusatzfeldhook validiert die endgültige Lieferadresse, wird jedoch beim partiellen `cart/update-customer` nicht ausgeführt. Gemeinsame Länder-/Gebietsvalidierung deshalb zusätzlich am dokumentierten WordPress-Filter [rest_request_before_callbacks](https://developer.wordpress.org/reference/hooks/rest_request_before_callbacks/) für die zwei Store-API-Routen. Native Länder-/PLZ-Prüfung und Berechnung bleiben bei WooCommerce. Rechnungsadresse bleibt unabhängig. Integrationstest prüft tatsächlich alle 27 Länder, gesperrte Gebiete und abschließenden Checkout; ein Abschlussmarker verhindert einen fälschlich grünen, nicht vollständig ausgeführten Test.
 
 Weitere ausdrückliche Aufträge erweitern die einmalige Erstversorgung auf 27 EU-Länder und mengenabhängige PM-45/70/120-Tarife. Das eigene Core-Plugin verwendet die native Shipping Method API und den nativen Block-/Store-API-Adressvalidierungshook. Standardkapazitäten werden auf Betreiberwunsch berechnet statt behauptet gemessen: 2/6/12 Plätze, 0,75 kg pro Platz und 0,75 kg Verpackung je Paket; Geschenkbox vier Plätze. Mehrpakete, gemeinsame Warenkörbe und das 10-kg-Limit werden serverseitig berücksichtigt. Details und Postquellen in [shipping.md](shipping.md). Keine Commerce-Migration für abgeschlossene Shops. Erstprodukte erhalten direkt aktuelle Kurz- und Langbeschreibungen; die lokale Preis-/Bestandsanlage überschreibt diese nicht mehr mit alten Texten. Fachliche Produktprüfung bleibt erforderlich.
 

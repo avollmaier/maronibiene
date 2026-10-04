@@ -89,14 +89,34 @@ final class Post_Shipping {
 
 add_action( 'woocommerce_shipping_init', static function () { require_once __DIR__ . '/post-shipping-method.php'; } );
 add_filter( 'woocommerce_shipping_methods', static function ( $methods ) { $methods['kastaniengold_post'] = __NAMESPACE__ . '\\Post_Shipping_Method'; return $methods; } );
-add_action( 'woocommerce_blocks_validate_location_address_fields', static function ( $errors, $fields, $group ) {
-    if ( 'shipping' !== $group || empty( $fields['country'] ) ) { return; }
+/** Shared validation for partial cart updates and the final checkout address. */
+function validate_post_destination( $errors, $fields ) {
+    if ( empty( $fields['country'] ) ) { return; }
     $country = $fields['country'];
     if ( ! isset( WC()->countries->get_shipping_countries()[ $country ] ) || ! in_array( $country, Post_Shipping::countries(), true ) ) {
         $errors->add( 'kg_shipping_country', __( 'Bitte wähle ein unterstütztes EU-Lieferland.', 'kastaniengold-core' ) );
     } elseif ( Post_Shipping::excluded( $country, $fields['postcode'] ?? '' ) ) {
         $errors->add( 'kg_shipping_territory', __( 'An diese Postleitzahl liefern wir mit der Post-Paketmarke nicht. Bitte wähle eine Lieferadresse im unterstützten EU-Gebiet.', 'kastaniengold-core' ) );
     }
+}
+add_action( 'woocommerce_blocks_validate_location_address_fields', static function ( $errors, $fields, $group ) {
+    if ( 'shipping' === $group ) { validate_post_destination( $errors, $fields ); }
+}, 10, 3 );
+// CartUpdateCustomer validates native fields but does not run the additional-field hook.
+add_filter( 'rest_request_before_callbacks', static function ( $response, $handler, $request ) {
+    if ( null !== $response || 'POST' !== $request->get_method() || ! in_array( $request->get_route(), array( '/wc/store/v1/cart/update-customer', '/wc/store/v1/checkout' ), true ) ) { return $response; }
+    $fields = $request->get_param( 'shipping_address' );
+    if ( ! is_array( $fields ) ) { return $response; }
+    // Partial postcode edits inherit the existing destination country.
+    if ( empty( $fields['country'] ) && WC()->customer ) { $fields['country'] = WC()->customer->get_shipping_country(); }
+    if ( ! isset( $fields['postcode'] ) && WC()->customer ) { $fields['postcode'] = WC()->customer->get_shipping_postcode(); }
+    $errors = new \WP_Error();
+    validate_post_destination( $errors, $fields );
+    if ( $errors->has_errors() ) {
+        foreach ( $errors->get_error_codes() as $code ) { $errors->add_data( array( 'status' => 400 ), $code ); }
+        return $errors;
+    }
+    return $response;
 }, 10, 3 );
 add_filter( 'woocommerce_package_rates', static function ( $rates, $package ) {
     $destination = $package['destination'];

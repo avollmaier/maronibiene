@@ -25,7 +25,7 @@ add_action( 'wp_enqueue_scripts', static function () {
     wp_enqueue_script( 'kastaniengold-site', get_theme_file_uri( 'assets/site.js' ), $dependencies, wp_get_theme()->get( 'Version' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
     wp_set_script_translations( 'kastaniengold-site', 'kastaniengold', get_template_directory() . '/languages' );
 } );
-/** One navigation state for desktop links, mobile shortcuts and assistive technology. */
+/** One navigation state for the shared header and assistive technology. */
 function kastaniengold_navigation_section(): string {
     if ( is_page_template( 'kastanien' ) ) { return 'chestnuts'; }
     $pages = get_option( 'kastaniengold_seed_pages', array() );
@@ -77,6 +77,14 @@ add_filter( 'render_block_core/site-logo', static function ( $html, $block ) {
     $processor = new WP_HTML_Tag_Processor( $html );
     if ( $processor->next_tag( 'img' ) ) { $processor->set_attribute( 'alt', 'Kastaniengold' ); }
     return $processor->get_updated_html();
+}, 10, 2 );
+// The native dialog keeps WordPress focus handling; reuse the configured original logo.
+add_filter( 'render_block_core/navigation', static function ( $html, $block ) {
+    if ( ! str_contains( $block['attrs']['className'] ?? '', 'kg-navigation' ) ) { return $html; }
+    $logo_id = (int) get_theme_mod( 'custom_logo' );
+    if ( ! $logo_id ) { return $html; }
+    $logo = '<div class="kg-menu-brand" aria-hidden="true">' . wp_get_attachment_image( $logo_id, 'full', false, array( 'alt' => '', 'loading' => 'eager' ) ) . '</div>';
+    return preg_replace_callback( '/(<div\b[^>]*class="[^"]*\bwp-block-navigation__responsive-dialog\b[^"]*"[^>]*>)/', static fn( $match ) => $match[1] . $logo, $html, 1 ) ?? $html;
 }, 10, 2 );
 add_filter( 'render_block_core/image', static function ( $html, $block ) {
     $id = (int) ( $block['attrs']['id'] ?? 0 );

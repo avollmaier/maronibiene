@@ -46,7 +46,7 @@ Tarife/Steuerstatus: **Versand → Versandzonen → jeweilige Zone → Kastanien
 
 ## Adressprüfung
 
-WooCommerce prüft Postleitzahlen länderspezifisch, etwa AT vierstellig, DE fünfstellig, NL alphanumerisch und PL/SE mit deren Formaten. Keine globale österreichische Regel. Der dokumentierte Block-/Store-API-Hook `woocommerce_blocks_validate_location_address_fields` prüft zusätzlich die **Lieferadresse** und gibt Fehler über die native Validierung zurück. Rechnungsadresse wird nicht auf die Lieferländer eingeschränkt.
+WooCommerce prüft Postleitzahlen länderspezifisch, etwa AT vierstellig, DE fünfstellig, NL alphanumerisch und PL/SE mit deren Formaten. Keine globale österreichische Regel. Der dokumentierte Block-/Store-API-Hook `woocommerce_blocks_validate_location_address_fields` prüft zusätzlich die **Lieferadresse** und gibt Fehler über die native Validierung zurück. Beim partiellen `cart/update-customer` läuft dieser Zusatzfeldhook nicht; deshalb prüft die gemeinsame Regel zusätzlich über den dokumentierten WordPress-Filter [rest_request_before_callbacks](https://developer.wordpress.org/reference/hooks/rest_request_before_callbacks/) die beiden Store-API-Routen vor dem Callback. Rechnungsadresse wird nicht auf die Lieferländer eingeschränkt.
 
 Die Post schließt Überseegebiete und alle Gebiete außerhalb des EU-Zoll-/Steuergebiets aus. Länder mit eigenen ISO-Codes wie AX, GL, FO, GP, RE, GF, GG und JE stehen nicht in der Lieferliste. Zusätzlich werden erfasste Sondergebiete innerhalb regulärer Ländercodes anhand der Liefer-PLZ ausgeschlossen: ES 35/38/51/52, FR 97/98, FI 22, DE 27498/78266, IT 23041/22061, GR 63086. Dort werden auch bei direkten Warenkorbanfragen keine Versandraten ausgegeben.
 
