@@ -144,6 +144,8 @@ Vor Updates Datenbank und Uploads sichern, genaue Versionen protokollieren und z
 
 ## Sicherung und Wiederherstellung
 
+Für Railway ist zusätzlich eine geprüfte Inhaltsmigration erforderlich: Das Docker-Image enthält weder die lokale Shopdatenbank noch Uploads. Eine Weiterleitung auf `/wp-admin/install.php` ist kein erfolgreich übernommener Shop. Datenbank/Präfix zuerst prüfen und lokale Testbackups nicht ungeprüft produktiv importieren; Ablauf und Sicherheitsgrenzen in [Railway-Erstübernahme](docs/railway.md#warum-wp-admininstallphp-erscheint).
+
 Lokale Sicherung in den ignorierten Ordner `.local`:
 
 ```powershell

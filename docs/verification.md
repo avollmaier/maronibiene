@@ -1,5 +1,25 @@
 # Tatsächlich ausgeführte Prüfungen
 
+## 4. Oktober 2026 · Weiterleitung zum Installer
+
+Auf Betreiberhinweis direkte read-only HTTPS-Prüfung: `/` antwortet **302** mit Location `https://kastaniengold-production.up.railway.app/wp-admin/install.php`, ohne Datenbankfehlermeldung im Antworttext. Separater GET auf den Installer endet nach 15 Sekunden im Timeout; weder erfolgreiches Formular noch Installation behauptet. Das ist ein neuer externer Zustand, nicht weiterhin pauschal HTTP 500. Tatsächliche Zieldatenbank/Tabellenpräfix weiterhin nicht einsehbar; leere Datenbank ist plausibel, aber nicht bewiesen.
+
+Railway-/README-Übergabe ergänzt: Code-Deployment ist keine Inhaltsmigration; Ziel-/Präfixprüfung vor Neuinstallation, Staging-Übergabekopie, keine ungeprüfte Übernahme lokaler Testkonten/Bestellungen/Demo-Termine, Datenbank/Uploads gemeinsam und serialisierungssicherer URL-Abgleich. Kein Import/Installer-Submit/Reset, kein E-Mail-Versand und keine externe Mutation durchgeführt. Theme/Core unverändert, aktueller 123er-Lauf bleibt gültiger lokaler Teststand, keine externe Produktionsabnahme.
+
+## 4. Oktober 2026 · Railway erreicht PHP, WordPress-Datenbankverbindung schlägt fehl
+
+Erneute öffentliche Leseprüfung: `/railway-health.php` **200**, Text `ok`; sechs WordPress-Routen (`/`, `/geschichte/`, `/kastanien/`, `/en/`, `/cart/`, `/wp-json/`) jeweils **500**, HTML-Titel `Database Error`, „Error establishing a database connection“. Kein Installer ausgelöst und keine Daten verändert. Dies ersetzt den vorherigen aktuellen 502-Befund durch einen konkreteren Datenbank-Verbindungsbefund; der leichte Healthcheck ist kein Datenbank-/Shoptest.
+
+Variablenvorlage korrigiert: Railway-eigenes `RAILWAY_PRIVATE_DOMAIN` statt unbelegt vorhandener `MARIADB_PRIVATE_DOMAIN`, Standard-MariaDB-Port 3306 explizit, Apache-/Healthcheck-Port 80 ergänzt. Service-/Variablennamen und alternative MySQL-Template-Namen erklärt. Offizielle Railway-Dokumentation bestätigt private Domain und Service-Referenzsyntax. Keine externe Konfiguration/Passwörter eingesehen oder geändert, kein Datenbankreset. Theme/Core unverändert; der vorangehende vollständige 123er-Lauf bleibt der aktuelle lokale Browserbeleg. Externe DNS-/TCP-/Authentifizierungsursache ohne verbundenen Verwaltungszugriff noch nicht abschließend bestimmbar.
+
+## 4. Oktober 2026 · Gesamtlauf nach CI-Korrekturen und Railway-HTTP-Abgleich
+
+Aktueller Stand Theme **0.4.17/Core 0.5.12**, saubere Arbeitskopie vor Beginn, anschließend nur Übergabedokumentation korrigiert. Vollständiger Browserlauf `PLAYWRIGHT_JSON_OUTPUT_NAME=.local/browser-full-0.5.12.json npm run test:browser -- --reporter=list,json`: **123/123 bestanden, 6,4 Minuten**, Exit 0. Dauerhaftes JSON: Start `2026-10-04T12:22:54.587Z`, Dauer 382789 ms, expected 123, skipped/unexpected/flaky jeweils 0. Einschließlich beider Editor-Einstiegsfälle, aller Sprach-/Cookieassertionen, 14 öffentlicher Texte/Metadaten ohne 2027-Ankündigung, responsiver Header/Footer/FAQ/Seiten, 200-%-Text, Geschenk-/Warenkorb-/Checkout-, Pack- und Widerrufsprüfungen. Aktuelle read-only Pluginprüfung bestanden: native Cart/Checkout und HPOS aktiv; Händler-Gateways weiterhin deaktiviert/unverfügbar. Kein externer CI-Erfolg daraus abgeleitet.
+
+Neu gelieferter Betreiberlog bestätigt erfolgreichen Apache-Prefork-Start. Öffentliche HTTPS-GETs gegen `kastaniengold-production.up.railway.app/` und `/railway-health.php` liefern dagegen Railway **502**; Wiederholung des Healthchecks ebenfalls 502. Lokal Apache `*:80` bestätigt. Tatsächlicher Railway-Target-Port/Servicevariable nicht zugänglich; Portabweichung ist eine Hypothese, kein bewiesener Serverbefund. Konkreter Abgleich `PORT=80`/Domain-Target-Port 80 in [Railway-Anleitung](railway.md) ergänzt. Keine Produktionsvariablen geändert, kein Deployment gestartet, kein Datenbankzugriff und keine reale Zahlung. Öffentliche Erreichbarkeit bleibt ein belegter Restpunkt.
+
+README-Footerbeschreibung und Versionsstand der Freischaltungscheckliste aktualisiert; öffentliche Inhalte unverändert. Gesamtziel weiterhin nicht als erreicht markiert: produktive Erreichbarkeit, Händler-Testereignisse, fachliche/rechtliche Abnahme und manuelle Zugänglichkeitsabnahme fehlen.
+
 ## 4. Oktober 2026 · Gemeldete GitHub-CI-Fehler
 
 Betreiber lieferte die vollständigen Assertionen: externe Anfrage an `s.w.org`, deutsches `<html lang="de">` statt regionalem `de-AT`, fehlender starr als „Einstellungen“ gesuchter Editorbutton und generische `ERR_NETWORK_CHANGED`-Konsolenmeldungen. Keine falsche Gleichsetzung mit einem lokal zuvor grünen Lauf. Direkter Zugriff auf die Workflow-Liste des nun vorhandenen Repositorys über die GitHub-Verbindung antwortete 404; die externe Ursachenanalyse basiert daher auf den gelieferten Logs und den tatsächlichen WordPress-/Pluginquellen, nicht auf angeblich heruntergeladenen CI-Artefakten.

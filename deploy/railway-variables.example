@@ -1,5 +1,12 @@
 # Configure these in Railway Variables. Never commit real values.
-WORDPRESS_DB_HOST=${{MariaDB.MARIADB_PRIVATE_DOMAIN}}:${{MariaDB.MARIADB_PORT}}
+# Apache in this image listens on 80; also set the public domain target port to 80.
+PORT=80
+# Example for a service named MariaDB using the official MariaDB image and default
+# internal SQL port 3306. Replace the namespace with the actual service name.
+# RAILWAY_PRIVATE_DOMAIN is supplied by Railway; MARIADB_PRIVATE_DOMAIN is not.
+WORDPRESS_DB_HOST=${{MariaDB.RAILWAY_PRIVATE_DOMAIN}}:3306
+# These three keys must exist in that MariaDB service. Railway's MySQL template
+# uses MYSQLDATABASE / MYSQLUSER / MYSQLPASSWORD instead: use its actual keys.
 WORDPRESS_DB_NAME=${{MariaDB.MARIADB_DATABASE}}
 WORDPRESS_DB_USER=${{MariaDB.MARIADB_USER}}
 WORDPRESS_DB_PASSWORD=${{MariaDB.MARIADB_PASSWORD}}
