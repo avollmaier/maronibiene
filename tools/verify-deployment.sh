@@ -64,7 +64,9 @@ wp eval '
     if (is_plugin_active("woocommerce-payments/woocommerce-payments.php") || is_plugin_active("woocommerce-paypal-payments/woocommerce-paypal-payments.php")) { WP_CLI::error("Payment activation unexpected"); }
     WP_CLI::success("Fresh database configured with approved prices, 50 jars per variety, shared sets and HPOS; payment gateways remain inactive.");
 '
-"${compose[@]}" exec -T wordpress wp --allow-root --path=/var/www/html eval-file /dev/stdin < tools/verify-post-shipping.php
+"${compose[@]}" cp tools/verify-post-shipping.php wordpress:/tmp/kg-verify-post-shipping.php
+wp eval-file /tmp/kg-verify-post-shipping.php
+wp eval 'if (!get_option("kg_post_shipping_verified")) { WP_CLI::error("Post shipping integration check did not execute"); }'
 # The earlier deployed bootstrap enabled HPOS before creating its tables. An
 # empty missing order table is repaired additively, without reimporting content.
 wp eval 'global $wpdb; if (wc_orders_count("pending") || wc_orders_count("processing")) { WP_CLI::error("Unexpected orders in isolated fresh fixture"); } $wpdb->query("DROP TABLE `".$wpdb->prefix."wc_orders`");'

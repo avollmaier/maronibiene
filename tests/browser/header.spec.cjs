@@ -91,7 +91,8 @@ for (const width of [390, 1440]) {
                 expect(await inactive.evaluate(e => getComputedStyle(e, '::after').backgroundColor)).toBe('rgba(0, 0, 0, 0)');
             }
             const mobile = page.locator('.kg-mobile-tabs a[aria-current="page"]');
-            await expect(mobile).toHaveCount(['honey', 'chestnuts'].includes(section) ? 1 : 0);
+            await expect(mobile).toHaveCount(0);
+            await expect(page.locator('.kg-header .kg-mobile-tabs')).toHaveCount(0);
         }
         for (const [route, section] of routes) {
             await page.goto(route);

@@ -257,6 +257,14 @@ msgstr "Privacy"
 msgid "Platz verbindlich anfragen"
 msgstr "Request a place"
 
+#: post-shipping.php:96
+msgid "Bitte wähle ein unterstütztes EU-Lieferland."
+msgstr "Please choose a supported EU delivery country."
+
+#: post-shipping.php:98
+msgid "An diese Postleitzahl liefern wir mit der Post-Paketmarke nicht. Bitte wähle eine Lieferadresse im unterstützten EU-Gebiet."
+msgstr "We cannot deliver to this postcode using Post parcel labels. Please choose a delivery address within the supported EU territory."
+
 #: product-information.php:10
 msgid "Honig"
 msgstr "Honey"

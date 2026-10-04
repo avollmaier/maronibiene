@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Kastaniengold Core plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kastaniengold Core 0.5.12\n"
+"Project-Id-Version: Kastaniengold Core 0.5.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kastaniengold-core\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-04T12:15:34+00:00\n"
+"POT-Creation-Date: 2026-10-04T14:18:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kastaniengold-core\n"
@@ -463,8 +463,57 @@ msgstr ""
 msgid "Eine Anmeldung im Papierkorb gibt ihre Plätze frei. Wiederherstellen nur nach Prüfung der freien Plätze."
 msgstr ""
 
-#: kastaniengold-core.php:34
+#: kastaniengold-core.php:35
 msgid "Kastaniengold Core benötigt WooCommerce für die Shopfunktionen."
+msgstr ""
+
+#: post-shipping-method.php:9
+msgid "Kastaniengold · Post-Paketstufen"
+msgstr ""
+
+#: post-shipping-method.php:10
+msgid "Mengenabhängige Post-Tarife. Standardannahmen: 500-g-Glas samt Deckel 0,75 kg, Karton und Polsterung 0,75 kg; 2/6/12 Glasplätze. Beispielkartons: 30 × 20 × 15, 40 × 30 × 25 und 60 × 40 × 30 cm. Mit tatsächlichen Kartons abgleichen. Geschenkboxen benötigen standardmäßig vier Plätze und bleiben zusammen."
+msgstr ""
+
+#: post-shipping-method.php:17
+#: privacy.php:28
+msgid "Bezeichnung"
+msgstr ""
+
+#: post-shipping-method.php:17
+msgid "Österreichische Post"
+msgstr ""
+
+#: post-shipping-method.php:18
+msgid "Steuerstatus"
+msgstr ""
+
+#: post-shipping-method.php:18
+msgid "Steuerpflichtig"
+msgstr ""
+
+#: post-shipping-method.php:18
+msgid "Keine"
+msgstr ""
+
+#: post-shipping-method.php:21
+msgid "Post-Preis inklusive Maut; Steuerbehandlung entsprechend der Shopkonfiguration prüfen."
+msgstr ""
+
+#: post-shipping-method.php:32
+msgid "Bitte positive Werte und ganze Paketkapazitäten eingeben."
+msgstr ""
+
+#: post-shipping-method.php:39
+msgid "Bitte einen gültigen Versandpreis eingeben."
+msgstr ""
+
+#: post-shipping.php:96
+msgid "Bitte wähle ein unterstütztes EU-Lieferland."
+msgstr ""
+
+#: post-shipping.php:98
+msgid "An diese Postleitzahl liefern wir mit der Post-Paketmarke nicht. Bitte wähle eine Lieferadresse im unterstützten EU-Gebiet."
 msgstr ""
 
 #: privacy.php:22
@@ -489,10 +538,6 @@ msgstr ""
 
 #: privacy.php:23
 msgid "Bestellzuordnung"
-msgstr ""
-
-#: privacy.php:28
-msgid "Bezeichnung"
 msgstr ""
 
 #: privacy.php:28

@@ -191,6 +191,12 @@
             "Platz verbindlich anfragen": [
                 "Request a place"
             ],
+            "Bitte wähle ein unterstütztes EU-Lieferland.": [
+                "Please choose a supported EU delivery country."
+            ],
+            "An diese Postleitzahl liefern wir mit der Post-Paketmarke nicht. Bitte wähle eine Lieferadresse im unterstützten EU-Gebiet.": [
+                "We cannot deliver to this postcode using Post parcel labels. Please choose a delivery address within the supported EU territory."
+            ],
             "Honig": [
                 "Honey"
             ],

@@ -35,12 +35,12 @@ Für jedes Produkt separat bestätigen:
 
 ## Versand und Geschenkabwicklung
 
-- Liefergebiet: Österreich und Deutschland
-- Versandkosten inkl. Steuer: Post-PM-45-Pauschale 5,21 EUR AT / 12,62 EUR DE inklusive Maut; Kartonmaße, größere Bestellungen und Steuerbehandlung prüfen
+- Liefergebiet: alle 27 von der Post-Paketmarke unterstützten EU-Länder, ohne ausgeschlossene Gebiete
+- Versandkosten inkl. Steuer: PM 45/70/120: AT 5,21/7,83/10,47 EUR; DE 12,62/18,90/25,18 EUR; übrige EU 16,54/22,87/29,21 EUR inklusive Maut. Standardkapazitäten 2/6/12 Glasplätze; tatsächliche Verpackung und Steuerbehandlung prüfen
 - Kostenloser Versand ab, falls vorgesehen:
 - Bearbeitungszeit:
 - Angegebene Lieferzeit:
-- Versanddienstleister: Österreichische Post, Paketmarke PM 45 als Tarifbasis
+- Versanddienstleister: Österreichische Post, Online-Paketmarke PM 45/70/120
 - Rücksendeadresse bei Widerruf: Alois Vollmaier, Kohlberg 29, 8455 Oberhaag, Österreich (bestätigt)
 - Unmittelbare Rücksendekosten bei Widerruf: Käufer trägt Kosten (bestätigt)
 - Tracking vorgesehen: ja / nein

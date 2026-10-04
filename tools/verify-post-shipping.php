@@ -3,8 +3,8 @@
 if ( 'staging' !== wp_get_environment_type() || 'kg_deploy_test' !== DB_NAME || 'https://deploy-test.example.invalid' !== get_option( 'home' ) ) { WP_CLI::error( 'Isolated deployment test only.' ); }
 use Kastaniengold\Core\Post_Shipping;
 $assert = static function ( $condition, $message ) { if ( ! $condition ) { throw new RuntimeException( $message ); } WP_CLI::log( 'PASS: ' . $message ); };
-$api = static function ( $data ) {
-    $request = new WP_REST_Request( 'POST', '/wc/store/v1/cart/update-customer' );
+$api = static function ( $data, $route = 'cart/update-customer' ) {
+    $request = new WP_REST_Request( 'POST', '/wc/store/v1/' . $route );
     $request->set_header( 'Nonce', wp_create_nonce( 'wc_store_api' ) );
     $request->set_header( 'Content-Type', 'application/json' );
     $request->set_body( wp_json_encode( $data ) );
@@ -30,6 +30,9 @@ try {
         $response = $api( array( 'shipping_address'=>array_merge( $address, array( 'country'=>$invalid[0], 'postcode'=>$invalid[1] ) ) ) );
         $assert( $response->get_status() >= 400, 'Store API rejects shipping ' . implode( '/', $invalid ) );
     }
+    $api( array( 'shipping_address'=>$address ) );
+    $blocked = $api( array( 'shipping_address'=>array_merge($address,array('country'=>'DE','postcode'=>'27498')), 'billing_address'=>array_merge($address,array('email'=>'buyer@example.invalid')), 'payment_method'=>'bacs' ), 'checkout' );
+    $assert( $blocked->get_status() >= 400 && str_contains(wp_json_encode($blocked->get_data()),'Postleitzahl'), 'Final Store API checkout rejects an excluded shipping territory' );
     $api( array( 'shipping_address'=>$address ) );
     WC()->cart->empty_cart();
     foreach ( array( 2=>5.21,3=>7.83,6=>7.83,7=>10.47,12=>10.47,13=>15.68,25=>26.15 ) as $quantity=>$cost ) {
@@ -58,5 +61,6 @@ try {
         $product = wc_get_product(wc_get_product_id_by_sku('KG-V5-'.$slug));
         $assert( ! str_contains($product->get_short_description(),'unserem Sortiment') && strlen($product->get_description()) > 80, 'Initial editorial product copy: '.$slug );
     }
+    update_option('kg_post_shipping_verified',true,false);
     WP_CLI::success('EU Store API validation, billing separation, package tiers, mixed sets, weight limits and initial product copy verified.');
 } finally { WC()->cart->empty_cart(); }
