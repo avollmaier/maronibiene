@@ -17,6 +17,16 @@ for path in / /geschichte/ /kastanien/ /en/ /wp-json/wc/store/v1/products; do
     code=$("${compose[@]}" exec -T wordpress curl -sS -o /tmp/deploy-response -w '%{http_code}' -H 'Host: deploy-test.example.invalid' -H 'X-Forwarded-Proto: https' "http://127.0.0.1$path")
     [[ "$code" == 200 ]] || { echo "Page $path returned $code"; exit 1; }
 done
+# An anonymous catalogue page is cached; session/query/form pages bypass it.
+"${compose[@]}" exec -T wordpress curl -sS -D /tmp/cache-headers -o /tmp/cache-page -H 'Host: deploy-test.example.invalid' -H 'X-Forwarded-Proto: https' http://127.0.0.1/
+"${compose[@]}" exec -T wordpress sh -ec 'grep -qi "X-WP-Super-Cache:" /tmp/cache-headers; ! grep -q "id=\"wp-skip-link\"" /tmp/cache-page'
+for path in /cart/ /checkout/ /wp-json/wc/store/v1/products '/?add-to-cart=999999'; do
+    "${compose[@]}" exec -T wordpress curl -sS -D /tmp/bypass-headers -o /dev/null -H 'Host: deploy-test.example.invalid' -H 'X-Forwarded-Proto: https' "http://127.0.0.1$path"
+    "${compose[@]}" exec -T wordpress sh -ec '! grep -qi "X-WP-Super-Cache:" /tmp/bypass-headers'
+done
+"${compose[@]}" exec -T wordpress curl -sS -D /tmp/bypass-headers -o /dev/null -H 'Host: deploy-test.example.invalid' -H 'X-Forwarded-Proto: https' -H 'Cookie: woocommerce_items_in_cart=1' http://127.0.0.1/
+"${compose[@]}" exec -T wordpress sh -ec '! grep -qi "X-WP-Super-Cache:" /tmp/bypass-headers'
+"${compose[@]}" exec -T wordpress curl -sS -o /dev/null -w 'Cached homepage: TTFB=%{time_starttransfer}s total=%{time_total}s\n' -H 'Host: deploy-test.example.invalid' -H 'X-Forwarded-Proto: https' http://127.0.0.1/
 "${compose[@]}" logs wordpress > /tmp/"$project"-startup.log
 if rg -q 'PHP Warning|PHP Fatal|WordPress database error|trying to do a URL redirect|AH00558' /tmp/"$project"-startup.log; then
     echo 'Startup emitted PHP/SQL/redirect/ServerName errors.'; exit 1
@@ -53,6 +63,8 @@ wp eval '
     update_option("timezone_string","UTC");
     $order=wc_create_order(); $order->update_meta_data("_kg_test_preservation","preserve"); $order->save(); update_option("kg_deploy_test_order",$order->get_id());
 '
+"${compose[@]}" exec -T wordpress curl -sS -D /tmp/changed-headers -o /tmp/changed-page -H 'Host: deploy-test.example.invalid' -H 'X-Forwarded-Proto: https' http://127.0.0.1/
+"${compose[@]}" exec -T wordpress sh -ec '! grep -qi "X-WP-Super-Cache:" /tmp/changed-headers; grep -q "17,23" /tmp/changed-page'
 "${compose[@]}" up -d --force-recreate --renew-anon-volumes --wait --wait-timeout 180 wordpress
 wp eval '
     $pages=get_option("kastaniengold_seed_pages"); $p=wc_get_product(wc_get_product_id_by_sku("KG-V5-kastanienhonig")); $order=wc_get_order(get_option("kg_deploy_test_order"));

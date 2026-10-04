@@ -17,7 +17,7 @@ if [ "${1:-}" = apache2-foreground ]; then
             # Retain operator configuration and add the official cache drop-in.
             WORDPRESS_CONFIG_EXTRA="${WORDPRESS_CONFIG_EXTRA:-}
 if (!defined('WP_CACHE')) { define('WP_CACHE', true); }
-if (!defined('WPCACHEHOME')) { define('WPCACHEHOME', __DIR__ . '/wp-content/plugins/wp-super-cache/'); }"
+if (!defined('WPCACHEHOME')) { define('WPCACHEHOME', '/var/www/html/wp-content/plugins/wp-super-cache/'); }"
             export WORDPRESS_CONFIG_EXTRA
             php /opt/kastaniengold/deploy/prepare-cache.php
         fi

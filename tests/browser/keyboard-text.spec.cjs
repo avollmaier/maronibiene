@@ -66,19 +66,16 @@ for (const width of [320, 390, 1440]) {
     });
 }
 
-test('Keyboard skip link reaches main content with a visible focus indicator', async ({ page }) => {
+test('Keyboard header navigation keeps visible focus without the removed skip link', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('#wp-skip-link')).toHaveCount(0);
     await page.keyboard.press('Tab');
-    const skip = page.getByRole('link', { name: 'Zum Inhalt springen' });
-    await expect(skip).toBeFocused();
-    await expect(skip).toBeInViewport();
-    expect(await skip.evaluate(element => parseFloat(getComputedStyle(element).outlineWidth))).toBeGreaterThanOrEqual(2);
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#main$/);
-    // Native fragment navigation moves the sequential focus starting point;
-    // the non-interactive main element need not become document.activeElement.
+    const logo = page.locator('.kg-header-logo .custom-logo-link');
+    await expect(logo).toBeFocused();
+    await expect(logo).toBeInViewport();
+    expect(await logo.evaluate(element => parseFloat(getComputedStyle(element).outlineWidth))).toBeGreaterThanOrEqual(2);
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('link', { name: 'Honig auswählen' })).toBeFocused();
+    await expect(page.locator('.kg-navigation .kg-nav-honey a')).toBeFocused();
 });
 
 test('Mobile navigation opens, traps Tab and returns focus using only the keyboard', async ({ page }) => {

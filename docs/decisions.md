@@ -184,3 +184,9 @@ Geschenktexte ergänzen den nativen WooCommerce-Bestellexport und werden bei des
 ## 4. Oktober 2026 – Automatischer Deployment-Erstaufbau
 
 Betreiber verlangt Einrichtung ohne manuelles WordPress-Installationsformular. Deshalb löst eine leere Railway-Datenbank jetzt eine automatische Erstinstallation einschließlich V5-Inhalten und Originalbildern aus. Datenbankweite Sperre und eigene Setup-Markierung schützen vor parallelem Aufbau; vorhandene Installationen, Backend-Daten und Bestellungen bleiben erhalten. Ein falscher Präfix in einer nicht leeren Datenbank wird abgewiesen. Lokale Testdaten werden nicht übertragen. Preise, realer Bestand, Zahlungsanbieter und Verkaufsfreigabe werden dadurch nicht bestätigt. Details und Prüfablauf in `docs/railway.md`.
+
+## 4. Oktober 2026 – Skip-Link und Performance
+
+Auf aktuellen Betreiberauftrag wird der zusätzliche WordPress-Link „Zum Inhalt springen“ über die dafür vorgesehenen Core-Hooks entfernt. Dies ist eine ausdrückliche Abweichung vom bisherigen Bedienungsstand. Tastaturfokus und semantisches `main` bleiben erhalten.
+
+Statische Dateien antworten öffentlich schnell, während WordPress-HTML und REST langsam beginnen. Kein ungeprüfter Wechsel auf Nginx. Stattdessen gezielter Seitencache mit gepflegtem WP Super Cache 3.1.4 (GPLv2+), ausschließlich für anonyme Honig-/Geschichteseiten einschließlich Englisch, sowie statische Cacheheader/Kompression und OPcache-Reserve. Alle anderen URLs, Cookies und Query-Strings werden ausgeschlossen. Produkt-/Bestandsänderungen verwerfen den Seitencache über dessen native API. Cache-Dateien sind temporär; keine personenbezogenen Bestellseiten werden zwischengespeichert.

@@ -11,7 +11,8 @@ if ( is_file( $advanced ) && ! str_contains( file_get_contents( $advanced ), 'WP
 // Use the upstream drop-in and configuration sample, without editing vendors.
 if ( ! copy( $plugin . '/advanced-cache.php', $advanced ) ) { exit( 1 ); }
 $config = file_get_contents( $plugin . '/wp-cache-config-sample.php' );
-$config .= "\n<?php\n" . <<<'CONFIG'
+$config = preg_replace( '/\?>\s*$/', '', $config );
+$config .= "\n" . <<<'CONFIG'
 $cache_enabled = true;
 $super_cache_enabled = true;
 $cache_max_time = 300;

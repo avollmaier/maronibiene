@@ -92,7 +92,7 @@ jobs:
       - name: Verify image contents and PHP syntax
         run: |
           docker run --rm --entrypoint sh kastaniengold:${{ github.sha }} -ec '
-            for plugin in woocommerce woocommerce-payments woocommerce-paypal-payments autodescription blocks-animation translatepress-multilingual kastaniengold-core; do
+            for plugin in woocommerce woocommerce-payments woocommerce-paypal-payments autodescription blocks-animation translatepress-multilingual wp-super-cache kastaniengold-core; do
               test -d "/usr/src/wordpress/wp-content/plugins/$plugin"
             done
             test -f /usr/src/wordpress/wp-content/themes/kastaniengold/theme.json

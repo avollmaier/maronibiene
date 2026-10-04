@@ -70,6 +70,8 @@ Vor Updates Datenbank und Uploads sichern und denselben Stand zuerst auf Staging
 
 ## Persistenz und Betrieb
 
+Für den automatischen anonymen Seitencache, Ausnahmen, Messwerte und Betriebsgrenzen siehe [Performance-Prüfung](performance-2026-10-04.md). WP Super Cache 3.1.4 ist im Image enthalten; Cache-Dateien sind temporär und werden nicht zwischen Containern übertragen. Warenkorb, Checkout, Bestellseiten und API bleiben dynamisch.
+
 Railway-Volumes sind erst zur Laufzeit verfügbar. Deshalb liegen Core, Theme und Plugins im Image; nur `uploads` und MariaDB sind beschreibbare persistente Daten. Keine Plugin-Installation im Produktions-Backend als regulären Deploymentweg verwenden. Cache/CDN müssen Warenkorb, Checkout, Konto, Store API und Bestellbestätigungen ausnehmen.
 
 Nach jedem Deployment: Healthcheck, Startseite, Store API, Warenkorb, Gast-Checkout, Testzahlung, Webhook, Mailzustellung und geschützte Packansicht prüfen. Staging und Produktion erhalten getrennte Datenbanken, Volumes, Domains, Mail- und Zahlungszugänge.

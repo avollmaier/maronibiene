@@ -32,3 +32,4 @@ WORDPRESS_NONCE_SALT=replace-in-railway
 # KG_ADMIN_PASSWORD=replace-with-a-long-secret-at-least-16-characters
 # Without KG_ADMIN_PASSWORD, a private password file is generated in the container.
 # KG_AUTO_SETUP=0 disables automatic setup (default is 1).
+# KG_PAGE_CACHE=0 skips anonymous homepage/story cache setup (default is 1).
