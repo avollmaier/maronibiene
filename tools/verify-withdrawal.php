@@ -8,7 +8,8 @@ $capture = array();
 $mail = static function ( $result, $attributes ) use ( &$capture ) { $capture[] = $attributes; return true; };
 add_filter( 'pre_wp_mail', $mail, 100, 2 );
 try {
-    $data = array( 'name' => 'Lokaler Prüfname', 'email' => 'withdrawal@example.invalid', 'order_number' => 'Rechnung TEST-42', 'message' => "Ich widerrufe nur Artikel A, 1 Stück.\n<script>kein HTML</script>" );
+    $_SERVER['REMOTE_ADDR'] = 'kg-withdrawal-test-' . wp_generate_uuid4();
+    $data = array( 'name' => 'Lokaler Prüfname', 'email' => 'withdrawal-' . wp_generate_uuid4() . '@example.invalid', 'order_number' => 'Rechnung TEST-42', 'message' => "Ich widerrufe nur Artikel A, 1 Stück.\n<script>kein HTML</script>" );
     foreach ( array( array( 'message' => str_repeat( 'ä', 1001 ) ), array( 'name' => str_repeat( 'a', 121 ) ), array( 'email' => 'invalid' ), array( 'order_number' => '' ), array( 'name' => array( 'not scalar' ) ) ) as $invalid ) {
         $assert( is_wp_error( \Kastaniengold\Core\receive_withdrawal( array_merge( $data, $invalid ) ) ), 'invalid declaration rejected without receipt' );
     }
@@ -21,6 +22,8 @@ try {
     $assert( str_contains( $copy, 'Artikel A, 1 Stück' ) && ! str_contains( $copy, '<script>' ), 'partial withdrawal and safe plain text retained' );
     $assert( preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/', get_post_meta( $receipt['id'], 'kg_withdrawal_received_utc', true ) ), 'UTC receipt timestamp persisted' );
     $assert( 2 === count( $capture ) && $copy === $capture[0]['message'] && $copy === $capture[1]['message'], 'customer and operator receive same complete receipt' );
+    $repeated = \Kastaniengold\Core\receive_withdrawal( $data );
+    $assert( $repeated['id'] === $receipt['id'] && 2 === count( $capture ), 'exact replay reuses receipt without additional storage or mail' );
     $assert( str_contains( $copy, 'Eingangs-ID: ' . $receipt['id'] ), 'confirmation includes receipt identifier' );
     if ( function_exists( 'wc_create_order' ) ) {
         $order = wc_create_order();
@@ -39,7 +42,7 @@ try {
     $failure = static fn() => false;
     add_filter( 'pre_wp_mail', $failure, 100 );
     try {
-        $failed = \Kastaniengold\Core\receive_withdrawal( $data );
+        $failed = \Kastaniengold\Core\receive_withdrawal( array_merge( $data, array( 'email' => 'mail-failure-' . wp_generate_uuid4() . '@example.invalid' ) ) );
         $assert( is_array( $failed ), 'mail failure does not discard received declaration' );
         $ids[] = $failed['id'];
         $assert( false === $failed['sent'] && 'failed' === get_post_meta( $failed['id'], 'kg_withdrawal_customer_mail', true ), 'mail failure tracked without false success' );

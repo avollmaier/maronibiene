@@ -16,6 +16,8 @@ function withdrawal_form(): string {
     ob_start();
     if ( 'erhalten' === $status ) { echo '<p class="kg-booking-success" role="status">' . esc_html__( 'Deine Rücktrittserklärung ist eingelangt. Eine Kopie wurde an deine E-Mail-Adresse gesendet.', 'kastaniengold-core' ) . '</p>'; }
     if ( 'fehler' === $status ) { echo '<p class="kg-booking-error" role="alert">' . esc_html__( 'Bitte prüfe deine Angaben und sende das Formular erneut.', 'kastaniengold-core' ) . '</p>'; }
+    if ( 'eingelangt' === $status ) { echo '<p class="kg-booking-success" role="status">' . esc_html__( 'Deine Rücktrittserklärung ist bereits eingelangt. Die Bestätigung wird gerade versendet.', 'kastaniengold-core' ) . '</p>'; }
+    if ( 'begrenzt' === $status ) { echo '<p class="kg-booking-error" role="alert">' . esc_html__( 'Das Formular kann gerade keine weitere Erklärung annehmen. Bitte versuche es später oder sende deine Erklärung per E-Mail an alois.vollm@gmail.com. Alternativ erreichst du uns unter +43 664 163 66 88.', 'kastaniengold-core' ) . '</p>'; }
     if ( 'mailfehler' === $status ) { echo '<p class="kg-booking-error" role="alert">' . esc_html__( 'Deine Rücktrittserklärung ist gespeichert. Die Bestätigungsmail konnte nicht versendet werden. Bitte kontaktiere uns, damit du eine Kopie erhältst.', 'kastaniengold-core' ) . '</p>'; }
     ?>
     <form id="kg-withdrawal-form" class="kg-booking-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -43,6 +45,18 @@ function receive_withdrawal( array $data ) {
     if ( '' === $name || mb_strlen( $name ) > 120 || ! is_email( $email ) || strlen( $email ) > 254 || '' === $order_number || mb_strlen( $order_number ) > 120 || '' === $message || mb_strlen( $message ) > 1000 ) {
         return new \WP_Error( 'kg_withdrawal_invalid' );
     }
+    global $wpdb;
+    $fingerprint = hash_hmac( 'sha256', wp_json_encode( array( $name, strtolower( $email ), $order_number, $message ) ), wp_salt( 'nonce' ) );
+    $replay_key = 'kg_wr_' . $fingerprint;
+    $lock = 'kg_withdrawal_' . md5( DB_NAME . ':' . $wpdb->prefix );
+    if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $lock, 0 ) ) ) { return new \WP_Error( 'kg_withdrawal_busy' ); }
+    try {
+        $existing = (int) get_transient( $replay_key );
+        if ( $existing && 'kg_withdrawal' === get_post_type( $existing ) && 'private' === get_post_status( $existing ) ) {
+            $state = get_post_meta( $existing, 'kg_withdrawal_customer_mail', true );
+            return array( 'id' => $existing, 'sent' => 'sent' === $state, 'pending' => '' === $state );
+        }
+        if ( ! reserve_withdrawal_budget( withdrawal_budget_keys( $email ) ) ) { return new \WP_Error( 'kg_withdrawal_limited' ); }
     $order = function_exists( 'wc_get_order' ) && ctype_digit( $order_number ) ? wc_get_order( (int) $order_number ) : false;
     $matches = $order && hash_equals( strtolower( (string) $order->get_billing_email() ), strtolower( $email ) );
     $received = time();
@@ -52,6 +66,13 @@ function receive_withdrawal( array $data ) {
     /* translators: 1: received date/time with UTC offset, 2: contract reference, 3: customer name, 4: email, 5: statement, 6: receipt ID. */
     $copy = sprintf( __( "Rücktrittserklärung vom %1\$s\nBestellung: %2\$s\nName: %3\$s\nE-Mail: %4\$s\n\n%5\$s\n\nEingangs-ID: %6\$d", 'kastaniengold-core' ), wp_date( 'd.m.Y H:i:s P', $received ), $order_number, $name, $email, $message, $id );
     update_post_meta( $id, 'kg_withdrawal_receipt_copy', $copy );
+    if ( ! set_transient( $replay_key, $id, DAY_IN_SECONDS ) ) {
+        // Fail closed: retain the legal receipt, but do not dispatch unbounded mail.
+        update_post_meta( $id, 'kg_withdrawal_customer_mail', 'failed' );
+        return array( 'id' => $id, 'sent' => false );
+    }
+    } finally { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); }
+    // SMTP is outside the admission lock; counters and receipt already exist.
     $sent = wp_mail( $email, __( 'Eingangsbestätigung deiner Rücktrittserklärung', 'kastaniengold-core' ), $copy );
     $admin_sent = wp_mail( get_option( 'admin_email' ), __( 'Neue elektronische Rücktrittserklärung', 'kastaniengold-core' ), $copy );
     update_post_meta( $id, 'kg_withdrawal_customer_mail', $sent ? 'sent' : 'failed' );
@@ -64,8 +85,11 @@ function handle_withdrawal(): void {
     $fail = static function () use ( $return ) { wp_safe_redirect( add_query_arg( 'ruecktritt', 'fehler', $return ) ); exit; };
     if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['kg_withdrawal_nonce'] ) || ! is_string( $_POST['kg_withdrawal_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['kg_withdrawal_nonce'] ) ), 'kg_withdrawal' ) || ! empty( $_POST['website'] ) ) { $fail(); }
     $result = receive_withdrawal( wp_unslash( $_POST ) );
-    if ( is_wp_error( $result ) ) { $fail(); }
-    wp_safe_redirect( add_query_arg( 'ruecktritt', $result['sent'] ? 'erhalten' : 'mailfehler', $return ) ); exit;
+    if ( is_wp_error( $result ) ) {
+        if ( in_array( $result->get_error_code(), array( 'kg_withdrawal_busy', 'kg_withdrawal_limited' ), true ) ) { wp_safe_redirect( add_query_arg( 'ruecktritt', 'begrenzt', $return ) ); exit; }
+        $fail();
+    }
+    wp_safe_redirect( add_query_arg( 'ruecktritt', ! empty( $result['pending'] ) ? 'eingelangt' : ( $result['sent'] ? 'erhalten' : 'mailfehler' ), $return ) ); exit;
 }
 add_action( 'admin_post_nopriv_kastaniengold_withdrawal', __NAMESPACE__ . '\\handle_withdrawal' );
 add_action( 'admin_post_kastaniengold_withdrawal', __NAMESPACE__ . '\\handle_withdrawal' );
