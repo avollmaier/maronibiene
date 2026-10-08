@@ -5,6 +5,8 @@
     const countries = window.kastaniengoldCheckout?.shippingCountries;
     if (!root || !Array.isArray(countries)) return;
     const allowed = new Set(countries);
+    const namedControls = new WeakSet();
+    const namedLabels = new WeakSet();
     function update() {
         const email = root.querySelector('#email');
         if (email && email.getAttribute('autocomplete') !== 'email') email.setAttribute('autocomplete', 'email');
@@ -17,11 +19,30 @@
                 if (option.disabled !== excluded) option.disabled = excluded;
             }
         }
+        // Payment controls can become interactive before their native HTML
+        // label is populated. Use the provider's registered name in that gap.
+        const paypal = root.querySelector('#radio-control-wc-payment-method-options-ppcp-gateway');
+        if (paypal && !namedControls.has(paypal)) {
+            const name = window.wc?.wcBlocksRegistry?.getPaymentMethods?.()['ppcp-gateway']?.ariaLabel || 'PayPal';
+            if (paypal.getAttribute('aria-label') !== name) paypal.setAttribute('aria-label', name);
+            namedControls.add(paypal);
+            const label = root.querySelector('#radio-control-wc-payment-method-options-ppcp-gateway__label > span');
+            if (label && !label.textContent.trim() && !namedLabels.has(label)) {
+                label.textContent = name;
+                namedLabels.add(label);
+            }
+        }
+        for (const wallet of root.querySelectorAll('button.gpay-button')) {
+            if (!wallet.getAttribute('aria-label') && !namedControls.has(wallet)) {
+                wallet.setAttribute('aria-label', 'Google Pay');
+                namedControls.add(wallet);
+            }
+        }
         // Discard our own attribute mutations; react to subsequent native renders.
         observer.takeRecords();
     }
     const observer = new MutationObserver(update);
-    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['autocomplete', 'hidden', 'disabled'] });
+    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['autocomplete', 'hidden', 'disabled', 'aria-label'] });
     update();
 
     // A configured wallet can become the initial active method before regular

@@ -44,11 +44,12 @@ for (const started of [false, true]) {
         // Native payment state and components are used; no provider is contacted.
         await page.evaluate(started => {
             wc.wcBlocksRegistry.registerPaymentMethod({
-                name: 'audit-regular',
-                label: wp.element.createElement('span', null, 'Audit regular payment'),
-                ariaLabel: 'Audit regular payment',
+                name: 'ppcp-gateway',
+                // PayPal's registered name is ready before its HTML label.
+                label: wp.element.createElement('span', { dangerouslySetInnerHTML: { __html: '' } }),
+                ariaLabel: 'PayPal',
                 content: wp.element.createElement('p', null, 'Audit payment description'),
-                edit: wp.element.createElement('span', null, 'Audit regular payment'),
+                edit: wp.element.createElement('span', null, 'PayPal'),
                 canMakePayment: () => true,
                 supports: { features: ['products'] }
             });
@@ -56,14 +57,15 @@ for (const started of [false, true]) {
             dispatch.__internalSetAvailableExpressPaymentMethods({ 'audit-wallet': { name: 'audit-wallet', paymentMethodId: 'audit-wallet' } });
             dispatch.__internalSetActivePaymentMethod('audit-wallet');
             if (started) dispatch.__internalSetExpressPaymentStarted();
-            dispatch.__internalSetAvailablePaymentMethods({ 'audit-regular': { name: 'audit-regular' } });
+            dispatch.__internalSetAvailablePaymentMethods({ 'ppcp-gateway': { name: 'ppcp-gateway' } });
         }, started);
         if (started) {
             await page.waitForTimeout(150);
             expect(await page.evaluate(() => wp.data.select('wc/store/payment').getActivePaymentMethod())).toBe('audit-wallet');
         } else {
-            await expect.poll(() => page.evaluate(() => wp.data.select('wc/store/payment').getActivePaymentMethod())).toBe('audit-regular');
-            await expect(page.getByRole('radio', { name: 'Audit regular payment' })).toBeVisible();
+            await expect.poll(() => page.evaluate(() => wp.data.select('wc/store/payment').getActivePaymentMethod())).toBe('ppcp-gateway');
+            await expect(page.getByRole('radio', { name: 'PayPal', exact: true })).toBeVisible();
+            await expect(page.locator('#radio-control-wc-payment-method-options-ppcp-gateway__label')).toContainText('PayPal');
         }
     });
 }

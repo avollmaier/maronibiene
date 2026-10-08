@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kastaniengold Core
  * Description: Fachliche Erweiterungen und Produktvorschau für den Kastaniengold-Shop.
- * Version: 0.5.18
+ * Version: 0.5.19
  * Requires at least: 7.1
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce
