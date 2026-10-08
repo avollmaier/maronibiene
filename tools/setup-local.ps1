@@ -81,6 +81,7 @@ Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/seed-s
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/refine-seo-copy.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/seed-animations.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/configure-languages.php')
+Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/apply-live-fixes.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/seed-translations.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/configure-payment-preview.php')
 Write-Host 'Website: http://localhost:8080 | Mailpit: http://localhost:8025'

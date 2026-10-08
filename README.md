@@ -59,7 +59,9 @@ bash tools/verify-restore.sh --checkout
 
 Deployment and restoration checks create separate temporary stacks. Restore checks require free ports 8091 and 8026, preserve private backup evidence under `.local/restore-*`, and test a synthetic bank-transfer checkout rather than a real payment provider.
 
-Previous verification covered responsive layouts at 320/390/768/1440 px, Store API checkout, gifts, HPOS, bundle stock, cancellation, privacy, withdrawal and restoration. The latest recorded tax run passed 85 shipping/tax assertions but the full deployment run failed during the added media-repair image-size calculation; subsequent resume/redeploy checks were incomplete. Full staging acceptance, real payment/webhook scenarios, mail delivery and manual screenreader/zoom checks remain pending. Automated checkout accessibility checks retain a documented native WooCommerce email autocomplete finding. These results do not establish complete accessibility or launch readiness.
+Verification on 8 October 2026 passed all **133 browser tests**, including responsive layouts, 200% text enlargement, German/English content, WCAG checks, cart/gifts and withdrawal flows. The Docker deployment verifier passed fresh installation, the existing-shop content upgrade, EU shipping/package checks, media recovery, resumed setup and preservation of merchant edits, prices, stock and HPOS orders. The checkout adapter corrects the native email autocomplete and initial express-wallet selection; provider processing remains native. Actual provider transactions/webhooks, production mail delivery and a full manual screenreader review remain unverified.
+
+The live-content upgrade runs once for a completed deployment owned by the bootstrap. It replaces only known setup passages, saves previous content, preserves custom edits and translations, links checkout information and unpublishes the unchanged WordPress example. Subsequent starts do not reseed the shop. FAQ and shipping copy describe supported EU destinations and link to the Post's official country transit information.
 
 ## Content and shop settings
 

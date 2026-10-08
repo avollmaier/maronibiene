@@ -19,12 +19,51 @@ for (const width of [320, 390, 768, 1440]) {
             await expect(page.locator('main img')).not.toHaveCount(0);
             const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
             const violations = results.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }));
-            // WC 11.1.2 itself renders this invalid autocomplete token. Keep this
-            // exact upstream defect visible, not a blanket rule exclusion.
-            expect(violations).toEqual(route === '/checkout/' ? [{ id: 'autocomplete-valid', nodes: [['#email']] }] : []);
-            if (route === '/checkout/') await expect(page.locator('#email')).toHaveAttribute('autocomplete', 'section-contact contact email');
+            expect(violations).toEqual([]);
+            if (route === '/checkout/') {
+                await expect(page.locator('#email')).toHaveAttribute('autocomplete', 'email');
+                const shipping = page.locator('#shipping-country');
+                expect(await shipping.locator('option[value="US"]').evaluate(option => option.disabled && option.hidden)).toBe(true);
+                expect(await shipping.locator('option[value="AT"]').evaluate(option => !option.disabled && !option.hidden)).toBe(true);
+                await expect(page.locator('.wc-block-checkout__terms a')).toHaveCount(3);
+            }
             await page.screenshot({ path: `.local/screens/${route.includes('checkout') ? 'checkout' : 'cart'}-${width}.png`, fullPage: true });
         }
         expect(errors).toEqual([]);
+    });
+}
+
+for (const started of [false, true]) {
+    test(`Initial wallet selection restores regular payment only before express starts: ${started}`, async ({ page }) => {
+        await page.goto('/product/kastanienhonig/');
+        await page.getByRole('button', { name: 'In den Warenkorb', exact: true }).click();
+        await page.goto('/checkout/');
+        await expect(page.locator('#email')).toBeVisible();
+        await expect.poll(() => page.evaluate(() => wp.data.select('wc/store/payment').paymentMethodsInitialized())).toBe(true);
+        // Reproduce a wallet becoming active before a regular method is ready.
+        // Native payment state and components are used; no provider is contacted.
+        await page.evaluate(started => {
+            wc.wcBlocksRegistry.registerPaymentMethod({
+                name: 'audit-regular',
+                label: wp.element.createElement('span', null, 'Audit regular payment'),
+                ariaLabel: 'Audit regular payment',
+                content: wp.element.createElement('p', null, 'Audit payment description'),
+                edit: wp.element.createElement('span', null, 'Audit regular payment'),
+                canMakePayment: () => true,
+                supports: { features: ['products'] }
+            });
+            const dispatch = wp.data.dispatch('wc/store/payment');
+            dispatch.__internalSetAvailableExpressPaymentMethods({ 'audit-wallet': { name: 'audit-wallet', paymentMethodId: 'audit-wallet' } });
+            dispatch.__internalSetActivePaymentMethod('audit-wallet');
+            if (started) dispatch.__internalSetExpressPaymentStarted();
+            dispatch.__internalSetAvailablePaymentMethods({ 'audit-regular': { name: 'audit-regular' } });
+        }, started);
+        if (started) {
+            await page.waitForTimeout(150);
+            expect(await page.evaluate(() => wp.data.select('wc/store/payment').getActivePaymentMethod())).toBe('audit-wallet');
+        } else {
+            await expect.poll(() => page.evaluate(() => wp.data.select('wc/store/payment').getActivePaymentMethod())).toBe('audit-regular');
+            await expect(page.getByRole('radio', { name: 'Audit regular payment' })).toBeVisible();
+        }
     });
 }

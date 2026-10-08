@@ -38,7 +38,7 @@ function home_faq_copy( array $urls ): array {
         'Wohin wird geliefert?' => array(
             'previous' => 'Wir liefern nach Österreich und Deutschland. Die Versandkosten siehst du im Warenkorb, sobald du das Lieferland auswählst. Du kannst eine andere Rechnungsadresse angeben.',
             'paragraphs' => array(
-                'Wir liefern nach Österreich und Deutschland – zu dir oder direkt an den Empfänger deines Geschenks. Wähle im Warenkorb das Lieferland aus, damit du die passenden Versandkosten siehst.',
+                'Wir liefern mit der Österreichischen Post in die unterstützten EU-Länder – zu dir oder direkt an den Empfänger deines Geschenks. Überseegebiete und Gebiete außerhalb des EU-Zoll- oder Steuergebiets sind ausgeschlossen. Wähle im Warenkorb das Lieferland aus, damit du die passenden Versandkosten siehst.',
                 'Vor dem Bestellen zeigt der Checkout den Gesamtpreis einschließlich Versand. Weitere Angaben findest du unter <a href="' . $shipping . '">Versand &amp; Zahlung</a>. Eine abweichende Rechnungsadresse ändert das Lieferland nicht.',
             ),
         ),

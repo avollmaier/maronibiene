@@ -3,6 +3,7 @@
 if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected target.' ); }
 
 require_once __DIR__ . '/legal-layout.php';
+require_once __DIR__ . '/live-release-copy.php';
 function kg_legal_blocks( string $html, bool $imprint = false ): string { $classes = 'kg-wrap kg-legal kg-section' . ( $imprint ? ' kg-imprint' : '' ); return '<!-- wp:group {"className":"' . $classes . '","layout":{"type":"default"}} --><div class="wp-block-group ' . $classes . '">' . ( $imprint ? kg_imprint_sections( $html ) : $html ) . '</div><!-- /wp:group -->'; }
 function kg_h( string $text, int $level = 2 ): string { return '<!-- wp:heading {"level":' . $level . '} --><h' . $level . ' class="wp-block-heading">' . esc_html( $text ) . '</h' . $level . '><!-- /wp:heading -->'; }
 function kg_p( string $html ): string { return '<!-- wp:paragraph --><p>' . wp_kses_post( $html ) . '</p><!-- /wp:paragraph -->'; }
@@ -26,6 +27,8 @@ $contact_replacements = array(
 );
 foreach ( $pages as $slug => $data ) {
     $data[1] = str_replace( array_keys( $contact_replacements ), array_values( $contact_replacements ), $data[1] );
+    $release_copy = kg_live_release_copy();
+    $data[1] = str_replace( array_keys( $release_copy ), array_values( $release_copy ), $data[1] );
     $page = get_page_by_path( $slug, OBJECT, 'page' );
     if ( ! $page ) { $id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $data[0], 'post_content' => kg_legal_blocks( $data[1], 'impressum' === $slug ) ), true ); if ( is_wp_error( $id ) ) { WP_CLI::error( $id->get_error_message() ); } $ids[ $slug ] = $id; }
     else {

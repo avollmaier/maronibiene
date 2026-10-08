@@ -1,6 +1,6 @@
 <?php
 /** Seed the verified TranslatePress dictionary API, not a parallel runtime translator. */
-if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected translation seed target.' ); }
+if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ! defined( 'KASTANIENGOLD_DEPLOY_UPGRADING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected translation seed target.' ); }
 if ( ! class_exists( 'TRP_Translate_Press' ) ) { WP_CLI::error( 'TranslatePress missing.' ); }
 $translations = json_decode( file_get_contents( __DIR__ . '/english-translations.json' ), true, 512, JSON_THROW_ON_ERROR );
 $query = TRP_Translate_Press::get_trp_instance()->get_component( 'query' );
@@ -20,6 +20,7 @@ $query->insert_strings( $missing, 'en_US' );
 $ids = $query->get_string_ids( $originals, 'en_US' );
 $updates = array();
 $previous_seed_values = array(
+    'Kastaniengold heißen.' => 'The name Kastaniengold.',
     'Wie wir mit den Bienen arbeiten und wie die Kastanienfläche dazugehört, erzählen wir dir unter' => 'Read about how we work with our bees and how the chestnut orchard fits into our farm on our',
     'Eine Grußkarte kommt nur dazu, wenn du sie auswählst. Füllmenge und aktueller Preis stehen bei der' => 'A greeting card is only included if you select one. You can find the contents and current price on the',
     '. Wenn du nur die beiden Gläser möchtest, wähle das Honigduo.' => 'page. If you only want the two jars, choose the honey duo.',

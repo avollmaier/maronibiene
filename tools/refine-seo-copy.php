@@ -4,9 +4,9 @@ if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_en
 $copy = array(
     'geschichte' => array( 'Über Kastaniengold: Bienen und Edelkastanien', 'Seit 2026 betreuen wir gemeinsam Bienen in der Südsteiermark. Wie wir unsere Völker wesensgemäß halten und wo die Edelkastanien dazugehören.' ),
     'impressum' => array( 'Impressum', 'Betreiber und Kontakt von Kastaniengold in der Südsteiermark: Anschrift, Telefon und E-Mail-Adresse.' ),
-    'datenschutz' => array( 'Datenschutz', 'Informationen zur Verarbeitung von Bestell-, Kontakt- und Anmeldedaten bei Kastaniengold. Diese Fassung ist vor Veröffentlichung fachlich zu prüfen.' ),
-    'widerruf' => array( 'Widerruf und Rücktritt', 'Informationen zum Rücktritt vom Onlinekauf und zur elektronischen Erklärung. Rechtstextentwurf zur Prüfung vor Veröffentlichung.' ),
-    'versand-zahlung' => array( 'Versand und Zahlung', 'Lieferung nach Österreich und Deutschland. Versandkosten, Zahlungsarten und Hinweise zum Versand von Geschenkboxen bei Kastaniengold.' ),
+    'datenschutz' => array( 'Datenschutz', 'Informationen zur Verarbeitung von Bestell-, Kontakt- und Anmeldedaten sowie zu Zahlungen und Hosting bei Kastaniengold.' ),
+    'widerruf' => array( 'Widerruf und Rücktritt', 'Informationen zum Widerruf beim Onlinekauf, zur Rücksendung und zur elektronischen Widerrufserklärung.' ),
+    'versand-zahlung' => array( 'Versand und Zahlung', 'Lieferung in unterstützte EU-Länder. Versandkosten, Post-Laufzeiten, Zahlungsarten und Geschenkversand bei Kastaniengold.' ),
     'cart' => array( 'Dein Warenkorb', 'Artikel und Mengen prüfen, Geschenkangaben bearbeiten und Versandkosten vor dem Bestellen ansehen.' ),
     'checkout' => array( 'Adresse, Zahlung und Prüfung', 'Lieferadresse, Rechnungsdaten und Geschenkangaben kontrollieren. Den Gesamtpreis vor dem verbindlichen Bestellabschluss prüfen.' ),
 );

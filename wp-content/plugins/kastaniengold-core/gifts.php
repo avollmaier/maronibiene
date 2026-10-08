@@ -150,7 +150,7 @@ add_action( 'woocommerce_init', static function () {
     $hidden = array( 'type' => 'object', 'properties' => array( 'cart' => array( 'properties' => array( 'extensions' => array( 'properties' => array( 'kastaniengold-gift' => array( 'properties' => array( 'has_box' => array( 'const' => false ) ), 'required' => array( 'has_box' ) ) ), 'required' => array( 'kastaniengold-gift' ) ) ) ) ) );
     foreach ( array(
         'mode' => array( 'label' => __( 'Für dich oder zum Verschenken?', 'kastaniengold-core' ), 'type' => 'select', 'options' => array( array( 'value' => 'self', 'label' => __( 'Für mich', 'kastaniengold-core' ) ), array( 'value' => 'friend', 'label' => __( 'An einen Freund', 'kastaniengold-core' ) ) ) ),
-        'card' => array( 'label' => __( 'Eine Grußkarte dazulegen (kostenloser Entwurf)', 'kastaniengold-core' ), 'optionalLabel' => __( 'Eine Grußkarte dazulegen (kostenloser Entwurf)', 'kastaniengold-core' ), 'type' => 'checkbox' ),
+        'card' => array( 'label' => __( 'Eine Grußkarte dazulegen (kostenlos)', 'kastaniengold-core' ), 'optionalLabel' => __( 'Eine Grußkarte dazulegen (kostenlos)', 'kastaniengold-core' ), 'type' => 'checkbox' ),
         'sender' => array( 'label' => __( 'Von', 'kastaniengold-core' ), 'optionalLabel' => __( 'Von (optional)', 'kastaniengold-core' ), 'type' => 'text', 'attributes' => array( 'maxLength' => 80, 'autocomplete' => 'off' ), 'sanitize_callback' => 'sanitize_text_field' ),
     ) as $field => $options ) {
         if ( 'sender' === $field ) {
@@ -261,7 +261,7 @@ function gift_form( $context = 'cart' ): string {
         </fieldset>
         <p class="kg-gift-help"><?php esc_html_e( 'Eine Lieferadresse und höchstens eine Karte pro Bestellung, auch bei mehreren Boxen. Für unterschiedliche Empfänger bestelle bitte getrennt.', 'kastaniengold-core' ); ?></p>
         <p class="kg-gift-friend" <?php echo 'friend' !== $gift['mode'] ? 'hidden' : ''; ?>><?php esc_html_e( 'Das ganze Paket geht an deinen Freund. Im Checkout gehören die Lieferdaten zum Empfänger, Rechnungsdaten und E-Mail-Adresse zu dir.', 'kastaniengold-core' ); ?></p>
-        <label class="kg-gift-choice"><input type="checkbox" name="kg_gift[card]" value="1" <?php checked( $gift['card'] ); ?>><?php esc_html_e( 'Eine Grußkarte dazulegen · kostenloser Entwurf', 'kastaniengold-core' ); ?></label>
+        <label class="kg-gift-choice"><input type="checkbox" name="kg_gift[card]" value="1" <?php checked( $gift['card'] ); ?>><?php esc_html_e( 'Eine Grußkarte dazulegen · kostenlos', 'kastaniengold-core' ); ?></label>
         <p class="kg-gift-help"><?php esc_html_e( 'Ohne Nachricht bleibt die Karte zum Selbstbeschriften leer.', 'kastaniengold-core' ); ?></p>
         <div class="kg-gift-text" <?php echo ! $gift['card'] ? 'hidden' : ''; ?>>
             <label for="<?php echo esc_attr( $id . '-message' ); ?>"><?php esc_html_e( 'Deine Nachricht (optional)', 'kastaniengold-core' ); ?></label>

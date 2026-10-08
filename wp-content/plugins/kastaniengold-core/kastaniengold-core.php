@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kastaniengold Core
  * Description: Fachliche Erweiterungen und Produktvorschau für den Kastaniengold-Shop.
- * Version: 0.5.17
+ * Version: 0.5.18
  * Requires at least: 7.1
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce
@@ -23,6 +23,7 @@ require_once __DIR__ . '/withdrawal.php';
 require_once __DIR__ . '/privacy.php';
 require_once __DIR__ . '/performance.php';
 require_once __DIR__ . '/multilingual.php';
+require_once __DIR__ . '/checkout-compat.php';
 // Personalised cards and addresses must never enter a translation dictionary.
 add_filter( 'trp_no_translate_selectors', static function ( $selectors ) {
     return array_merge( $selectors, array( '.kg-card-preview', '.woocommerce-customer-details', '.wc-block-components-address-card' ) );

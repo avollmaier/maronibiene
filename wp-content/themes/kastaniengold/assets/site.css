@@ -126,6 +126,7 @@ h1{font-size:76px}h2{font-size:48px}h3{font-size:30px}p{color:var(--kg-secondary
 @media(max-width:360px){.kg-shop-page h1{font-size:38px}}
 .kg-shop-page .wc-block-components-checkbox label{min-height:48px;align-items:center}
 .kg-shop-page .wc-block-components-checkbox .wc-block-components-checkbox__label{line-height:1.5}
+.kg-shop-page .wc-block-checkout__terms .wc-block-components-checkbox__label{color:var(--kg-ink)}
 .kg-order-confirmation h2{font-size:30px;margin-block:28px 18px}
 .kg-order-confirmation table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}
 .kg-order-confirmation :where(th,td){padding:14px 10px;border-bottom:1px solid var(--kg-border);text-align:left}

@@ -117,8 +117,8 @@ msgid "An einen Freund"
 msgstr "To a friend"
 
 #: gifts.php:153
-msgid "Eine Grußkarte dazulegen (kostenloser Entwurf)"
-msgstr "Add a greeting card (free draft option)"
+msgid "Eine Grußkarte dazulegen (kostenlos)"
+msgstr "Add a greeting card (free)"
 
 #: gifts.php:154
 msgid "Von"
@@ -141,8 +141,8 @@ msgid "Das ganze Paket geht an deinen Freund. Im Checkout gehören die Lieferdat
 msgstr "The whole package goes to your friend. At checkout, use the recipient’s delivery details and your own billing details and email address."
 
 #: gifts.php:264
-msgid "Eine Grußkarte dazulegen · kostenloser Entwurf"
-msgstr "Add a greeting card · free draft option"
+msgid "Eine Grußkarte dazulegen · kostenlos"
+msgstr "Add a greeting card · free"
 
 #: gifts.php:265
 msgid "Ohne Nachricht bleibt die Karte zum Selbstbeschriften leer."

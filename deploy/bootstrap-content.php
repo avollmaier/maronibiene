@@ -11,7 +11,7 @@ require __DIR__ . '/bootstrap-schema.php';
 foreach ( array(
     'seed-site', 'refine-copy', 'refine-navigation', 'refine-about', 'refine-faq', 'refine-media-labels',
     'seed-legal', 'refine-imprint', 'seed-checkout', 'seed-search-branding', 'refine-seo-copy',
-    'seed-animations', 'configure-languages', 'seed-translations',
+    'seed-animations', 'configure-languages', 'apply-live-fixes', 'seed-translations',
 ) as $script ) {
     // Isolate the top-level variables of each existing content initializer.
     ( static function ( string $name ): void { require dirname( __DIR__ ) . '/tools/' . $name . '.php'; } )( $script );

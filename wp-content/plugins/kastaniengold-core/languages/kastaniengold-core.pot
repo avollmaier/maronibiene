@@ -145,7 +145,7 @@ msgid "An einen Freund"
 msgstr ""
 
 #: gifts.php:153
-msgid "Eine Grußkarte dazulegen (kostenloser Entwurf)"
+msgid "Eine Grußkarte dazulegen (kostenlos)"
 msgstr ""
 
 #: gifts.php:154
@@ -209,7 +209,7 @@ msgid "Das ganze Paket geht an deinen Freund. Im Checkout gehören die Lieferdat
 msgstr ""
 
 #: gifts.php:264
-msgid "Eine Grußkarte dazulegen · kostenloser Entwurf"
+msgid "Eine Grußkarte dazulegen · kostenlos"
 msgstr ""
 
 #: gifts.php:265

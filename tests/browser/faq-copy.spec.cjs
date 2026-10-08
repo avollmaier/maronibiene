@@ -22,6 +22,8 @@ for (const width of [320, 390, 768, 1440]) {
             expect(text).toContain(prefix ? 'Use same address for billing' : 'Gleiche Adresse als Rechnungsadresse verwenden');
             expect(text).toContain(prefix ? 'one card per order' : 'eine Karte pro Bestellung');
             expect(text).toContain(prefix ? 'total price including shipping' : 'Gesamtpreis einschließlich Versand');
+            expect(text).toContain(prefix ? 'supported EU countries' : 'unterstützten EU-Länder');
+            expect(text).not.toContain(prefix ? 'We deliver to Austria and Germany' : 'Wir liefern nach Österreich und Deutschland');
             if (prefix) expect(text).not.toMatch(/Wähle|Füllmenge|Deaktiviere|Gru[ßs]karte|Gift boxpage|our About us/);
             for (const link of await page.locator('#fragen details a').all()) {
                 const url = new URL(await link.getAttribute('href'), page.url());

@@ -68,11 +68,36 @@ wp eval '
 "${compose[@]}" cp tools/verify-post-shipping.php wordpress:/tmp/kg-verify-post-shipping.php
 wp eval-file /tmp/kg-verify-post-shipping.php
 wp eval 'if (!get_option("kg_post_shipping_verified")) { WP_CLI::error("Post shipping integration check did not execute"); }'
+# Exercise an upgrade of a completed installation, not only the fresh seeder.
+wp eval '
+    require_once "/opt/kastaniengold/tools/live-release-copy.php";
+    $pages=get_option("kastaniengold_seed_pages"); $home=get_post($pages["honig"]);
+    $copy=kg_live_release_copy(); $old=array_key_first($copy); $new=$copy[$old];
+    if (!str_contains($home->post_content,$new)) { WP_CLI::error("EU FAQ missing on fresh installation"); }
+    wp_update_post(["ID"=>$home->ID,"post_content"=>wp_slash(str_replace($new,$old,$home->post_content)."<!-- merchant FAQ note -->")]);
+    $privacy=get_page_by_path("datenschutz");
+    wp_update_post(["ID"=>$privacy->ID,"post_content"=>wp_slash($privacy->post_content."<!-- merchant privacy note -->")]);
+    update_option("kg_live_fix_privacy_expected",get_post($privacy->ID)->post_content);
+    update_option("wp_page_for_privacy_policy",0);
+    $sample=get_page_by_path("sample-page");
+    if (!$sample || $sample->post_status !== "draft") { WP_CLI::error("Installation example not unpublished"); }
+    wp_update_post(["ID"=>$sample->ID,"post_status"=>"publish"]);
+    delete_option("kastaniengold_live_fixes_version");
+    delete_option("kastaniengold_live_translations_version");
+'
 # The earlier deployed bootstrap enabled HPOS before creating its tables. An
 # empty missing order table is repaired additively, without reimporting content.
 wp eval 'global $wpdb; if (wc_orders_count("pending") || wc_orders_count("processing")) { WP_CLI::error("Unexpected orders in isolated fresh fixture"); } $wpdb->query("DROP TABLE `".$wpdb->prefix."wc_orders`");'
 "${compose[@]}" up -d --force-recreate --renew-anon-volumes --wait --wait-timeout 180 wordpress
 wp eval 'global $wpdb; if (!in_array($wpdb->prefix."wc_orders", $wpdb->get_col("SHOW TABLES"), true)) { WP_CLI::error("Missing HPOS table not repaired"); } WP_CLI::success("Earlier incomplete HPOS schema repaired automatically.");'
+wp eval '
+    $pages=get_option("kastaniengold_seed_pages"); $home=get_post($pages["honig"]); $privacy=get_page_by_path("datenschutz");
+    if (!str_contains($home->post_content,"unterstützten EU-Länder") || str_contains($home->post_content,"Wir liefern nach Österreich und Deutschland") || !str_contains($home->post_content,"<!-- merchant FAQ note -->")) { WP_CLI::error("Existing FAQ upgrade lost content or failed"); }
+    if (!str_contains(get_post_meta($home->ID,"_kg_before_live_fixes_20261008",true),"Wir liefern nach Österreich und Deutschland")) { WP_CLI::error("Previous FAQ content not saved"); }
+    if (get_post($privacy->ID)->post_content !== get_option("kg_live_fix_privacy_expected") || (int)get_option("wp_page_for_privacy_policy") !== $privacy->ID || get_page_by_path("sample-page")->post_status !== "draft") { WP_CLI::error("Privacy or sample-page upgrade failed"); }
+    if (get_option("kastaniengold_live_fixes_version") !== "2026-10-08.2" || get_option("kastaniengold_live_translations_version") !== "2026-10-08.2") { WP_CLI::error("Upgrade not completed"); }
+    WP_CLI::success("Completed installation upgrades FAQ, privacy link and sample publication; custom edits and previous content preserved.");
+'
 # Interrupted content setup resumes once; media/pages are not duplicated.
 # Missing originals and thumbnails must recover on a completed shop's restart.
 wp eval '
@@ -105,6 +130,7 @@ wp eval 'global $wpdb; $wpdb->update($wpdb->prefix."kg_deploy_bootstrap", ["stat
 after=$(wp eval 'echo count(get_option("kastaniengold_seed_media")).":".wp_count_posts("attachment")->inherit.":".wp_count_posts("product")->publish;')
 [[ "$before" == "$after" ]]
 wp eval '$p=wc_get_product(wc_get_product_id_by_sku("KG-V5-bluetenhonig")); if ($p->get_regular_price() !== "9.25" || $p->get_stock_quantity() !== 43) { WP_CLI::error("Resumed bootstrap replaced backend price/stock"); } WP_CLI::success("Resumed bootstrap preserves backend prices and stock.");'
+wp eval 'if (get_page_by_path("datenschutz")->post_content !== get_option("kg_live_fix_privacy_expected")) { WP_CLI::error("Resumed legal seed overwrote custom privacy content"); } WP_CLI::success("Repeated initialization preserves custom legal copy after live upgrade.");'
 wp eval '
     $pages=get_option("kastaniengold_seed_pages"); wp_update_post(["ID"=>$pages["geschichte"],"post_content"=>"Backend edit preserved"]);
     $p=wc_get_product(wc_get_product_id_by_sku("KG-V5-kastanienhonig")); $p->set_regular_price("17.23"); $p->set_stock_quantity(7); $p->save();

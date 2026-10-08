@@ -51,3 +51,22 @@ add_filter( 'wp_get_attachment_image_attributes', static function ( $attrs ) {
     if ( ! empty( $attrs['alt'] ) ) { $attrs['alt'] = translated_product_name( $attrs['alt'] ); }
     return $attrs;
 } );
+
+// Free TranslatePress exposes language URLs but does not add them to TSF's
+// optimized sitemap. Reuse both plugins' native URL and indexability rules.
+add_filter( 'the_seo_framework_sitemap_additional_urls', static function ( $urls ) {
+    if ( ! class_exists( 'TRP_Translate_Press' ) || ! class_exists( '\The_SEO_Framework\Sitemap\Utils' ) || ! function_exists( 'wc_get_page_id' ) ) { return $urls; }
+    $settings = get_option( 'trp_settings', array() );
+    $languages = array_diff( $settings['publish-languages'] ?? array(), array( $settings['default-language'] ?? 'de_AT' ) );
+    if ( ! $languages ) { return $urls; }
+    $converter = \TRP_Translate_Press::get_trp_instance()->get_component( 'url_converter' );
+    $excluded = array_filter( array( wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ) ), static fn( $id ) => $id > 0 );
+    foreach ( get_posts( array( 'post_type' => array( 'page', 'product' ), 'post_status' => 'publish', 'has_password' => false, 'numberposts' => -1, 'post__not_in' => $excluded ) ) as $post ) {
+        if ( ! \The_SEO_Framework\Sitemap\Utils::is_post_included_in_sitemap( $post->ID ) ) { continue; }
+        foreach ( $languages as $language ) {
+            $url = $converter->get_url_for_language( $language, get_permalink( $post ), '' );
+            if ( $url && $url !== get_permalink( $post ) ) { $urls[ $url ] = array( 'lastmod' => $post->post_modified_gmt ); }
+        }
+    }
+    return $urls;
+} );

@@ -63,7 +63,10 @@ if ( $installed && ( ! $owned || 'complete' === $state ) ) {
         $required = array_map( static fn( $name ) => $wpdb->prefix . $name, array( 'wc_orders', 'wc_order_addresses', 'wc_order_operational_data', 'wc_orders_meta' ) );
         if ( array_diff( $required, $tables ) ) { kg_deploy_wp( array( 'eval-file', __DIR__ . '/bootstrap-schema.php' ) ); }
     }
-    if ( $owned ) { kg_deploy_wp( array( 'eval-file', __DIR__ . '/repair-media.php' ) ); }
+    if ( $owned ) {
+        kg_deploy_wp( array( 'eval-file', __DIR__ . '/repair-media.php' ) );
+        kg_deploy_wp( array( 'eval-file', __DIR__ . '/repair-live.php' ) );
+    }
     echo "Kastaniengold setup: existing installation preserved; no seeds or settings reapplied.\n";
     exit;
 }

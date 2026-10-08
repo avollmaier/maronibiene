@@ -38,7 +38,7 @@ test('Switching language preserves the native cart and gift message; native Engl
         errors.push(message.text() + (url ? ` [${url.host}${url.pathname}]` : ''));
     });
     await page.goto('/en/product/geschenkbox/');
-    await page.getByLabel('Add a greeting card · free draft option').check();
+    await page.getByLabel('Add a greeting card · free').check();
     await page.getByLabel('Your message (optional)').fill('Honig 🌰 — Für Nina');
     await page.getByLabel('From (optional)').fill('Alex');
     await page.getByRole('button', { name: 'Add to cart', exact: true }).click();

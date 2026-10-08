@@ -68,7 +68,7 @@ test('Native product JSON-LD translates descriptions without changing prices, av
 test('Filled English checkout has translated metadata without reflecting private greeting-card text', async ({ page }) => {
     const privateText = 'Private greeting 🌰 not for search engines';
     await page.goto('/en/product/geschenkbox/');
-    await page.getByLabel('Add a greeting card · free draft option').check();
+    await page.getByLabel('Add a greeting card · free').check();
     await page.getByLabel('Your message (optional)').fill(privateText);
     await page.getByRole('button', { name: 'Add to cart', exact: true }).click();
     for (const [path, title] of [['/cart/', 'Your cart'], ['/checkout/', 'Address, payment and review']]) {

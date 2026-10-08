@@ -36,11 +36,11 @@ test('Gift product → cart → Checkout block preserves a single greeting', asy
     await expect.poll(async () => page.evaluate(async () => (await (await fetch('/wp-json/wc/store/v1/cart')).json()).extensions['kastaniengold-gift'].sender), { timeout: 15000 }).toBe('');
     await page.reload();
     await expect(page.getByRole('textbox', { name: 'Von (optional)', exact: true })).toHaveValue('');
-    await page.getByRole('checkbox', { name: 'Eine Grußkarte dazulegen (kostenloser Entwurf)', exact: true }).uncheck();
+    await page.getByRole('checkbox', { name: 'Eine Grußkarte dazulegen (kostenlos)', exact: true }).uncheck();
     await expect(page.locator('#kg-checkout-message')).toHaveCount(0);
     await expect(page.getByRole('textbox', { name: 'Von (optional)', exact: true })).toHaveCount(0);
     await expect.poll(async () => page.evaluate(async () => (await (await fetch('/wp-json/wc/store/v1/cart')).json()).extensions['kastaniengold-gift'].sender), { timeout: 15000 }).toBe('');
-    await page.getByRole('checkbox', { name: 'Eine Grußkarte dazulegen (kostenloser Entwurf)', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Eine Grußkarte dazulegen (kostenlos)', exact: true }).check();
     await expect(page.locator('#kg-checkout-message')).toHaveValue('');
     await expect(page.getByRole('textbox', { name: 'Von (optional)', exact: true })).toHaveValue('');
     expect(errors).toEqual([]);
