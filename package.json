@@ -6,7 +6,7 @@
     "test:preview": "playwright test --config playwright.preview.cjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.66.1",
     "@axe-core/playwright": "4.13.0"
   }
 }
