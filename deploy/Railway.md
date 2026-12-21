@@ -2,6 +2,14 @@
 
 Das Projekt baut das WordPress-Image aus dem Dockerfile im Stammverzeichnis. Die vorgesehenen Dienste heißen `shop` und `MariaDB`. Staging und Produktion verwenden jeweils eine eigene leere Datenbank, eigene Volumes und eigene Zugangsdaten. Die folgenden Schritte stellen den Betrieb in einer neuen Umgebung dar. Die lokale Vorschau auf Port 8098 bleibt getrennt.
 
+## Den gestarteten Stand erkennen
+
+Für den Dienst `shop` die Quelle `avollmaier/maronibiene`, den Branch `main` und das Stammverzeichnis des Repositorys prüfen. Bei einem Start über GitHub enthält die erste Meldung des Entrypoints `Die Maronibiene | Git commit` und die [von Railway übermittelte Commit-Kennung](https://docs.railway.com/variables/reference). Diese Kennung mit dem gewünschten Commit vergleichen. Ohne Git-Kennung erscheint `Die Maronibiene | WordPress starting`.
+
+Bei einer frischen Einrichtung muss das Protokoll `Switched to 'Die Maronibiene' theme.` und `Die Maronibiene setup: complete` enthalten. Bei einem Neustart einer eingerichteten Installation meldet das Skript `existing installation preserved`. Bei einem anderen Theme zuerst den ausgewählten Dienst, die Umgebung, den Commit und die Protokolle des aktiven und des letzten fehlgeschlagenen Deployments vergleichen.
+
+Bei `This database belongs to another installation` hat der Schutz für fremde Shopdaten gegriffen. Dann die Datenbankverbindung und das Upload-Volume des neuen Dienstes prüfen. Bestehende Datenbanken und Volumes des anderen Shops unangetastet lassen.
+
 ## Weg 1 · Infrastrukturvorlage
 
 Die [Railway-Vorlage](railway/railway.ts) beschreibt beide Dienste und zwei Volumes in der EU-Region Amsterdam. Sie verwendet das getestete MariaDB-Image, verbindet WordPress über das private Netzwerk mit MariaDB und lässt für beide Dienste individuelle Geheimnisse erzeugen. Ihre lokale Prüfung benötigt Node.js 22.18 oder neuer und läuft ohne Railway-Zugang.

@@ -16,17 +16,17 @@ const chestnut = 'kastanienhonig';
 const single = { lid: [177,186,302,348,386], x: 294, end: 962, top: 477, bottom: 831, upperCurve: 3, lowerCurve: -21 };
 const templates = [
     [photography.hero, [
-        { variety: blossom, lid: [128,158,236,254,284], x: 576, end: 1090, top: 363, bottom: 595, upperCurve: -10, lowerCurve: -23 }
+        { variety: blossom, sample: 0, lid: [128,158,236,254,284], x: 576, end: 1090, top: 363, bottom: 595, upperCurve: -10, lowerCurve: -23 }
     ]],
-    [photography.product.images.bluetenhonig, [{ variety: blossom, ...single }]],
-    [photography.product.images.kastanienhonig, [{ variety: chestnut, ...single }]],
+    [photography.product.images.bluetenhonig, [{ variety: blossom, sample: 1, ...single }]],
+    [photography.product.images.kastanienhonig, [{ variety: chestnut, sample: 2, ...single }]],
     [photography.product.images.honigduo, [
-        { variety: chestnut, lid: [274,312,397,416,447], x: 656, end: 1121, top: 525, bottom: 784, upperCurve: -13, lowerCurve: -22, visibleFrom: 675 },
-        { variety: blossom, lid: [296,342,443,457,496], x: 149, end: 675, top: 574, bottom: 863, upperCurve: -15, lowerCurve: -29 }
+        { variety: chestnut, sample: 3, lid: [274,312,397,416,447], x: 656, end: 1121, top: 525, bottom: 784, upperCurve: -13, lowerCurve: -22, visibleFrom: 675 },
+        { variety: blossom, sample: 4, lid: [296,342,443,457,496], x: 149, end: 675, top: 574, bottom: 863, upperCurve: -15, lowerCurve: -29 }
     ]],
     [photography.product.images.geschenkbox, [
-        { variety: blossom, lid: [406,406,485,514,542], x: 209, end: 612, top: 592, bottom: 807, upperCurve: 8, lowerCurve: -6 },
-        { variety: chestnut, lid: [405,405,484,515,542], x: 625, end: 1027, top: 591, bottom: 807, upperCurve: 9, lowerCurve: -5 }
+        { variety: blossom, sample: 5, lid: [406,406,485,514,542], x: 209, end: 612, top: 592, bottom: 807, upperCurve: 8, lowerCurve: -6 },
+        { variety: chestnut, sample: 6, lid: [405,405,484,515,542], x: 625, end: 1027, top: 591, bottom: 807, upperCurve: 9, lowerCurve: -5 }
     ]]
 ];
 
@@ -54,6 +54,8 @@ function cardStamp() {
 }
 
 async function exportProofs() {
+    const samples = templates.flatMap(([, jars]) => jars.map(jar => jar.sample));
+    if (new Set(samples).size !== samples.length) throw Error('Choose a different paper sample for each jar');
     const browser = await chromium.launch();
     try {
         const page = await browser.newPage();
@@ -71,7 +73,7 @@ async function exportProofs() {
                 img.src = src;
                 await img.decode();
                 if (variety === 'paper') {
-                    if (img.naturalWidth !== 1350 || img.naturalHeight !== 1165) throw Error('Check fold positions on paper sample');
+                    if (img.naturalWidth !== img.naturalHeight || img.naturalWidth < 1000) throw Error('Expected square paper texture');
                     window.plates.paper = img;
                     continue;
                 }

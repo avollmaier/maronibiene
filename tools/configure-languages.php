@@ -11,6 +11,14 @@ if ( ! get_option( 'maronibiene_languages_configured' ) ) {
     $settings['add-subdirectory-to-default-language'] = 'no';
     $settings['force-language-to-custom-links'] = 'yes';
     $settings['trp-ls-floater'] = 'no';
+    // Local setup boots a new WP-CLI process before the dictionary import.
+    // Prepare the native gettext tables before that process can use the locales.
+    $gettext_tables = TRP_Translate_Press::get_trp_instance()->get_component( 'query' )->get_query_component( 'gettext_table_creation' );
+    $gettext_tables->check_gettext_original_table();
+    $gettext_tables->check_gettext_original_meta_table();
+    foreach ( $settings['translation-languages'] as $locale ) {
+        $gettext_tables->check_gettext_table( $locale );
+    }
     update_option( 'trp_settings', $settings );
     // Let TranslatePress resolve x-default to the corresponding Austrian page.
     $advanced = get_option( 'trp_advanced_settings', array() );

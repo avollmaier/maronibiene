@@ -28,6 +28,11 @@ done
 "${compose[@]}" exec -T wordpress sh -ec '! grep -qi "X-WP-Super-Cache:" /tmp/bypass-headers'
 "${compose[@]}" exec -T wordpress curl -sS -o /dev/null -w 'Cached homepage: TTFB=%{time_starttransfer}s total=%{time_total}s\n' -H 'Host: deploy-test.example.invalid' -H 'X-Forwarded-Proto: https' http://127.0.0.1/
 "${compose[@]}" logs wordpress > /tmp/"$project"-startup.log
+for message in 'Die Maronibiene |' "Switched to 'Die Maronibiene' theme." 'Die Maronibiene setup: complete' 'Die Maronibiene cache:'; do
+    if ! grep -Fq "$message" /tmp/"$project"-startup.log; then
+        echo "Unexpected startup log. Missing: $message"; exit 1
+    fi
+done
 if rg -q 'PHP Warning|PHP Fatal|WordPress database error|trying to do a URL redirect|AH00558' /tmp/"$project"-startup.log; then
     echo 'Startup emitted PHP/SQL/redirect/ServerName errors.'; exit 1
 fi
@@ -153,6 +158,14 @@ if "${compose[@]}" run --rm -T -e WORDPRESS_TABLE_PREFIX=wrong_ wordpress >/tmp/
 fi
 rg -q 'Database contains tables' /tmp/"$project"-wrong-prefix.log
 echo 'Wrong prefix refused without modifying existing data.'
+# Simulate an existing WordPress shop that does not belong to this deployment.
+# Only the disposable test database is used here.
+wp eval 'global $wpdb; $wpdb->query("RENAME TABLE `".$wpdb->prefix."maronibiene_deploy_bootstrap` TO `".$wpdb->prefix."fixture_owner`");'
+if "${compose[@]}" exec -T wordpress php /opt/maronibiene/deploy/bootstrap.php > /tmp/"$project"-owner.log 2>&1; then
+    echo 'Unexpectedly accepted a database from another installation.'; exit 1
+fi
+grep -Fq 'This database belongs to another installation.' /tmp/"$project"-owner.log
+echo 'Database from another installation refused.'
 # Core content still exists after the rejected startup.
 wp eval 'if (!wc_get_order(get_option("kg_deploy_test_order"))) { WP_CLI::error("Order lost"); }'
 "${compose[@]}" stop db

@@ -2,6 +2,11 @@
 set -eu
 
 if [ "${1:-}" = apache2-foreground ]; then
+    # Identify the release before any database connection or setup can fail.
+    case "${RAILWAY_GIT_COMMIT_SHA:-}" in
+        ''|*[!0-9a-fA-F]*) printf '%s\n' 'Die Maronibiene | WordPress starting' ;;
+        *) printf 'Die Maronibiene | Git commit %.40s\n' "$RAILWAY_GIT_COMMIT_SHA" ;;
+    esac
     # This image uses mod_php, whose Apache MPM is prefork. Disable only the
     # competing packaged MPMs; do not rewrite custom Apache configuration.
     a2dismod mpm_event mpm_worker

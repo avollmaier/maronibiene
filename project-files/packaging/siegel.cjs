@@ -13,8 +13,7 @@ function sealArtwork(file) {
     return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
 }
 
-// The measured anchors on each jar correspond to the same folds on the
-// uncoated stock sample. Keep them aligned even for the low-angle box shot.
+// Each jar has a separate piece of paper. The light on it follows the actual lid and neck.
 function printSeal(ctx, artwork, jar, circumference, paper, spec) {
     const [back, rim, lip, neck, shoulder] = jar.lid;
     const pxPerMm = (jar.end - jar.x) * Math.PI / circumference;
@@ -40,63 +39,103 @@ function printSeal(ctx, artwork, jar, circumference, paper, spec) {
         ctx.restore();
     }
 
-    // Work in the texture's pixel coordinates. The contact shadow grows
-    // softer where the paper spans the gap below the rolled metal edge.
-    const u = width / 390;
-    const y = source => rim + (source - 117) * (lip - rim) / (494 - 117);
+    // The sample number identifies both a cut from the sheet and its lighting.
+    // The angle of the key light, softness of the shadow and paper clearance
+    // vary between the still life, individual jars, duo, gift box and proofs.
+    const setup = [
+        // light direction, shadow depth, falloff, gap at the neck (mm)
+        [-.87, .085, .135, .30],
+        [-.44, .066, .175, .18],
+        [ .31, .092, .118, .33],
+        [ .79, .058, .168, .17],
+        [-.70, .091, .105, .29],
+        [-.24, .056, .182, .23],
+        [ .58, .080, .128, .15],
+        [-.52, .072, .165, .20],
+        [ .74, .065, .130, .25],
+    ][jar.sample];
+    if (!setup) throw Error('Unknown seal sample');
+    const [light, depth, softness, clearance] = setup;
+    const inset = clearance * pxPerMm;
+    const r = width / 2;
+    const h = bottom - rim;
+    const roll = width * .09;
+    const curve = back === rim ? width * .009 : 0;
     const strip = new Path2D();
-    // With no visible top surface the fold follows the curve of the cap.
-    const curve = rim === back ? 3.2 * u : 0;
-    strip.moveTo(-width / 2, rim + curve);
-    strip.bezierCurveTo(-195*u, y(126), -201*u, y(137), -193*u, y(162));
-    strip.lineTo(-193*u, y(464));
-    strip.bezierCurveTo(-193*u, lip - 6*u, -186*u, lip + 6*u, -186*u, neck);
-    strip.bezierCurveTo(-186*u, shoulder - 20*u, -193*u, shoulder - 16*u, -193*u, shoulder + 18*u);
-    strip.lineTo(-193*u, bottom);
-    strip.lineTo(193*u, bottom);
-    strip.lineTo(193*u, shoulder + 18*u);
-    strip.bezierCurveTo(193*u, shoulder - 24*u, 186*u, shoulder - 24*u, 186*u, neck);
-    strip.bezierCurveTo(186*u, lip + 6*u, 193*u, lip - 6*u, 193*u, y(464));
-    strip.lineTo(193*u, y(166));
-    strip.bezierCurveTo(199*u, y(144), 196*u, y(126), width/2, rim + curve);
-    strip.quadraticCurveTo(0, rim - curve, -width/2, rim + curve);
+    strip.moveTo(-r, rim + curve);
+    strip.quadraticCurveTo(0, rim - curve, r, rim + curve);
+    strip.lineTo(r, lip - roll);
+    strip.bezierCurveTo(r, lip + roll, r-inset, lip + roll, r-inset, neck);
+    strip.bezierCurveTo(r-inset, shoulder, r, shoulder - roll, r, shoulder + roll);
+    strip.lineTo(r, bottom);
+    strip.lineTo(-r, bottom);
+    strip.lineTo(-r, shoulder + roll);
+    strip.bezierCurveTo(-r, shoulder - roll, -r+inset, shoulder, -r+inset, neck);
+    strip.bezierCurveTo(-r+inset, lip + roll, -r, lip + roll, -r, lip - roll);
     strip.closePath();
+
+    // Keep a narrow contact shadow, slightly wider under the overhanging lid.
     ctx.save();
     const shade = ctx.createLinearGradient(0, rim, 0, bottom);
-    for (const [anchor, alpha] of [[rim,0], [rim+16*u,.27], [lip-8*u,.37], [lip+10*u,.87],
-        [neck,.75], [shoulder,.40], [bottom,.18]]) {
-        shade.addColorStop((anchor-rim)/(bottom-rim), 'rgba(77,40,9,'+alpha+')');
+    for (const [anchor, alpha] of [[rim,0], [rim+roll,.28], [lip-roll,.34], [lip+roll,.84],
+        [neck,.72], [shoulder,.37], [bottom,.18]]) {
+        shade.addColorStop((anchor-rim)/h, 'rgba(77,40,9,'+alpha+')');
     }
     ctx.fillStyle = shade;
     ctx.shadowColor = '#401d00ab';
-    ctx.shadowBlur = 21*u;
-    ctx.shadowOffsetX = 5*u;
-    ctx.shadowOffsetY = 2*u;
+    ctx.shadowBlur = width * .05;
+    ctx.shadowOffsetX = -width * light * .025;
+    ctx.shadowOffsetY = width * .006;
     ctx.fill(strip);
-    ctx.shadowBlur = 3*u;
-    ctx.shadowOffsetX = 1.5*u;
+    ctx.shadowBlur = width * .008;
+    ctx.shadowOffsetX *= .32;
     ctx.fill(strip);
     ctx.restore();
 
-    ctx.clip(strip);
-    if (jar.variety === 'kastanienhonig') ctx.scale(-1, 1);
-    // Preserve the actual fibre detail and asymmetric tucks at both edges.
-    // Fractional overlap prevents a seam where two parts of the paper meet.
-    const anchors = [[121,rim-.6],[494,lip],[615,neck],[741,shoulder],[1030,bottom]];
-    for (let i=1; i<anchors.length; i++) {
-        const [sy, dy] = anchors[i-1];
-        const [end, target] = anchors[i];
-        const extra = i === anchors.length - 1 ? 0 : .8;
-        ctx.drawImage(paper, 474, sy, 402, end-sy+extra*(end-sy)/(target-dy),
-            -201*u, dy, 402*u, target-dy+extra);
+    // Cut one continuous strip from a 5 × 2 sheet. No seams, repeated texture,
+    // built-in highlights or mirrored folds. Use the same stock colour on all.
+    const surface = document.createElement('canvas');
+    const w = surface.width = Math.ceil(width * 2);
+    const rows = surface.height = Math.ceil(h * 2);
+    const paperCtx = surface.getContext('2d');
+    const cell = paper.naturalWidth / 5;
+    const sourceHeight = paper.naturalHeight / 2;
+    paperCtx.drawImage(paper, jar.sample % 5 * cell, Math.floor(jar.sample / 5) * sourceHeight,
+        cell, sourceHeight, 0, 0, w, rows);
+    const pixels = paperCtx.getImageData(0, 0, w, rows);
+    const data = pixels.data;
+    let mean = 0;
+    for (let i=0; i<data.length; i+=4) mean += data[i+1];
+    mean /= w * rows;
+    const base = spec.stock.slice(1).match(/../g).map(v => parseInt(v, 16));
+    const bell = t => Math.exp(-.5 * t * t);
+    for (let i=0; i<w; i++) {
+        const across = (i + .5) / w - .5;
+        const bend = lip + width * (.087 + across * light * .046 + across * across * .054);
+        const falloff = width * softness * (1 + light * across * .38);
+        const side = .042 * light * across - .054 * across * across;
+        for (let j=0; j<rows; j++) {
+            const y = rim + (j + .5) * h / rows;
+            const p = 4 * (j * w + i);
+            const fibre = (data[p+1] - mean) * .81;
+            // Diffuse reflections from the rounded metal and the glass shoulder.
+            const shine = .064 * bell((y - rim - .068*width) / (.063*width));
+            const underLid = depth * (1 - light*across*.42) * bell((y - bend) / falloff);
+            const bounce = .027 * bell((y - shoulder) / (.17 * width));
+            const gain = 1 + side + shine - underLid + bounce;
+            for (let channel=0; channel<3; channel++) data[p+channel] = base[channel]*gain + fibre;
+        }
     }
-    // The upper fold joins the die-cut head without a dark cut across it.
+    paperCtx.putImageData(pixels, 0, 0);
+    ctx.clip(strip);
+    ctx.drawImage(surface, -r, rim-.3, width, h+.4);
     if (rim > back) {
-        const join = ctx.createLinearGradient(0, rim, 0, rim + 20*u);
+        // Ease the printed disc into the strip around the rounded top edge.
+        const join = ctx.createLinearGradient(0, rim, 0, rim + width * .065);
         join.addColorStop(0, spec.stock);
         join.addColorStop(1, spec.stock + '00');
         ctx.fillStyle = join;
-        ctx.fillRect(-width / 2, rim, width, 20*u);
+        ctx.fillRect(-r, rim, width, width * .065);
     }
     ctx.restore();
 }
