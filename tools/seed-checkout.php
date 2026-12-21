@@ -1,24 +1,24 @@
 <?php
 /** Add our native blocks without replacing merchants' page content. Local only. */
-if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) {
+if ( ! defined( 'MARONIBIENE_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) {
     WP_CLI::error( 'Unexpected target. Checkout seed refused.' );
 }
-$box = wc_get_product( wc_get_product_id_by_sku( 'KG-V5-geschenkbox' ) );
-if ( $box && '' === $box->get_meta( '_kastaniengold_gift_box' ) ) {
-    $box->update_meta_data( '_kastaniengold_gift_box', 'yes' );
+$box = wc_get_product( wc_get_product_id_by_sku( 'MB-geschenkbox' ) );
+if ( $box && '' === $box->get_meta( '_maronibiene_gift_box' ) ) {
+    $box->update_meta_data( '_maronibiene_gift_box', 'yes' );
     $box->save();
 }
 foreach ( array( 'cart' => 'Dein Warenkorb', 'checkout' => 'Adresse, Zahlung und Prüfung' ) as $type => $title ) {
     $id = wc_get_page_id( $type );
     $page = get_post( $id );
-    if ( ! $page || get_post_meta( $id, '_kastaniengold_checkout_seeded', true ) ) { continue; }
+    if ( ! $page || get_post_meta( $id, '_maronibiene_checkout_seeded', true ) ) { continue; }
     $blocks = parse_blocks( $page->post_content );
     $found = false;
-    if ( 'cart' === $type && ! has_block( 'kastaniengold/gift-options', $page ) ) {
+    if ( 'cart' === $type && ! has_block( 'maronibiene/gift-options', $page ) ) {
         foreach ( $blocks as $block ) { if ( 'woocommerce/cart' === $block['blockName'] ) { $found = true; } }
-        if ( $found ) { array_unshift( $blocks, parse_blocks( '<!-- wp:kastaniengold/gift-options /-->' )[0] ); }
+        if ( $found ) { array_unshift( $blocks, parse_blocks( '<!-- wp:maronibiene/gift-options /-->' )[0] ); }
     }
-    if ( 'checkout' === $type && ! has_block( 'kastaniengold/gift-message', $page ) ) {
+    if ( 'checkout' === $type && ! has_block( 'maronibiene/gift-message', $page ) ) {
         $append = static function ( &$items ) use ( &$append, &$found ) {
             foreach ( $items as &$block ) {
                 if ( 'woocommerce/checkout-fields-block' === $block['blockName'] ) {
@@ -26,7 +26,7 @@ foreach ( array( 'cart' => 'Dein Warenkorb', 'checkout' => 'Adresse, Zahlung und
                     foreach ( $block['innerBlocks'] as $index => $child ) {
                         if ( 'woocommerce/checkout-actions-block' === $child['blockName'] ) { $insert = $index; break; }
                     }
-                    array_splice( $block['innerBlocks'], $insert, 0, array( parse_blocks( '<!-- wp:kastaniengold/gift-message /-->' )[0] ) );
+                    array_splice( $block['innerBlocks'], $insert, 0, array( parse_blocks( '<!-- wp:maronibiene/gift-message /-->' )[0] ) );
                     // innerContent has a null placeholder for each inner block, interleaved with markup.
                     $seen = 0;
                     foreach ( $block['innerContent'] as $index => $chunk ) {
@@ -43,7 +43,7 @@ foreach ( array( 'cart' => 'Dein Warenkorb', 'checkout' => 'Adresse, Zahlung und
     if ( in_array( $page->post_title, array( 'Cart', 'Checkout' ), true ) ) { $update['post_title'] = $title; }
     $result = wp_update_post( $update, true );
     if ( is_wp_error( $result ) ) { WP_CLI::error( $result->get_error_message() ); }
-    update_post_meta( $id, '_kastaniengold_checkout_seeded', 'v5-step4' );
+    update_post_meta( $id, '_maronibiene_checkout_seeded', 'mb-checkout' );
 }
 // WooCommerce's generated page stores these headings in English as editable
 // static blocks. Translate only the exact installation strings, including when
@@ -56,13 +56,13 @@ if ( $cart && has_block( 'woocommerce/cart', $cart ) ) {
         $cart->post_content
     );
     if ( $content !== $cart->post_content ) {
-        add_post_meta( $cart->ID, '_kastaniengold_system_copy_backup', $cart->post_content, true );
+        add_post_meta( $cart->ID, '_maronibiene_system_copy_backup', $cart->post_content, true );
         $result = wp_update_post( array( 'ID' => $cart->ID, 'post_content' => $content ), true );
         if ( is_wp_error( $result ) ) { WP_CLI::error( $result->get_error_message() ); }
     }
 }
 // Replace only the byte-identified generated empty state, not a merchant's
-// edited layout. Native editable blocks provide V5's concise return-to-shop.
+// edited layout. Native editable blocks provide a concise return-to-shop.
 $cart = get_post( wc_get_page_id( 'cart' ) );
 if ( $cart && has_block( 'woocommerce/cart', $cart ) ) {
     $blocks = parse_blocks( $cart->post_content );
@@ -79,7 +79,7 @@ if ( $cart && has_block( 'woocommerce/cart', $cart ) ) {
     };
     $rewrite( $blocks );
     if ( $changed ) {
-        add_post_meta( $cart->ID, '_kastaniengold_system_copy_backup', $cart->post_content, true );
+        add_post_meta( $cart->ID, '_maronibiene_system_copy_backup', $cart->post_content, true );
         $result = wp_update_post( array( 'ID' => $cart->ID, 'post_content' => serialize_blocks( $blocks ) ), true );
         if ( is_wp_error( $result ) ) { WP_CLI::error( $result->get_error_message() ); }
     }

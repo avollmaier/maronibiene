@@ -1,4 +1,4 @@
-name: kastaniengold-deploy-check
+name: maronibiene-deploy-check
 services:
   db:
     image: mariadb:11.4.13@sha256:70cc072b29b4a89ae07abb2d4da2c64678a7f2dfe092751bb51c87d67dc1338b
@@ -13,7 +13,7 @@ services:
       timeout: 5s
       retries: 30
   wordpress:
-    image: ${KG_DEPLOY_TEST_IMAGE:-kastaniengold-railway:test}
+    image: ${KG_DEPLOY_TEST_IMAGE:-maronibiene-railway:test}
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_NAME: kg_deploy_test

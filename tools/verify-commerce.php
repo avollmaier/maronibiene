@@ -1,6 +1,6 @@
 <?php
 /** Real WooCommerce/HPOS integration checks using isolated temporary fixtures only. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) || 'db' !== DB_HOST ) {
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) || 'db' !== DB_HOST ) {
     WP_CLI::error( 'Unexpected target; commerce tests refused.' );
 }
 if ( ! class_exists( 'WooCommerce' ) ) { WP_CLI::error( 'WooCommerce required.' ); }
@@ -28,8 +28,8 @@ try {
         $products[] = $product;
     }
     $set = $products[2];
-    $set->update_meta_data( '_kastaniengold_bundle', 'yes' );
-    $set->update_meta_data( '_kastaniengold_components', array( $products[0]->get_id() => 1, $products[1]->get_id() => 1 ) );
+    $set->update_meta_data( '_maronibiene_bundle', 'yes' );
+    $set->update_meta_data( '_maronibiene_components', array( $products[0]->get_id() => 1, $products[1]->get_id() => 1 ) );
     $set->save();
     $parent = WC()->cart->add_to_cart( $set->get_id(), 2 );
     $single = WC()->cart->add_to_cart( $products[0]->get_id(), 1, 0, array(), array( '_kg_parent' => 'forged-browser-value' ) );
@@ -46,12 +46,12 @@ try {
     WC()->cart->remove_cart_item( $child_key );
     kg_assert( isset( WC()->cart->get_cart()[ $child_key ] ), 'direct component removal cannot remove required stock demand' );
     WC()->cart->set_quantity( $parent, 3 );
-    $demand = \Kastaniengold\Core\Bundles::demand( WC()->cart );
+    $demand = \Maronibiene\Core\Bundles::demand( WC()->cart );
     kg_assert( $demand[ $products[0]->get_id() ] === 4 && $demand[ $products[1]->get_id() ] === 3, 'parent quantity synchronizes shared demand' );
     $error = new WP_Error();
-    \Kastaniengold\Core\Bundles::errors( $error, WC()->cart );
+    \Maronibiene\Core\Bundles::errors( $error, WC()->cart );
     kg_assert( ! $error->has_errors(), 'valid mixed cart passes final stock validation' );
-    kg_assert( ! \Kastaniengold\Core\Bundles::validate_add( true, $set->get_id(), 4 ), 'aggregate jars plus sets cannot exceed stock' );
+    kg_assert( ! \Maronibiene\Core\Bundles::validate_add( true, $set->get_id(), 4 ), 'aggregate jars plus sets cannot exceed stock' );
     WC()->cart->set_quantity( $parent, 8 );
     $error = new WP_Error();
     do_action( 'woocommerce_store_api_cart_errors', $error, WC()->cart );
@@ -64,12 +64,12 @@ try {
 
     $order = wc_create_order();
     $orders[] = $order;
-    $order->set_created_via( 'kastaniengold-local-test' );
+    $order->set_created_via( 'maronibiene-local-test' );
     WC()->checkout()->create_order_line_items( $order, WC()->cart );
     $order->calculate_totals();
     $order->save();
     kg_assert( count( wc_get_order( $order->get_id() )->get_items() ) === 4, 'HPOS order contains actual jars for native stock handling' );
-    $marked = array_filter( wc_get_order( $order->get_id() )->get_items(), static fn( $item ) => $item->get_meta( '_kastaniengold_parent_cart_key' ) );
+    $marked = array_filter( wc_get_order( $order->get_id() )->get_items(), static fn( $item ) => $item->get_meta( '_maronibiene_parent_cart_key' ) );
     kg_assert( count( $marked ) === 2, 'HPOS component metadata survives CRUD roundtrip' );
     wc_reserve_stock_for_order( $order );
     kg_assert( wc_get_held_stock_quantity( $products[0] ) === 3, 'native reservation aggregates independent jar and two sets' );
@@ -92,7 +92,7 @@ try {
     kg_assert( wc_get_product( $products[0]->get_id() )->get_stock_quantity() === 7 && wc_get_product( $products[1]->get_id() )->get_stock_quantity() === 7, 'cancellation restores each component exactly once' );
     kg_assert( \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled(), 'integration checks ran with HPOS enabled' );
 
-    $ids = array_map( static fn( $slug ) => wc_get_product_id_by_sku( 'KG-V5-' . $slug ), array( 'kastanienhonig', 'bluetenhonig', 'honigduo', 'geschenkbox' ) );
+    $ids = array_map( static fn( $slug ) => wc_get_product_id_by_sku( 'MB-' . $slug ), array( 'kastanienhonig', 'bluetenhonig', 'honigduo', 'geschenkbox' ) );
     $snapshot = static fn() => serialize( array( array_map( static fn( $id ) => wc_get_product( $id )->get_data(), $ids ), WC_Shipping_Zones::get_zones() ) );
     $before = $snapshot();
     require __DIR__ . '/seed-commerce.php';

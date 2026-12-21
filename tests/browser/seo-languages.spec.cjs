@@ -1,13 +1,13 @@
 const { test, expect } = require('@playwright/test');
 
 const routes = [
-    ['/', 'Honey from southern Styria'],
-    ['/geschichte/', 'About Kastaniengold: bees and sweet chestnuts'],
+    ['/', 'Honey and sweet chestnuts from southern Styria'],
+    ['/geschichte/', 'Our apiary and sweet chestnuts'],
     ['/kastanien/', 'Collect your own chestnuts in Altenbach'],
-    ['/product/kastanienhonig/', 'Chestnut honey'],
-    ['/product/bluetenhonig/', 'Blossom honey'],
-    ['/product/honigduo/', 'Honey duo'],
-    ['/product/geschenkbox/', 'Gift box'],
+    ['/product/kastanienhonig/', 'Chestnut honey from southern Styria · 500 g'],
+    ['/product/bluetenhonig/', 'Blossom honey from southern Styria · 500 g'],
+    ['/product/honigduo/', 'Blossom and chestnut honey duo'],
+    ['/product/geschenkbox/', 'Honey gift box with optional greeting card'],
     ['/impressum/', 'Legal notice'],
     ['/datenschutz/', 'Privacy'],
     ['/widerruf/', 'Withdrawal and cancellation'],
@@ -15,11 +15,11 @@ const routes = [
     ['/cart/', 'Your cart'],
 ];
 
-test('English browser and social metadata use translated native SEO fields and matching language URLs', async ({ page }) => {
+test('English browser and social metadata use translated native SEO fields and matching language URLs', async ({ page, baseURL }) => {
     test.setTimeout(90000);
     for (const [path, title] of routes) {
         await page.goto('/en' + path);
-        await expect(page).toHaveTitle(title + ' - Kastaniengold');
+        await expect(page).toHaveTitle(title + ' - Die Maronibiene');
         await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
         await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
         for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
@@ -27,9 +27,13 @@ test('English browser and social metadata use translated native SEO fields and m
             expect(description.length, path).toBeGreaterThan(30);
             expect(description, path).not.toMatch(/Südsteiermark|Edelkastanien|Grußkarte|Versandkosten|Bestellung|Veröffentlichung|Zahlungsarten|2027/);
         }
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'http://localhost:8080/en' + path);
-        await expect(page.locator('link[hreflang="en-US"]')).toHaveAttribute('href', 'http://localhost:8080/en' + path);
-        await expect(page.locator('link[hreflang="de-AT"]')).toHaveAttribute('href', 'http://localhost:8080' + path);
+        const english = new URL('/en' + path, baseURL).href;
+        const german = new URL(path, baseURL).href;
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', english);
+        await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', english);
+        await expect(page.locator('link[hreflang="en-US"]')).toHaveAttribute('href', english);
+        await expect(page.locator('link[hreflang="de-AT"]')).toHaveAttribute('href', german);
+        await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', german);
         const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
         const websites = schemas.flatMap(text => JSON.parse(text)['@graph'] || []).filter(node => node['@type'] === 'WebSite');
         expect(websites, path).toHaveLength(1);
@@ -38,12 +42,12 @@ test('English browser and social metadata use translated native SEO fields and m
         await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     }
     await page.goto('/');
-    await expect(page).toHaveTitle('Honig aus der Südsteiermark - Kastaniengold');
+    await expect(page).toHaveTitle('Honig und Edelkastanien aus der Südsteiermark - Die Maronibiene');
     await page.goto('/geschichte/');
-    await expect(page).toHaveTitle('Über Kastaniengold: Bienen und Edelkastanien - Kastaniengold');
+    await expect(page).toHaveTitle('Unsere Imkerei und die Edelkastanien - Die Maronibiene');
 });
 
-test('Native product JSON-LD translates descriptions without changing prices, availability or German source text', async ({ page }) => {
+test('Native product JSON-LD translates descriptions without changing prices, availability or German source text', async ({ page, baseURL }) => {
     test.setTimeout(90000);
     for (const path of routes.map(route => route[0]).filter(path => path.startsWith('/product/'))) {
         const read = async prefix => {
@@ -52,6 +56,13 @@ test('Native product JSON-LD translates descriptions without changing prices, av
             const products = schemas.flatMap(text => JSON.parse(text)['@graph'] || []).filter(node => node['@type'] === 'Product');
             expect(products, prefix + path).toHaveLength(1);
             const product = products[0];
+            expect(product.url).toBe(new URL(prefix + path, baseURL).href);
+            expect(product.brand).toMatchObject({ name: 'Die Maronibiene' });
+            expect(product.additionalProperty).toEqual(expect.arrayContaining([
+                expect.objectContaining({ name: prefix ? 'Net weight of honey' : 'Honigfüllmenge', unitCode: 'KGM', value: /honig\/$/.test(path) ? 0.5 : 1 }),
+            ]));
+            const alt = await page.locator('meta[property="og:image:alt"]').first().getAttribute('content');
+            expect(alt).toMatch(prefix ? /honey/ : /honig/);
             return { product, metadata: await page.locator('meta[name="description"]').getAttribute('content') };
         };
         const german = await read('');
@@ -65,7 +76,7 @@ test('Native product JSON-LD translates descriptions without changing prices, av
     }
 });
 
-test('Filled English checkout has translated metadata without reflecting private greeting-card text', async ({ page }) => {
+test('Filled English checkout has translated metadata without reflecting private greeting-card text', async ({ page, baseURL }) => {
     const privateText = 'Private greeting 🌰 not for search engines';
     await page.goto('/en/product/geschenkbox/');
     await page.getByLabel('Add a greeting card · free').check();
@@ -73,8 +84,8 @@ test('Filled English checkout has translated metadata without reflecting private
     await page.getByRole('button', { name: 'Add to cart', exact: true }).click();
     for (const [path, title] of [['/cart/', 'Your cart'], ['/checkout/', 'Address, payment and review']]) {
         await page.goto('/en' + path);
-        await expect(page).toHaveURL('http://localhost:8080/en' + path);
-        await expect(page).toHaveTitle(title + ' - Kastaniengold');
+        await expect(page).toHaveURL(new URL('/en' + path, baseURL).href);
+        await expect(page).toHaveTitle(title + ' - Die Maronibiene');
         await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
         const metadata = await page.locator('head').innerHTML();
         expect(metadata).not.toContain(privateText);

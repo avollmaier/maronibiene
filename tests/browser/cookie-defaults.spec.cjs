@@ -1,11 +1,11 @@
 const { test, expect } = require('@playwright/test');
 
-test('Fresh guest shopping works without attribution cookies or external requests', async ({ page, context }) => {
+test('Fresh guest shopping works without attribution cookies or external requests', async ({ page, context, baseURL }) => {
     const external = new Set();
     const errors = [];
     page.on('request', request => {
         const url = new URL(request.url());
-        if (['http:', 'https:'].includes(url.protocol) && url.host !== 'localhost:8080') external.add(url.host);
+        if (['http:', 'https:'].includes(url.protocol) && url.origin !== new URL(baseURL).origin) external.add(url.host);
     });
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('/');

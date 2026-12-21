@@ -1,0 +1,11 @@
+{
+  "apiVersion": 3,
+  "name": "maronibiene/gift-options",
+  "title": "Maronibiene Geschenkoptionen",
+  "category": "widgets",
+  "icon": "heart",
+  "textdomain": "maronibiene-core",
+  "supports": { "html": false },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

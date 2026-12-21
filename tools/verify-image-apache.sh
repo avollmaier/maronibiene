@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-image="${1:-kastaniengold-railway:test}"
+image="${1:-maronibiene-railway:test}"
 container_id=''
 cleanup() {
     if [[ -n "$container_id" ]]; then docker rm -f "$container_id" >/dev/null; fi
@@ -14,7 +14,7 @@ for scenario in clean conflicting-mpm; do
             ln -s ../mods-available/mpm_event.load /etc/apache2/mods-enabled/mpm_event.load
             if apache2ctl -t >/tmp/apache-conflict.txt 2>&1; then exit 41; fi
             grep -q "More than one MPM loaded" /tmp/apache-conflict.txt
-            exec /usr/local/bin/kastaniengold-entrypoint apache2-foreground
+            exec /usr/local/bin/maronibiene-entrypoint apache2-foreground
         ')
     else
         container_id=$(docker run -d -e KG_AUTO_SETUP=0 "$image")

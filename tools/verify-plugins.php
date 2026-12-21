@@ -1,7 +1,7 @@
 <?php
 /** Read-only plugin wiring audit; deliberately never exports credentials/settings. */
-$local = 'local' === wp_get_environment_type() && 'kastaniengold_local' === DB_NAME && 'http://localhost:8080' === get_option( 'home' );
-$restore = 'staging' === wp_get_environment_type() && 'kastaniengold_restore' === DB_NAME && 'http://localhost:8091' === get_option( 'home' );
+$local = 'local' === wp_get_environment_type() && 'maronibiene_local' === DB_NAME && 'http://localhost:8080' === get_option( 'home' );
+$restore = 'staging' === wp_get_environment_type() && 'maronibiene_restore' === DB_NAME && 'http://localhost:8091' === get_option( 'home' );
 if ( 'db' !== DB_HOST || ( ! $local && ! $restore ) ) { WP_CLI::error( 'Unexpected audit environment.' ); }
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 $expected = array(
@@ -10,7 +10,7 @@ $expected = array(
     'woocommerce-paypal-payments/woocommerce-paypal-payments.php' => '4.1.3',
     'autodescription/autodescription.php' => '5.1.4',
     'blocks-animation/blocks-animation.php' => '3.2.7',
-    'kastaniengold-core/kastaniengold-core.php' => '0.5.12',
+    'maronibiene-core/maronibiene-core.php' => '0.5.12',
     'translatepress-multilingual/index.php' => '3.3.7',
 );
 $report = array();
@@ -22,7 +22,7 @@ foreach ( $expected as $file => $version ) {
     if ( $data['RequiresWP'] && version_compare( get_bloginfo( 'version' ), $data['RequiresWP'], '<' ) ) { WP_CLI::error( 'WordPress requirement not met: ' . $file ); }
     $report[ $file ] = array( 'version' => $version, 'active' => true );
 }
-foreach ( array( 'kastaniengold-core/kastaniengold-core.php', 'woocommerce-payments/woocommerce-payments.php', 'woocommerce-paypal-payments/woocommerce-paypal-payments.php' ) as $file ) {
+foreach ( array( 'maronibiene-core/maronibiene-core.php', 'woocommerce-payments/woocommerce-payments.php', 'woocommerce-paypal-payments/woocommerce-paypal-payments.php' ) as $file ) {
     $features = \Automattic\WooCommerce\Utilities\FeaturesUtil::get_compatible_features_for_plugin( $file );
     if ( ! in_array( 'custom_order_tables', $features['compatible'], true ) ) { WP_CLI::error( 'HPOS compatibility not declared: ' . $file ); }
     $report[ $file ]['hpos_declared'] = true;

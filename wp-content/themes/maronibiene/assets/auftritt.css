@@ -1,0 +1,685 @@
+/* Die Maronibiene · see project-files/Designkonzept.md */
+:root {
+    --wm-max: 1330px;
+    --wm-gutter: clamp(24px, 7.3vw, 128px);
+    --wm-cream: var(--kg-section);
+    --wm-gold: var(--wp--preset--color--action);
+    --wm-chestnut: var(--wp--preset--color--chestnut);
+    --wm-block: var(--wp--preset--font-family--block);
+    --wm-grain: url("papier.webp");
+    --wm-edge: url("papierkante.svg") 50% / 800px 15px repeat-x;
+    --wm-stock: linear-gradient(#f4ead84d, #f4ead84d), var(--wm-grain);
+    --wm-light-grain: linear-gradient(#fffcf583, #fffcf583), var(--wm-grain);
+    --wm-radius: 3px;
+}
+/* Natural stock on the cover, whiter sheets for reading and forms. */
+body {
+    background-image: linear-gradient(#fdfaf3c9, #fdfaf3c9), var(--wm-grain);
+    background-blend-mode: normal, multiply;
+}
+.kg-hero, .kg-band {
+    background-image: var(--wm-stock);
+    background-blend-mode: normal, multiply;
+    background-position: left top, 16% 17%;
+}
+.kg-header, .kg-info-box, .kg-shop-page .wc-block-components-sidebar,
+.kg-shop-page .wp-block-post-content > .kg-gift-form,
+.kg-card-preview, .kg-harvest-date {
+    background-image: var(--wm-light-grain);
+    background-blend-mode: normal, multiply;
+}
+.kg-navigation .wp-block-navigation__responsive-container.is-menu-open {
+    background-image: var(--wm-light-grain) !important;
+    background-blend-mode: normal, multiply;
+}
+
+.kg-wrap {
+    max-width: var(--wm-max);
+    width: calc(100% - 2 * var(--wm-gutter));
+    margin-inline: auto !important;
+}
+body :is(h1, h2, h3, h4) {
+    font-family: var(--wm-block);
+    font-weight: 400;
+    letter-spacing: .012em;
+    text-wrap: balance;
+    font-synthesis: none;
+}
+.kg-wrap .kg-eyebrow, .kg-product-page .kg-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 400 17px/1.26 var(--wm-block);
+    letter-spacing: .12em;
+    color: var(--wm-chestnut);
+    margin-bottom: 19px !important;
+}
+.kg-eyebrow::before {
+    content: "";
+    width: 40px;
+    height: 12px;
+    flex-shrink: 0;
+    background: url("linie.svg") center / contain no-repeat;
+}
+.kg-wrap .wp-block-buttons { gap: 16px; }
+.kg-product-page .kg-contents-heading, .kg-legal :is(h2,h3),
+.kg-shop-page .wc-block-components-checkout-step__heading, .kg-shop-page .wc-block-cart__totals-title {
+    font-family: var(--wp--preset--font-family--sans);
+    font-weight: 550;
+    letter-spacing: -.012em;
+}
+.kg-product-page .kg-contents-heading { font-size: 16px; }
+.kg-product-page div.product div.summary .kg-eyebrow { font-size: 16px; }
+.wp-block-buttons .wp-block-button .wp-element-button,
+.kg-button {
+    min-height: 52px;
+    padding: 14px 26px;
+    gap: 16px;
+    border-radius: var(--wm-radius);
+    font: 650 15px/1.35 var(--wp--preset--font-family--sans);
+}
+.wp-block-buttons .wp-block-button.is-style-outline .wp-element-button {
+    background: transparent;
+    border: 1px solid var(--kg-secondary);
+    color: var(--kg-ink);
+}
+.wp-block-buttons .wp-block-button.is-style-outline .wp-element-button:hover {
+    background: var(--kg-surface);
+}
+.wp-element-button::after {
+    font-family: var(--wp--preset--font-family--sans);
+    font-weight: 400;
+}
+
+/* Shared navigation */
+.kg-header {
+    position: relative;
+    background-color: var(--kg-surface);
+    border: 0;
+}
+/* Use the very same torn silhouette as the bottom edge of the cover.
+   Only the paper projects beyond its box, never the navigation hit area. */
+.kg-header::after, .kg-hero::after, #maroni::before, #maroni::after, .kg-footer::after,
+#erntetermine::before, #erntetermine::after {
+    content: "";
+    position: absolute;
+    height: 15px;
+    inset-inline: 0;
+    pointer-events: none;
+    mask: var(--wm-edge);
+}
+.kg-header::after {
+    top: calc(100% - 1px);
+    transform: rotate(180deg);
+    background-color: var(--kg-surface);
+    background-image: var(--wm-light-grain);
+    background-blend-mode: normal, multiply;
+    background-position: left bottom;
+}
+header.wp-block-template-part.kg-header-away:not(:focus-within) { transform: translateY(calc(-100% - 15px)); }
+.kg-header:has(.is-menu-open)::after { display: none; }
+#maroni { position: relative; }
+#maroni::before, .kg-footer::after, #erntetermine::before, #erntetermine::after {
+    top: -13px;
+    background-color: var(--kg-section);
+    background-image: var(--wm-grain);
+    background-blend-mode: multiply;
+}
+#erntetermine::after {
+    top: auto;
+    bottom: -13px;
+    transform: rotate(180deg);
+}
+.kg-hero::after, #maroni::after {
+    bottom: -1px;
+    background-color: var(--kg-page);
+}
+#maroni::before { mask-position: 22% top; }
+#maroni::after { mask-position: 80% top; }
+@media (prefers-reduced-motion: reduce), print {
+    header.wp-block-template-part.kg-header-away:not(:focus-within) { transform: none; }
+}
+.kg-nav-inner {
+    display: flex;
+    height: 94px;
+    gap: clamp(14px, 1.6vw, 28px);
+    flex-wrap: nowrap !important;
+    align-items: center;
+    margin-block: 0 !important;
+}
+.kg-nav-inner .kg-header-logo {
+    width: clamp(221px, 19.5vw, 292px);
+    flex: none;
+}
+.kg-header-logo .custom-logo-link,
+.kg-header-logo .custom-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.kg-navigation {
+    font: 400 clamp(17px, 1.45vw, 21px)/1.25 var(--wm-block);
+    letter-spacing: .05em;
+    margin-inline: auto !important;
+}
+.kg-navigation .wp-block-navigation__container {
+    gap: clamp(18px, 2.45vw, 42px);
+}
+.kg-navigation a[aria-current="page"] { font-weight: 400; }
+.kg-navigation .wp-block-navigation-item__content::after {
+    bottom: 3px;
+    background: transparent;
+    transform: scaleX(0);
+    transition: transform .18s ease-out;
+}
+.kg-navigation a[aria-current="page"]::after {
+    background: var(--wm-gold);
+    transform: scaleX(1);
+}
+.kg-header-utility .kg-language-bar {
+    margin: 0 !important;
+    width: auto;
+}
+.kg-header .kg-language-switcher {
+    align-items: center;
+    gap: 5px;
+}
+.kg-header .kg-language-switcher a {
+    padding-inline: 5px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.kg-header .kg-language-switcher a[aria-current="true"] {
+    text-decoration: none;
+    font-weight: 750;
+}
+.kg-header .kg-language-switcher::before {
+    content: "";
+    height: 13px;
+    width: 1px;
+    background: #baa898;
+    order: 1;
+    transform: rotate(15deg);
+}
+.kg-language-switcher a:last-child { order: 2; }
+.kg-cart-link a {
+    padding-left: 18px;
+    position: relative;
+    min-width: 46px;
+}
+.kg-cart-link a::before {
+    content: "";
+    position: absolute;
+    height: 26px;
+    left: 0;
+    border-left: 1px solid var(--kg-border);
+}
+.kg-cart-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+.kg-cart-icon { width: 26px; height: 26px; margin-right: 4px; }
+.kg-cart-count { left: 16px; top: -6px; background: var(--wm-gold); color: var(--kg-ink); }
+.kg-cart-link a:hover .kg-cart-icon::before { background: var(--wm-chestnut); }
+
+@media (max-width: 1130px) {
+    :root { --wm-gutter: 4.5vw; }
+    .kg-navigation .wp-block-navigation__container { gap: 16px; }
+    .kg-nav-inner { gap: 15px; }
+}
+@media (max-width: 900px) {
+    .kg-nav-inner { height: 76px; gap: 12px; }
+    .kg-nav-inner .kg-header-logo { width: min(45vw, 218px); margin-right: auto; }
+    .kg-header-utility { margin-left: auto !important; }
+    .kg-cart-link { margin: 0 !important; }
+    .kg-cart-link a { padding: 0; justify-content: center; min-width: 39px; }
+    .kg-cart-link a::before { display: none; }
+    .kg-navigation { order: 3; margin-right: -10px !important; }
+    .kg-navigation .wp-block-navigation__responsive-container-open {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 48px;
+        padding-inline: 10px;
+    }
+    .kg-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
+    .kg-navigation .is-menu-open .wp-block-navigation-item__content {
+        font-family: var(--wm-block);
+        font-weight: 400;
+        font-size: 28px;
+        min-height: 62px;
+    }
+    .kg-navigation .is-menu-open .wp-block-navigation__responsive-container-content { padding-top: 82px !important; }
+    .kg-navigation .is-menu-open .wp-block-navigation-item__content::after { display: none; }
+    .kg-navigation .is-menu-open a[aria-current="page"] { background: var(--wm-cream); }
+}
+@media (max-width: 500px) {
+    .kg-nav-inner { gap: 5px; }
+    .kg-header .kg-language-switcher { gap: 0; }
+    .kg-header .kg-language-switcher a { font-size: 12px; }
+    .kg-nav-inner .kg-header-logo { width: min(46vw, calc(100vw - 194px)); }
+}
+
+/* Cover photograph bleeds into the same stock as the labels. */
+.kg-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    min-height: clamp(550px, 43.4vw, 740px);
+    padding-block: 60px 69px;
+    background-color: var(--wm-cream);
+}
+.kg-hero .kg-hero-image {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(66%, 1190px);
+    z-index: -1;
+    mask-image: linear-gradient(90deg, transparent, #0001 5%, #0008 17%, #000e 29%, #000 37%);
+}
+.kg-hero .kg-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-position: 50% 50%;
+}
+.kg-hero-copy { position: relative; width: fit-content; }
+.kg-home-hero h1 {
+    position: relative;
+    margin: 0 0 24px -.052em;
+    line-height: .96;
+    letter-spacing: .011em;
+    font-size: clamp(76px, 7.6vw, 123px);
+    font-feature-settings: "ss01";
+    hyphens: manual;
+}
+.kg-home-hero h1 em { font-style: normal; color: var(--wm-chestnut); }
+
+.kg-home-hero .kg-lead {
+    max-width: min(435px, 37vw);
+    font-size: clamp(17px, 1.3vw, 21px);
+    line-height: 1.55;
+    color: var(--kg-secondary);
+    margin: 0 0 32px;
+    hyphens: none;
+    text-wrap: balance;
+}
+.kg-hero .wp-block-buttons { gap: 14px; }
+.kg-hero .wp-block-button.is-style-outline .wp-block-button__link::after { display: none; }
+.kg-home-hero .kg-hero-copy::before {
+    content: "";
+    position: absolute;
+    width: clamp(108px, 11vw, 164px);
+    aspect-ratio: 2.1;
+    left: 84%;
+    top: 5%;
+    background: url("bienenflug.svg") center / contain no-repeat;
+    transform: rotate(-9deg);
+}
+@media (min-width: 761px) {
+    .kg-hero-copy { max-width: 50%; }
+    .kg-hero .kg-hero-image img {
+        mask-image: linear-gradient(180deg, #0008, #000e 7%, #000 11%);
+    }
+}
+@media (min-width: 1800px) {
+    .kg-hero .kg-hero-image {
+        right: calc(50% - 950px);
+        mask-image: linear-gradient(90deg, transparent, #0001 5%, #0008 17%, #000e 29%, #000 37%, #000 75%, #000e 82%, #0008 90%, #0001 97%, transparent);
+    }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+    .kg-hero .wp-block-button .wp-element-button { padding-inline: 17px; gap: 10px; font-size: 14px; }
+    .kg-hero .kg-hero-image { width: 61%; }
+    .kg-hero .wp-block-buttons .wp-block-button.is-style-outline .wp-element-button {
+        background-color: var(--kg-section);
+    }
+    .kg-hero .wp-block-buttons { gap: 10px; }
+    .kg-home-hero h1 { font-size: 8.15vw; }
+    .kg-hero { min-height: 480px; padding-block: 52px 63px; }
+    .kg-home-hero .kg-lead { max-width: 42vw; font-size: 16px; }
+}
+@media (max-width: 760px) {
+    :root { --wm-gutter: clamp(18px, 5.3vw, 32px); }
+    .kg-hero {
+        display: flex;
+        align-items: stretch;
+        padding: 0;
+        gap: 0;
+        min-height: 0;
+    }
+    .kg-hero-copy { width: 100%; padding-block: 40px 8px; }
+    .kg-hero-copy .kg-eyebrow { font-size: 15px; gap: 10px; margin-bottom: 16px !important; }
+    .kg-home-hero h1 { font-size: clamp(58px, 16.8vw, 88px); line-height: 1; margin-bottom: 17px; }
+    .kg-home-hero .kg-lead { max-width: 27em; font-size: 16px; margin-bottom: 22px; }
+    .kg-home-hero .kg-hero-copy::before { top: 20%; width: min(24vw, 142px); left: min(69%, 342px); }
+    .kg-hero .wp-block-buttons { gap: 10px; }
+    .wp-block-buttons .wp-block-button .wp-element-button,
+    .kg-button { font-size: 14px; padding: 12px 18px; min-height: 48px; gap: 10px; }
+    .kg-hero .kg-hero-image {
+        width: 100%;
+        position: relative;
+        mask-image: linear-gradient(transparent, black 16%);
+    }
+    .kg-hero .kg-hero-image img { aspect-ratio: 1.4; height: auto; object-position: 50% 43%; }
+}
+@media (max-width: 410px) {
+    .kg-hero .wp-block-button .wp-element-button {
+        font-size: clamp(12px, 3.5vw, 14px);
+        padding-inline: clamp(10px, 3vw, 14px);
+        gap: 6px;
+    }
+}
+@media (max-width: 355px) {
+    .kg-hero .wp-block-button__link::after { display: none; }
+}
+
+/* Catalogue and shop */
+.kg-navigation a:hover { color: var(--wm-chestnut); }
+.kg-hero::before, .kg-about-intro::after, .kg-footer::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: 0;
+    bottom: 0;
+    width: clamp(120px, 13vw, 220px);
+    aspect-ratio: 1;
+    background: url("waben.svg") left bottom / contain no-repeat;
+    opacity: .42;
+}
+.kg-hero::before { z-index: -1; }
+.kg-home-hero .kg-eyebrow { font-size: 18px; }
+#produkte {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 34px 26px;
+    padding-block: clamp(39px, 3.4vw, 64px) 88px;
+}
+#produkte .kg-catalogue { display: contents; }
+#produkte .kg-product-grid { grid-column: 1 / -1; margin: 0; }
+#produkte .kg-section-heading,
+#produkte .kg-filters { margin: 0; }
+#produkte .kg-section-heading h2 {
+    width: fit-content;
+    font-size: clamp(40px, 3.65vw, 56px);
+}
+.kg-filters { justify-content: flex-end; gap: 12px; }
+.kg-filters .kg-chip {
+    border: 0;
+    border-radius: 0;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 16px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--kg-secondary);
+    position: relative;
+}
+.kg-chip::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    bottom: 1px;
+    inset-inline: 12px;
+}
+.kg-chip:hover::after { background: var(--kg-border); }
+.kg-filters .kg-chip[aria-current] { color: var(--kg-ink); font-weight: 700; }
+.kg-chip[aria-current]::after { background: var(--kg-action); }
+/* Let the studio backdrop stay separate from the paper of the page. */
+.kg-product-photo, #geschenke .kg-split > figure img, .kg-product-page div.product div.images img {
+    background-color: var(--wp--preset--color--photo);
+    border-radius: var(--wm-radius);
+}
+.kg-product-photo { overflow: hidden; }
+.kg-product-photo a { display: block; }
+.kg-product-photo a:focus-visible { outline-offset: -4px; }
+.kg-product-card .kg-tag { display: none; }
+.kg-product-card h3 {
+    font-size: clamp(23px, 2vw, 32px);
+}
+.kg-product-card h3 a:hover { text-decoration: underline; }
+.kg-product-desc p { font-size: 16px; }
+.kg-product-card .kg-price { font-size: 21px; font-weight: 650; }
+.kg-product-card .kg-unit { font-size: 14px; }
+.kg-product-card .kg-button {
+    background: transparent;
+    border: 1px solid var(--kg-muted);
+    min-height: 44px;
+    padding: 10px 18px;
+}
+.kg-product-card .kg-button:hover { background: var(--wm-gold); border-color: var(--wm-gold); }
+.kg-product-page div.product .product_title { font-weight: 400; line-height: 1.06; }
+.kg-product-page .woocommerce-product-gallery, .kg-product-page .images img,
+.kg-shop-page .wc-block-components-sidebar, .kg-info-box,
+.kg-shop-page .wp-block-post-content > .kg-gift-form { border-radius: var(--wm-radius); }
+.kg-product-page div.product div.summary { align-self: center; }
+.kg-product-page .kg-product-desc p, .kg-product-description p { font-size: 17px; }
+.woocommerce .kg-product-page div.product form.cart button.button,
+.kg-shop-page .wc-block-components-button:not(.is-link),
+.kg-product-page div.product form.cart .button {
+    border-radius: var(--wm-radius);
+    font-weight: 650;
+    font-size: 16px;
+}
+.kg-product-page div.product form.cart .button:hover { background: var(--kg-hover); }
+.kg-shop-page .wc-block-components-sidebar { background-color: var(--kg-section); }
+.kg-shop-page .wc-block-components-product-name { font-weight: 560; }
+.kg-product-page .kg-eyebrow::before { display: none; }
+.kg-shop-page h1, .kg-legal h1 { font-weight: 400; }
+#produkte, #geschenke, #fragen, #selber-sammeln, #erntetermine { scroll-margin-top: 109px; }
+
+/* Orchard, farm and gift sections */
+.kg-portraits img, .kg-bee-detail img, .kg-split > figure img { border-radius: var(--wm-radius); }
+/* Chestnut picking uses the same cover, edge and stock as the honey shop. */
+.kg-chestnut .kg-hero {
+    width: 100%;
+    max-width: none;
+    padding-inline: max(var(--wm-gutter), (100% - var(--wm-max)) / 2);
+}
+.kg-chestnut .kg-hero::before { width: clamp(90px, 10.5vw, 160px); opacity: .33; }
+.kg-chestnut .kg-hero > .wp-block-group { width: 50%; }
+.kg-chestnut .kg-hero h1 {
+    font-size: clamp(48px, 5.38vw, 85px);
+    line-height: 1;
+    margin: 0 0 25px -.05em;
+    hyphens: manual;
+}
+.kg-chestnut .kg-hero h1::first-line { color: var(--wm-chestnut); }
+.kg-chestnut .kg-hero .kg-hero-image img { object-position: 70% center; }
+.kg-chestnut .kg-lead, .kg-about-intro .kg-lead { font-size: 20px; line-height: 1.5; }
+.kg-chestnut .kg-hero p:not(.kg-eyebrow) { width: 85%; max-width: 46ch; text-wrap: pretty; hyphens: manual; }
+.kg-chestnut .kg-hero .kg-lead { margin-bottom: 14px; }
+.kg-chestnut .kg-hero .wp-block-buttons { margin-top: 30px; }
+.kg-chestnut #selber-sammeln { border: 0; padding-block: clamp(42px, 4vw, 68px) 28px; }
+.kg-chestnut #selber-sammeln > h2 { margin-bottom: 0; }
+.kg-harvest-steps { gap: clamp(36px, 5vw, 88px); }
+.kg-harvest-steps .kg-number {
+    display: grid;
+    place-items: center;
+    font: 400 26px/1 var(--wm-block);
+    width: 56px;
+    height: 49px;
+    background-color: var(--wm-gold);
+    background-image: var(--wm-grain);
+    background-blend-mode: multiply;
+    color: var(--kg-ink);
+    clip-path: polygon(0 50%, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%);
+}
+.kg-harvest-steps p:last-child { margin-bottom: 0; text-wrap: pretty; }
+#erntetermine {
+    position: relative;
+    margin-top: clamp(56px, 5vw, 86px);
+    background-color: var(--kg-section);
+    background-image: var(--wm-stock);
+    border: 0;
+    border-radius: 0;
+    padding: clamp(24px, 3.4vw, 48px);
+}
+#erntetermine > h3 { font-size: clamp(30px, 2.8vw, 42px); }
+#erntetermine > p { max-width: 76ch; }
+#erntetermine:has(.kg-booking-empty):not(:has(.kg-harvest-dates)) {
+    background-image: url("maroni.svg"), var(--wm-stock);
+    background-repeat: no-repeat, repeat, repeat;
+    background-position: right 6% center, center, center;
+    background-size: 21% auto, auto, auto;
+    background-blend-mode: multiply, normal, multiply;
+    padding-right: 32%;
+}
+#erntetermine .kg-booking-empty {
+    padding-top: 16px;
+    border-top: 1px solid #74412750;
+    font-weight: 600;
+    color: var(--wm-chestnut);
+}
+.kg-harvest-date .kg-eyebrow::before { display: none; }
+.kg-harvest-date .kg-eyebrow { letter-spacing: .04em; font-size: 18px; }
+.kg-booking-form input[type="checkbox"] { accent-color: var(--kg-action); }
+.kg-booking-form .kg-button { max-width: 100%; }
+.kg-chestnut main .kg-band { background: transparent; padding-block: clamp(54px, 6vw, 100px); }
+.kg-chestnut main .kg-band h2 { margin-bottom: 0; }
+@media (min-width: 761px) and (max-width: 1100px) {
+    .kg-chestnut .kg-hero > .wp-block-group { width: 53%; }
+    .kg-chestnut .kg-lead { font-size: 17px; }
+    .kg-chestnut .kg-hero h1 { font-size: 5.9vw; }
+    .kg-chestnut .kg-hero .kg-hero-image img { object-position: 54% center; }
+}
+.kg-about-intro { position: relative; }
+.kg-about-intro::after {
+    right: 0;
+    left: auto;
+    bottom: 10%;
+    width: 26%;
+    transform: rotate(180deg);
+    opacity: .45;
+}
+.kg-about-intro h1, .kg-about-intro p { max-width: 70%; }
+.kg-about-story { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+.kg-portraits h3 { font-weight: 400; }
+.kg-split > figure img { aspect-ratio: 1.24; }
+#maroni .kg-split > figure img { object-position: 78% center; }
+#geschenke { background: transparent; }
+#geschenke .kg-split > figure { order: 2; }
+#geschenke .kg-split h2 { font-size: clamp(29px, 3.65vw, 48px); }
+#geschenke .kg-split > figure img { aspect-ratio: 1; object-fit: contain; }
+#ueber-uns { border-top: 1px solid var(--kg-border); }
+.kg-faq summary { font-size: 18px; font-weight: 530; }
+.kg-faq details > p { font-size: 16px; }
+.kg-faq summary::after { font-size: 21px; line-height: 1; padding-left: 12px; }
+.kg-footer { position: relative; border: 0; }
+.kg-footer::before { bottom: auto; top: 0; transform: scaleY(-1); width: min(8vw, 150px); }
+.kg-footer .wp-block-site-logo { padding-top: 14px; }
+.kg-footer-links p { font-size: 16px; }
+.kg-footer-bottom p { font-size: 14px; }
+.kg-footer .kg-eyebrow::before { display: none; }
+.kg-footer .kg-language-switcher a { font-size: 14px; }
+
+@media (max-width: 900px) {
+    .kg-home-hero .kg-eyebrow { font-size: 15px; }
+    .kg-filters { gap: 2px; }
+    .kg-filters .kg-chip { font-size: 15px; padding-inline: 10px; }
+    .kg-product-card h3 { font-size: 22px; }
+    .kg-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
+    .kg-product-card .kg-unit { font-size: 13px; }
+    .kg-product-desc p { font-size: 15px; }
+}
+@media (max-width: 760px) {
+    .kg-hero::before { display: none; }
+    #produkte { grid-template-columns: 1fr; gap: 14px; padding-block: 34px 52px; }
+    #produkte .kg-section-heading { margin-bottom: 0; }
+    .kg-filters { justify-content: flex-start; margin-inline: -8px; }
+    .kg-filters .kg-chip { padding-inline: 8px; }
+    .kg-chip::after { inset-inline: 8px; }
+    .kg-product-card h3 { font-size: clamp(18px, 5.3vw, 27px); min-height: 0; margin-bottom: 8px; }
+    .kg-product-card .kg-unit { line-height: 1.4; font-size: 12px; margin-bottom: 12px; }
+    .kg-product-card .kg-button { padding-inline: 12px; }
+    .kg-product-desc p { font-size: 14px; }
+    .kg-product-grid { gap: 30px 14px; }
+    #geschenke .kg-split > figure { order: 0; }
+    #geschenke .kg-split h2 { font-size: clamp(26px, 8.15vw, 40px); }
+    .kg-about-intro::after, .kg-footer::before { display: none; }
+    .kg-about-intro h1, .kg-about-intro p { max-width: none; }
+    .kg-chestnut .kg-hero { padding: 0; }
+    .kg-chestnut .kg-hero > .wp-block-group { width: 100%; padding: 40px var(--wm-gutter) 8px; }
+    .kg-chestnut .kg-hero h1 { font-size: clamp(39px, 11.6vw, 68px); margin-bottom: 20px; }
+    .kg-chestnut .kg-hero p:not(.kg-eyebrow) { width: 100%; }
+    .kg-chestnut .kg-hero .kg-eyebrow { font-size: 15px; }
+    .kg-chestnut .kg-hero .wp-block-buttons { margin-top: 23px; }
+    .kg-chestnut .kg-hero .kg-hero-image img { aspect-ratio: 1.55; }
+    .kg-chestnut #selber-sammeln { padding-bottom: 8px; }
+    .kg-harvest-steps { gap: 30px; margin-top: 32px; }
+    .kg-harvest-steps > .wp-block-group {
+        display: grid;
+        column-gap: 16px;
+        grid-template-columns: auto 1fr;
+    }
+    .kg-harvest-steps .kg-number { grid-row: span 2; width: 42px; height: 37px; font-size: 20px; }
+    .kg-harvest-steps h3 { margin: 4px 0 9px; font-size: 26px; }
+    .kg-harvest-steps p:last-child { font-size: 16px; }
+    #erntetermine:has(.kg-booking-empty):not(:has(.kg-harvest-dates)) {
+        padding: 24px;
+        background-image: var(--wm-stock);
+        background-size: auto;
+        background-blend-mode: normal, multiply;
+    }
+    #erntetermine .kg-booking-empty::after {
+        content: "";
+        display: block;
+        height: 80px;
+        margin: 18px auto 0;
+        background: url("maroni.svg") center / contain no-repeat;
+    }
+    .kg-chestnut .kg-lead, .kg-about-intro .kg-lead { font-size: 17px; }
+    .kg-portraits h3 { font-size: 21px; }
+    .kg-faq summary { font-size: 17px; }
+    .kg-footer { padding-block-start: 28px; }
+    .kg-footer-links p { font-size: 15px; }
+    #produkte, #geschenke, #fragen, #selber-sammeln, #erntetermine { scroll-margin-top: 91px; }
+}
+
+/* The greeting card uses the same unprinted wings as the wraparound label. */
+.kg-card-preview {
+    background-color: var(--kg-section);
+    background-image: var(--wm-stock);
+    border-color: #ccb89b;
+    text-align: center;
+}
+.kg-card-preview .kg-eyebrow,
+.kg-product-page div.product div.summary .kg-card-preview .kg-eyebrow {
+    display: block;
+    font: 400 17px/1.26 var(--wm-block);
+    color: var(--wm-chestnut);
+    letter-spacing: .095em;
+    margin: 0 0 16px !important;
+}
+.kg-card-preview .kg-eyebrow::before {
+    content: "";
+    display: block;
+    width: 68px;
+    height: 66px;
+    margin: -4px auto 6px;
+    background: url("bienenzeichen.svg") center / contain no-repeat;
+    mix-blend-mode: multiply;
+}
+.kg-card-preview .kg-card-message {
+    font: 400 clamp(18px, 1.5vw, 22px)/1.47 var(--wp--preset--font-family--sans);
+    margin-bottom: 10px;
+}
+.kg-card-preview p:last-child { margin-bottom: 0; }
+.kg-card-sender:empty { display: none; }
+.kg-footer .wp-block-site-logo::after {
+    content: "";
+    display: block;
+    background: url("kastanienhain.svg") center / contain no-repeat;
+    width: min(185px, 98%);
+    aspect-ratio: 420 / 237;
+    margin-top: 5px;
+}
+@media (max-width: 760px) {
+    .kg-footer .wp-block-site-logo::after { display: none; }
+}

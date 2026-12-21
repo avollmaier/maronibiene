@@ -5,7 +5,7 @@ for (const firstUse of [false, true]) {
 test(`Animation settings are available on the selected native image in the real editor${firstUse ? ' with first-use guide' : ''}`, async ({ page }) => {
     const password = fs.readFileSync('.env', 'utf8').match(/^ADMIN_PASSWORD=(.+)$/m)[1].trim();
     await page.goto('/wp-login.php');
-    await page.locator('#user_login').fill('kastaniengold-local');
+    await page.locator('#user_login').fill('maronibiene-local');
     await page.locator('#user_pass').fill(password);
     await page.locator('#wp-submit').click();
     await page.goto('/wp-admin/edit.php?post_type=page');

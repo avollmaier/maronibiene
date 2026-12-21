@@ -1,7 +1,8 @@
 <?php
-/** Native, editable block content for local V5 setup. */
-namespace Kastaniengold\Setup;
+/** Native, editable block content for the apiary and its shop. */
+namespace Maronibiene\Setup;
 require_once __DIR__ . '/faq-copy.php';
+require_once __DIR__ . '/media-labels.php';
 
 function block( string $name, string $html = '', array $attrs = array(), bool $dynamic = false ): string {
     $attributes = $attrs ? ' ' . serialize_block_attributes( $attrs ) : '';
@@ -44,22 +45,32 @@ function checklist( array $items ): string {
 }
 function portraits( array $media ): string {
     return group(
-        group( image( $media['alois'], 'Alois Vollmaier mit einer Bienenwabe' ) . h( 'Alois Vollmaier', 3 ) ) .
-        group( image( $media['nina'], 'Nina Waltl bei den Bienen' ) . h( 'Nina Waltl', 3 ) ), 'kg-portraits'
+        group( image( $media['alois'], media_labels()['alois'] ) . h( 'Alois Vollmaier', 3 ) ) .
+        group( image( $media['nina'], media_labels()['nina'] ) . h( 'Nina Waltl', 3 ) ), 'kg-portraits'
     );
 }
 function home( array $media, array $urls ): string {
-    $intro = p( 'IMKEREI KASTANIENGOLD', 'kg-eyebrow' ) . h( 'Honig aus der<br>Südsteiermark.', 1 ) .
-        p( 'Unsere Bienenstände liegen in den Bezirken Leibnitz und Deutschlandsberg. Ihren Honig bekommst du im Einzelglas, als Duo oder in einer Geschenkbox mit deinem Gruß.', 'kg-lead' ) .
-        buttons( button( 'Honig auswählen', '#produkte' ) . button( 'Honig verschenken', $urls['geschenkbox'], true ) );
-    $hero = group( group( $intro ) . image( $media['honigduo-produkt'], 'Kastaniengold-Honigduo mit zwei Gläsern · Verpackungsentwurf', 'kg-hero-image' ), 'kg-wrap kg-hero', '', 'section' );
-    $trust = group( p( 'Von unseren eigenen Bienen', 'kg-trust-leaf' ) . p( 'Bezirke Leibnitz &amp; Deutschlandsberg', 'kg-trust-pin' ) . p( 'Auch direkt an einen Freund', 'kg-trust-gift' ), 'kg-wrap kg-trust' );
-    $catalogue = group(
-        group( group( p( 'EINZELGLÄSER &amp; SETS', 'kg-eyebrow' ) . h( 'Unser Honig.' ) ), 'kg-section-heading' ) .
-        block( 'kastaniengold/product-grid', '', array(), true ), 'kg-wrap kg-section', 'produkte', 'section'
+    $intro = p( 'Aus der Südsteiermark', 'kg-eyebrow' ) .
+        h( 'Honig <em>&amp;</em><br>Kastanien', 1 ) .
+        p( 'Qualitätshonig aus unserer Imkerei und Edelkastanien zum Selbersammeln in Altenbach.', 'kg-lead' ) .
+        buttons( button( 'Honig entdecken', '#produkte' ) . button( 'Kastanien sammeln', $urls['kastanien'], true ) );
+    $hero = group(
+        group( group( $intro, 'kg-hero-copy' ), 'kg-wrap' ) .
+        image( $media['ernte'], media_labels()['ernte'], 'kg-hero-image' ),
+        'kg-hero kg-home-hero', '', 'section'
     );
+    $catalogue = group(
+        group( h( 'Unsere Honige' ), 'kg-section-heading' ) .
+        block( 'maronibiene/product-grid', '', array(), true ), 'kg-wrap kg-section', 'produkte', 'section'
+    );
+    $chestnuts = group( group(
+        image( $media['kastanien'], media_labels()['kastanien'] ) .
+        group( p( 'Im Herbst in Altenbach', 'kg-eyebrow' ) . h( 'Unter den Kastanienbäumen' ) .
+            p( 'Gleich neben unserem Bienenstand wachsen die Edelkastanien. Im Herbst kannst du mit deinem Korb vorbeikommen und die reifen Früchte selbst sammeln.' ) .
+            buttons( button( 'Zu den Sammeltagen', $urls['kastanien'] . '#erntetermine' ) ) ),
+        'kg-wrap kg-split' ), 'kg-section kg-band', 'maroni', 'section' );
     $gift = group( group(
-        image( $media['geschenkbox-produkt'], 'Zwei Honiggläser und Grußkarte in der Geschenkbox · Verpackungsentwurf' ) .
+        image( $media['geschenkbox-produkt'], media_labels()['geschenkbox-produkt'] ) .
         group( p( 'HONIG MIT DEINEM GRUSS', 'kg-eyebrow' ) . h( 'Du schreibst die Karte.<br>Wir packen den Honig ein.' ) .
             p( 'Kastanienhonig und Blütenhonig liegen gemeinsam in der Box. Deine Nachricht kommt auf Wunsch auf eine Grußkarte. Die Lieferadresse bestimmst du: direkt zum Empfänger oder zuerst zu dir.' ) .
             checklist( array( 'Kastanienhonig und Blütenhonig · je 500 g', 'Eine Grußkarte auf Wunsch dazu', 'Lieferadresse frei wählen' ) ) .
@@ -72,31 +83,30 @@ function home( array $media, array $urls ): string {
     $answers = '';
     foreach ( home_faq_copy( $urls ) as $question => $answer ) { $answers .= details( $question, $answer['paragraphs'] ); }
     $faq = group( group( p( 'GUT ZU WISSEN', 'kg-eyebrow' ) . h( 'Bestellen und verschenken.' ) . $answers, 'kg-faq' ), 'kg-wrap kg-section kg-rule', 'fragen', 'section' );
-    return $hero . $trust . $catalogue . $gift . $story . $faq;
+    return $hero . $catalogue . $chestnuts . $gift . $story . $faq;
 }
 function story( array $media, array $urls ): string {
-    $intro = group( p( 'ÜBER KASTANIENGOLD', 'kg-eyebrow' ) . h( 'Bienen, Honig<br>und Edelkastanien.', 1 ) . p( 'Seit 2026 halten wir gemeinsam Bienen in den Bezirken Leibnitz und Deutschlandsberg. In Altenbach gehört eine Edelkastanienfläche zu unserer Landwirtschaft. Um beides kümmern wir uns gemeinsam.', 'kg-lead' ), 'kg-wrap kg-about-intro', '', 'section' );
+    $intro = group( p( 'ÜBER UNS', 'kg-eyebrow' ) . h( 'Bienen, Honig<br>und Edelkastanien.', 1 ) . p( 'Wir sind Alois Vollmaier und Nina Waltl. Seit 2026 betreuen wir gemeinsam Bienenvölker in den Bezirken Leibnitz und Deutschlandsberg.', 'kg-lead' ), 'kg-wrap kg-about-intro', '', 'section' );
     $copy = h( 'Uns interessiert das ganze Volk.' ) .
         p( 'Bienen leben nicht für sich allein. Sie versorgen die Brut, bauen Waben und sammeln Nahrung. Erst zusammen bilden sie das Volk. Dieses Zusammenspiel beschäftigt uns – und war ein Grund, selbst Bienen zu halten.' ) .
-        p( '2026 haben wir gemeinsam angefangen. Unsere Imkerei ist Teil der Landwirtschaft, die wir rund um Honig und Edelkastanien aufbauen.' ) .
         h( 'Wesensgemäße Bienenhaltung.' ) .
         p( 'Wesensgemäße Haltung heißt für uns, das Bienenvolk als Ganzes zu betrachten. Wir beobachten, wie es sich entwickelt, und richten unsere Arbeit danach aus, was die Bienen brauchen.' ) .
         p( 'Wir stehen noch am Anfang. Vieles lernen wir erst mit den eigenen Bienen. Wenn wir uns unsicher sind, fragen wir nach und lesen nach.' ) .
         h( 'Zu Hause in der Südsteiermark.' ) .
-        p( 'Zu unserer Imkerei gehört in Altenbach eine rund ein Hektar große Edelkastanienfläche direkt beim Bienenstand. Hier kommen die beiden Schwerpunkte unserer Landwirtschaft zusammen: Honig und Edelkastanien.' ) .
-        p( 'Deshalb heißt unsere Marke Kastaniengold. Die Kastanie steht für die Edelkastanien, das Gold für den Honig.' ) .
+        p( 'In Altenbach liegt einer unserer Bienenstände direkt neben einem Hektar Edelkastanien. Dieser Platz hat uns zu unserem Namen „Die Maronibiene“ inspiriert.' ) .
+        p( 'Im Sommer besuchen die Bienen die Kastanienblüten. Im Herbst sammeln wir unter denselben Bäumen die reifen Maroni.' ) .
         h( 'Vom Bienenstand ins Glas.' ) .
         p( 'Im Shop findest du einzelne Gläser, beide Sorten als Duo und die Geschenkbox. Wenn du Honig verschenkst, kannst du eine Grußkarte dazulegen.' ) .
         buttons( button( 'Unseren Honig ansehen', $urls['honig'] . '#produkte' ) );
-    $body = group( group( portraits( $media ) . image( $media['bienenwabe'], 'Einblick in die Arbeit am Bienenvolk', 'kg-bee-detail' ), 'kg-about-pictures' ) . group( $copy, 'kg-story-copy' ), 'kg-wrap kg-about-story', '', 'section' );
+    $body = group( group( portraits( $media ) . image( $media['bienenwabe'], media_labels()['bienenwabe'], 'kg-bee-detail' ), 'kg-about-pictures' ) . group( $copy, 'kg-story-copy' ), 'kg-wrap kg-about-story', '', 'section' );
     return $intro . $body;
 }
 function chestnuts( array $media, array $urls ): string {
     $intro = p( 'EDELKASTANIEN · ALTENBACH', 'kg-eyebrow' ) . h( 'Kastanien<br>selber sammeln.', 1 ) .
         p( 'Wir bieten Sammeltage auf unserer Kastanienfläche in Altenbach an. Du sammelst die reifen Edelkastanien selbst vom Boden.', 'kg-lead' ) .
         p( 'Auf unserer ein Hektar großen Fläche stehen die Kastanien direkt neben dem Bienenstand.' ) .
-        buttons( button( 'So läuft’s ab', '#selber-sammeln' ) ) . p( 'Sammeltage, Treffpunkt und Bedingungen findest du bei den Terminen.', 'kg-micro' );
-    $hero = group( group( $intro ) . image( $media['kastanien'], 'Edelkastanien in einer Schale · Symbolbild', 'kg-hero-image' ), 'kg-wrap kg-hero', '', 'section' );
+        buttons( button( 'Zu den Sammeltagen', '#erntetermine' ) . button( 'So läuft’s ab', '#selber-sammeln', true ) );
+    $hero = group( group( $intro ) . image( $media['kastanien'], media_labels()['kastanien'], 'kg-hero-image' ), 'kg-wrap kg-hero', '', 'section' );
     $steps = '';
     foreach ( array(
         array( '01', 'Termin ansehen', 'Wähle einen Sammeltag und sieh dir Treffpunkt und Bedingungen an.' ),
@@ -106,8 +116,8 @@ function chestnuts( array $media, array $urls ): string {
         $steps .= group( p( $step[0], 'kg-number' ) . h( $step[1], 3 ) . p( $step[2] ) );
     }
     $visit = group( p( 'DEIN BESUCH IN ALTENBACH', 'kg-eyebrow' ) . h( 'So sammelst du bei uns.' ) . group( $steps, 'kg-harvest-steps' ) .
-        group( h( 'Die nächsten Erntetermine', 3 ) . p( 'Wir veröffentlichen nur Termine, die nach Wetter und Reifegrad tatsächlich stattfinden können. Wähle einen Sammeltag und reserviere die benötigte Personenzahl.' ) . block( 'shortcode', '<div class="wp-block-shortcode">[kastaniengold_booking]</div>' ), 'kg-info-box', 'erntetermine' ), 'kg-wrap kg-section kg-rule', 'selber-sammeln', 'section' );
-    $name = group( group( group( p( 'KASTANIE &amp; GOLD', 'kg-eyebrow' ) . h( 'Warum wir<br>Kastaniengold heißen.' ) ) .
-        group( p( 'Kastanie steht für die Edelkastanien, Gold für den Honig. Die beiden Schwerpunkte unserer Landwirtschaft geben Kastaniengold seinen Namen.' ) . p( 'Unsere Fläche in Altenbach ist ein Hektar groß. Einer unserer beiden Bienenstände liegt direkt daneben.' ) . buttons( button( 'Unseren Honig ansehen', $urls['honig'] . '#produkte', true ) ) ), 'kg-wrap kg-split' ), 'kg-section kg-band', '', 'section' );
-    return $hero . $visit . $name;
+        group( h( 'Die nächsten Erntetermine', 3 ) . p( 'Wir veröffentlichen nur Termine, die nach Wetter und Reifegrad tatsächlich stattfinden können. Wähle einen Sammeltag und reserviere die benötigte Personenzahl.' ) . block( 'shortcode', '<div class="wp-block-shortcode">[maronibiene_booking]</div>' ), 'kg-info-box', 'erntetermine' ), 'kg-wrap kg-section kg-rule', 'selber-sammeln', 'section' );
+    $honey = group( group( group( p( 'UNSERE IMKEREI', 'kg-eyebrow' ) . h( 'Von der Blüte<br>bis zur Maroni.' ) ) .
+        group( p( 'Wenn die Edelkastanien blühen, sammeln unsere Bienen hier Nektar. Im Herbst findest du unter denselben Bäumen die reifen Maroni.' ) . p( 'In unserer Imkerei füllen wir zwei Sorten ab. Der Kastanienhonig schmeckt kräftig und herb, der Blütenhonig mild und blumig.' ) . buttons( button( 'Unseren Honig ansehen', $urls['honig'] . '#produkte', true ) ) ), 'kg-wrap kg-split' ), 'kg-section kg-band', '', 'section' );
+    return $hero . $visit . $honey;
 }

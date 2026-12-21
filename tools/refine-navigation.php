@@ -1,10 +1,10 @@
 <?php
 /** Remove only the exact old managed collecting shortcut; retain custom navigation. */
-if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) {
+if ( ! defined( 'MARONIBIENE_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) {
     WP_CLI::error( 'Unexpected navigation update target.' );
 }
-$nav = get_post( (int) get_theme_mod( 'kastaniengold_navigation' ) );
-$nav_pages = get_option( 'kastaniengold_seed_pages', array() );
+$nav = get_post( (int) get_theme_mod( 'maronibiene_navigation' ) );
+$nav_pages = get_option( 'maronibiene_seed_pages', array() );
 if ( ! $nav || 'wp_navigation' !== $nav->post_type || empty( $nav_pages['kastanien'] ) ) { WP_CLI::error( 'Managed navigation missing.' ); }
 $nav_blocks = parse_blocks( $nav->post_content );
 $nav_updated = array();

@@ -1,6 +1,6 @@
 <?php
 /** Explicitly requested, repeatable local demonstration date. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Local demonstration only.' ); }
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Local demonstration only.' ); }
 $id = (int) get_option( 'kg_harvest_demo_slot', 0 );
 if ( $id && get_post( $id ) ) { WP_CLI::success( 'Existing local demonstration date preserved: ' . $id ); return; }
 $start = ( new DateTimeImmutable( '+7 days', wp_timezone() ) )->setTime( 10, 0 );

@@ -1,16 +1,16 @@
 <?php
 /** Known FAQ revision only; preserve backend edits, revisions and translations. */
-if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected FAQ target.' ); }
+if ( ! defined( 'MARONIBIENE_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected FAQ target.' ); }
 require_once __DIR__ . '/site-content.php';
-$pages = get_option( 'kastaniengold_seed_pages', array() );
+$pages = get_option( 'maronibiene_seed_pages', array() );
 $page = isset( $pages['honig'] ) ? get_post( $pages['honig'] ) : null;
 if ( ! $page ) { WP_CLI::error( 'Homepage missing.' ); }
-$urls = array( 'geschichte' => get_permalink( $pages['geschichte'] ), 'geschenkbox' => get_permalink( wc_get_product_id_by_sku( 'KG-V5-geschenkbox' ) ) );
+$urls = array( 'geschichte' => get_permalink( $pages['geschichte'] ), 'geschenkbox' => get_permalink( wc_get_product_id_by_sku( 'MB-geschenkbox' ) ) );
 $content = $page->post_content;
-foreach ( \Kastaniengold\Setup\home_faq_copy( $urls ) as $question => $answer ) {
+foreach ( \Maronibiene\Setup\home_faq_copy( $urls ) as $question => $answer ) {
     $replacement = '';
-    foreach ( $answer['paragraphs'] as $paragraph ) { $replacement .= \Kastaniengold\Setup\p( $paragraph ); }
-    $previous = \Kastaniengold\Setup\p( $answer['previous'] );
+    foreach ( $answer['paragraphs'] as $paragraph ) { $replacement .= \Maronibiene\Setup\p( $paragraph ); }
+    $previous = \Maronibiene\Setup\p( $answer['previous'] );
     if ( ! str_contains( $content, $previous ) && ! str_contains( $content, $replacement ) ) { WP_CLI::warning( 'Backend answer preserved; review manually: ' . $question ); }
     $content = str_replace( $previous, $replacement, $content );
 }

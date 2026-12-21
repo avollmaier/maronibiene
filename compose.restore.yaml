@@ -3,8 +3,8 @@ services:
   db:
     image: mariadb:11.4.13@sha256:70cc072b29b4a89ae07abb2d4da2c64678a7f2dfe092751bb51c87d67dc1338b
     environment:
-      MARIADB_DATABASE: kastaniengold_restore
-      MARIADB_USER: kastaniengold
+      MARIADB_DATABASE: maronibiene_restore
+      MARIADB_USER: maronibiene
       MARIADB_PASSWORD: ${DB_PASSWORD:?Local .env required}
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Local .env required}
     volumes:
@@ -20,8 +20,8 @@ services:
       - "127.0.0.1:8091:80"
     environment: &restore_environment
       WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_NAME: kastaniengold_restore
-      WORDPRESS_DB_USER: kastaniengold
+      WORDPRESS_DB_NAME: maronibiene_restore
+      WORDPRESS_DB_USER: maronibiene
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Local .env required}
       WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
       WORDPRESS_CONFIG_EXTRA: |
@@ -33,7 +33,7 @@ services:
     volumes: &restore_volumes
       - wordpress:/var/www/html
       - ./tools:/project/tools:ro,z
-      - ./tools/restore-mail.php:/var/www/html/wp-content/mu-plugins/kastaniengold-restore-mail.php:ro,z
+      - ./tools/restore-mail.php:/var/www/html/wp-content/mu-plugins/maronibiene-restore-mail.php:ro,z
     depends_on:
       db:
         condition: service_healthy

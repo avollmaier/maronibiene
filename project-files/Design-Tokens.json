@@ -1,22 +1,21 @@
 {
-  "name": "Kastaniengold",
-  "version": "5.0",
+  "name": "Die Maronibiene",
+  "version": "2.1",
   "colors": {
-    "bg/page": "#F2EBDD",
-    "bg/surface": "#FFFCF5",
-    "bg/section": "#EBDFC9",
-    "text/primary": "#22150B",
-    "text/secondary": "#5D3A21",
-    "text/muted": "#685C4E",
-    "text/inverse": "#FFFCF5",
-    "action/default": "#CB963E",
-    "action/hover": "#B58231",
-    "action/pressed": "#94663B",
-    "action/disabled": "#DACBB4",
-    "border/default": "#D7C8B1",
-    "border/focus": "#5D3A21",
-    "status/success": "#4A5A38",
-    "status/error": "#913E2E"
+    "page": "#FDFAF3",
+    "surface": "#FFFCF5",
+    "section": "#F4EAD8",
+    "photo": "#E3DFD9",
+    "ink": "#30251D",
+    "secondary": "#4B4035",
+    "muted": "#66594C",
+    "action": "#EFAC2B",
+    "chestnut": "#744127",
+    "border": "#D8CBB7",
+    "honey-hover": "#E3A024",
+    "chestnut-hover": "#613721",
+    "flag": "#C92F32",
+    "wheat": "#E4B975"
   },
   "spacing": [
     0,
@@ -39,174 +38,158 @@
     160
   ],
   "radius": {
-    "none": 0,
-    "small": 4,
-    "medium": 8,
-    "pill": 999
+    "paper": 0,
+    "control": 3,
+    "picture": 3
   },
   "layout": {
-    "desktop": 1440,
-    "desktopContent": 1200,
-    "desktopMargin": 120,
-    "mobile": 390,
-    "mobileContent": 342,
-    "mobileMargin": 24,
-    "controlHeight": 48,
-    "narrowMobile": {
-      "width": 320,
-      "sideMargin": 18
-    },
-    "breakpoints": [
-      360,
-      760,
-      1260
-    ],
-    "documentation": "Tokens describe core styles; responsive and component-specific rules remain in source/shop-v4.css."
+    "wrapMax": 1330,
+    "wrapGutter": "clamp(24px, 7.3vw, 128px)",
+    "productMax": 1200,
+    "menuSwitch": 900,
+    "mobileSwitch": 760,
+    "mobileGutter": "clamp(18px, 5.3vw, 32px)",
+    "header": 94,
+    "headerMobile": 76
   },
   "typography": {
     "display": {
-      "family": "Libre Caslon Display",
+      "family": "Maronibiene Block",
       "weight": 400,
-      "size": 76,
-      "lineHeight": 82
+      "size": "clamp(76px, 7.6vw, 123px)",
+      "lineHeight": 0.96,
+      "letterSpacing": ".011em",
+      "feature": "ss01"
     },
     "displayMobile": {
-      "family": "Libre Caslon Display",
+      "family": "Maronibiene Block",
       "weight": 400,
-      "size": 49,
-      "lineHeight": 53
+      "size": "clamp(58px, 16.8vw, 88px)",
+      "lineHeight": 1,
+      "feature": "ss01"
     },
     "heading1": {
-      "family": "Libre Caslon Display",
+      "family": "Maronibiene Block",
       "weight": 400,
       "size": 58,
       "lineHeight": 62.64
     },
     "heading2": {
-      "family": "Libre Caslon Display",
+      "family": "Maronibiene Block",
       "weight": 400,
       "size": 48,
       "lineHeight": 51.84
     },
     "heading3": {
-      "family": "Libre Caslon Display",
+      "family": "Maronibiene Block",
       "weight": 400,
       "size": 30,
       "lineHeight": 32.4
     },
     "body": {
-      "family": "DM Sans",
+      "family": "Source Sans 3",
       "weight": 400,
       "size": 16,
       "lineHeight": 25
     },
     "small": {
-      "family": "DM Sans",
+      "family": "Source Sans 3",
       "weight": 400,
       "size": 13,
       "lineHeight": 20.8
     },
     "label": {
-      "family": "DM Sans",
-      "weight": 500,
-      "size": 14,
-      "lineHeight": 20
+      "family": "Source Sans 3",
+      "weight": 650,
+      "size": 15,
+      "lineHeight": 1.35
     },
     "eyebrow": {
-      "family": "DM Sans",
-      "weight": 500,
-      "size": 11,
-      "lineHeight": 18,
-      "letterSpacing": 1.8
+      "family": "Maronibiene Block",
+      "weight": 400,
+      "size": 17,
+      "lineHeight": 1.26,
+      "letterSpacing": ".12em"
     },
     "aboutTitle": {
-      "family": "Libre Caslon Display",
+      "family": "Maronibiene Block",
       "weight": 400,
       "size": 70,
       "lineHeight": 75.6
     },
     "aboutBody": {
-      "family": "DM Sans",
+      "family": "Source Sans 3",
       "weight": 400,
       "size": 17,
       "lineHeight": 28.9
+    },
+    "navigation": {
+      "family": "Maronibiene Block",
+      "weight": 400,
+      "size": "clamp(17px, 1.45vw, 21px)",
+      "letterSpacing": ".05em"
     }
   },
   "modes": {
     "honig": {
-      "page": "#F2EBDD",
-      "surface": "#FFFCF5",
-      "section": "#EBDFC9",
-      "ink": "#22150B",
-      "secondary": "#5D3A21",
-      "muted": "#685C4E",
-      "border": "#D7C8B1",
-      "honey": "#CB963E",
-      "hover": "#B58231",
-      "pressed": "#94663B",
-      "disabled": "#DACBB4",
-      "sage": "#7E8179",
-      "success": "#4A5A38",
-      "error": "#913E2E"
+      "action": "action",
+      "hover": "honey-hover",
+      "text": "ink"
     },
     "kastanien": {
-      "page": "#EFE5DA",
-      "surface": "#FBF6EF",
-      "section": "#DDC7B3",
-      "ink": "#2D1B13",
-      "secondary": "#65402C",
-      "muted": "#655244",
-      "border": "#C8AF96",
-      "honey": "#75452D",
-      "hover": "#613721",
-      "pressed": "#452719",
-      "disabled": "#D5C2B0",
-      "sage": "#7E8179",
-      "success": "#4A5A38",
-      "error": "#913E2E"
+      "action": "chestnut",
+      "hover": "chestnut-hover",
+      "text": "surface"
     }
-  },
-  "behavior": {
-    "landingPage": "honig",
-    "honeySalesStart": 2027,
-    "chestnuts": "self-collection information; brown theme; no online sales or founder story",
-    "gifting": {
-      "recipient": "self or friend; self by default",
-      "greetingCard": "optional; one per order; proposed free",
-      "messageMaxLength": 240,
-      "billing": "separate from recipient when sending to friend"
-    },
-    "checkout": "guest checkout; visible shipping and total; edit before final review",
-    "demo": "no orders, payments, email or persistent personal data"
   },
   "logo": {
-    "source": "assets/logo-original.png",
-    "unchanged": true
+    "source": "packaging/Die-Maronibiene.svg",
+    "transparent": "packaging/Die-Maronibiene-freigestellt.svg",
+    "header": "../wp-content/themes/maronibiene/assets/wortmarke.svg",
+    "subtitle": "Qualitätshonig aus Österreich"
   },
-  "products": [
-    {
-      "id": "kastanie",
-      "name": "Kastanienhonig",
-      "grams": 500,
-      "proposedPriceEUR": 12.9
+  "frontLabel": {
+    "masters": {
+      "bluetenhonig": "packaging/Rundum-Bluetenhonig.svg",
+      "kastanienhonig": "packaging/Rundum-Kastanienhonig.svg"
     },
-    {
-      "id": "bluete",
-      "name": "Blütenhonig",
-      "grams": 500,
-      "proposedPriceEUR": 9.9
+    "typeface": "Maronibiene Block",
+    "paper": "section",
+    "width": 3325,
+    "height": 525,
+    "brandHeight": 68,
+    "originHeight": 39,
+    "flavourHeight": 44.8,
+    "ruleWidth": 6.25,
+    "ruleLength": 1352,
+    "ruleY": 423,
+    "circumference": 263,
+    "overlap": 3
+  },
+  "photography": {
+    "jarLid": {
+      "material": "metal",
+      "color": "gold",
+      "finish": "brushed satin",
+      "seal": "matte, lightly flecked wheat-yellow paper",
+      "sealColor": "wheat",
+      "sealAlign": "front-center",
+      "sealWidthMm": 16,
+      "sealHeadDiameterMm": 42,
+      "sealLengthMm": 104,
+      "sealPrintColor": "action",
+      "texture": "packaging/Fotomuster/Siegelpapier.png"
     },
-    {
-      "id": "duo",
-      "name": "Honigduo",
-      "grams": 1000,
-      "proposedPriceEUR": 22.8
+    "product": {
+      "background": "photo",
+      "aspectRatio": "1 / 1",
+      "images": {
+        "bluetenhonig": "assets/bluetenhonig-produkt.png",
+        "kastanienhonig": "assets/kastanienhonig-produkt.png",
+        "honigduo": "assets/honigduo-produkt.png",
+        "geschenkbox": "assets/geschenkbox-produkt.png"
+      }
     },
-    {
-      "id": "geschenk",
-      "name": "Geschenkbox",
-      "grams": 1000,
-      "proposedPriceEUR": 26.8
-    }
-  ]
+    "hero": "assets/ernte.png"
+  }
 }

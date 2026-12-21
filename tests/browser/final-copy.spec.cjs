@@ -3,10 +3,10 @@ const { test, expect } = require('@playwright/test');
 test('Story keeps the shared bee perspective and product FAQ answers origin without repeated names', async ({ page }) => {
     await page.goto('/geschichte/');
     const story = page.locator('.kg-story-copy');
-    await expect(page.locator('.kg-about-intro')).toContainText('Um beides kümmern wir uns gemeinsam');
+    await expect(page.locator('.kg-about-intro')).toContainText('Seit 2026 betreuen wir gemeinsam Bienenvölker');
     await expect(page.locator('.kg-about-chestnuts')).toHaveCount(0);
     await expect(page.locator('main')).not.toContainText('UNSERE BIENENSTÄNDE');
-    await expect(story).toContainText('rund ein Hektar große Edelkastanienfläche');
+    await expect(story).toContainText('Hektar Edelkastanien');
     await expect(story).toContainText('Wesensgemäße Haltung heißt für uns, das Bienenvolk als Ganzes zu betrachten');
     await expect(story).toContainText('Wenn du Honig verschenkst, kannst du eine Grußkarte dazulegen');
     await expect(story).not.toContainText('Auf dieser Website');
@@ -34,12 +34,12 @@ test('Public shop copy and metadata have no deferred 2027 sale or generic placeh
     expect(await page.locator('.kg-story-copy').innerText()).not.toMatch(/Alois|Nina|aufgewachsen/);
 });
 
-test('Empty cart speaks German and does not calculate shipping; untouched installation examples are private', async ({ page, request }) => {
+test('Empty cart speaks German and does not calculate shipping; untouched installation examples are private', async ({ page, request, baseURL }) => {
     await page.goto('/cart/');
     await expect(page.locator('.wp-block-woocommerce-empty-cart-block')).toContainText('Dein Warenkorb ist noch leer.');
     const shop = page.locator('main').getByRole('link', { name: /^Honig auswählen/ });
     await expect(shop).toBeVisible();
-    await expect(shop).toHaveAttribute('href', 'http://localhost:8080/#produkte');
+    await expect(shop).toHaveAttribute('href', baseURL + '/#produkte');
     await expect(page.locator('.wc-block-grid__product')).toHaveCount(0);
     for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });

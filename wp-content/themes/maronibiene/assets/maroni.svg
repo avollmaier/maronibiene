@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 192" fill="none" stroke="#744127" stroke-linecap="round" stroke-linejoin="round">
+  <title>Maroni mit Edelkastanienblättern</title>
+  <defs>
+    <g id="blatt">
+      <path stroke-width="1.8" d="M1 1Q7-10 15-12l-2-2 12-4-1-3 13-1-2-4 14 1-1-4 15 2-1-3 15 2-1-3 16 3-1-3 15 5 1-2 12 6v-3l11 6v-3l12 9v-3l13 8v-2l18 11-22 4 2-3-15 6 1-3-12 6 1-3-14 6 2-3-15 6 2-3-16 5 2-3-15 5 2-3-16 4 2-3-16 2 1-3-14 1 1-3-12-2 1-2Q12 10 1 1Z"/>
+      <path stroke-width="1.8" d="M-20 11Q53-21 165 0"/>
+      <path stroke-width="1.1" d="M7 0l8-12M17-3l8-15M27-4l10-18M37-5l12-20M49-6l14-21M61-7l16-21M74-7l18-21M88-7l18-19M102-7l17-15M114-6l16-13M126-5l16-8M139-3l16-5M9 0l14 10M18-3l16 17M28-4l18 21M40-6l20 24M53-7l21 24M66-7l21 22M79-7l22 20M92-7l22 18M105-7l22 15M120-6l18 11M135-4l16 6"/>
+      <path stroke-width=".8" d="M32-6l8-14M44-7l9-13M55-8l9-13M67-8l12-14M81-9l12-13M97-9l10-10M47-3l12 15M61-2l12 15M74-4l14 15M88-4l12 11M104-4l11 9"/>
+    </g>
+    <g id="nuss">
+      <path fill="#f4ead8" stroke-width="2.3" d="M0-51Q-1-43-22-34C-52-22-60 13-41 35-27 53 24 55 42 36 58 18 55-16 27-29 12-36 4-41 0-51Z"/>
+      <path stroke-width="2.1" d="M-43 32C-38 15-17 19-1 20 18 21 38 17 44 31"/>
+      <path d="M0-49l-6-7m8 8 1-10m1 12 5-7m-11 5-2-10M-4-42C-34-18-39 4-38 17M-9-40Q-35-20-42 9M-21-30Q-40-18-44 1M-4-37Q-24-16-26 7M-10-24Q-20-7-21 6M-1-35Q-8-20-10-9M9-34Q37-10 34 15M12-36Q46-8 39 18M17-33Q47-9 43 21M26-26Q49-5 46 20M6-33Q25-13 25 8M6-26Q17-10 18 4M-32 31l6-4m-2 10 7-5m1-5 3-2m-6 15 6-4m3-4 4-3m-2 13 5-5m3-6 4-3m1 15 4-4m0-7 6-4m1 12 4-3m5-5 6-5m-4 11 7-4"/>
+    </g>
+  </defs>
+  <use href="#blatt" transform="translate(137 115) rotate(-39) scale(1.05 1.18)"/>
+  <use href="#blatt" transform="translate(115 99) rotate(215) scale(.71 .91)"/>
+  <use href="#nuss" transform="translate(108 117) rotate(-24) scale(1.08)"/>
+  <use href="#nuss" transform="translate(192 127) rotate(21) scale(.94)"/>
+  <path d="M26 166q14 2 30 1m-21 4q49 5 78 1m-36 7q28 2 70-2m8 4 39 1m10-4q31 0 55-6m-36 7 28-2m-92-5h-35m-65-5 21 2m-21-7 13 2m177 3 19-1" stroke-width="1.3"/>
+</svg>

@@ -28,6 +28,10 @@ jobs:
         with:
           node-version: '24.19.0'
           cache: npm
+      - name: Check Railway infrastructure offline
+        run: |
+          npm ci --prefix deploy/railway --ignore-scripts --no-audit --no-fund
+          npm test --prefix deploy/railway
       - name: Install browser dependencies
         run: |
           npm ci --no-audit --no-fund
@@ -79,34 +83,34 @@ jobs:
       - name: Package theme and plugin
         run: |
           mkdir -p .local/dist
-          (cd wp-content/themes && zip -qr ../../.local/dist/kastaniengold-theme.zip kastaniengold)
-          (cd wp-content/plugins && zip -qr ../../.local/dist/kastaniengold-core.zip kastaniengold-core)
-          unzip -t .local/dist/kastaniengold-theme.zip
-          unzip -t .local/dist/kastaniengold-core.zip
+          (cd wp-content/themes && zip -qr ../../.local/dist/maronibiene-theme.zip maronibiene)
+          (cd wp-content/plugins && zip -qr ../../.local/dist/maronibiene-core.zip maronibiene-core)
+          unzip -t .local/dist/maronibiene-theme.zip
+          unzip -t .local/dist/maronibiene-core.zip
       - name: Build Railway image
-        run: docker build --pull -t kastaniengold:${{ github.sha }} .
+        run: docker build --pull -t maronibiene:${{ github.sha }} .
       - name: Verify Apache startup and conflicting MPM recovery
-        run: bash tools/verify-image-apache.sh kastaniengold:${{ github.sha }}
+        run: bash tools/verify-image-apache.sh maronibiene:${{ github.sha }}
       - name: Verify automatic first deployment and preservation on redeploy
-        run: bash tools/verify-deployment.sh kastaniengold:${{ github.sha }}
+        run: bash tools/verify-deployment.sh maronibiene:${{ github.sha }}
       - name: Verify image contents and PHP syntax
         run: |
-          docker run --rm --entrypoint sh kastaniengold:${{ github.sha }} -ec '
-            for plugin in woocommerce woocommerce-payments woocommerce-paypal-payments autodescription blocks-animation translatepress-multilingual wp-super-cache kastaniengold-core; do
+          docker run --rm --entrypoint sh maronibiene:${{ github.sha }} -ec '
+            for plugin in woocommerce woocommerce-payments woocommerce-paypal-payments autodescription blocks-animation translatepress-multilingual wp-super-cache maronibiene-core; do
               test -d "/usr/src/wordpress/wp-content/plugins/$plugin"
             done
-            test -f /usr/src/wordpress/wp-content/themes/kastaniengold/theme.json
+            test -f /usr/src/wordpress/wp-content/themes/maronibiene/theme.json
             test -f /usr/src/wordpress/wp-content/languages/de_AT.mo
             test -f /usr/src/wordpress/wp-content/languages/plugins/woocommerce-de_DE.mo
             php -l /usr/src/wordpress/railway-health.php
-            test ! -e /opt/kastaniengold/tools/local-mail.php
-            test ! -e /opt/kastaniengold/tools/checkout-rehearsal.php
-            find /opt/kastaniengold -name "*.php" -print0 | xargs -0 -n1 php -l
-            find /usr/src/wordpress/wp-content/plugins/kastaniengold-core /usr/src/wordpress/wp-content/themes/kastaniengold -name "*.php" -print0 | xargs -0 -n1 php -l
+            test ! -e /opt/maronibiene/tools/local-mail.php
+            test ! -e /opt/maronibiene/tools/checkout-rehearsal.php
+            find /opt/maronibiene -name "*.php" -print0 | xargs -0 -n1 php -l
+            find /usr/src/wordpress/wp-content/plugins/maronibiene-core /usr/src/wordpress/wp-content/themes/maronibiene -name "*.php" -print0 | xargs -0 -n1 php -l
           '
       - name: Export Docker image and checksums
         run: |
-          docker save kastaniengold:${{ github.sha }} | gzip > .local/dist/kastaniengold-image.tar.gz
+          docker save maronibiene:${{ github.sha }} | gzip > .local/dist/maronibiene-image.tar.gz
           (cd .local/dist && sha256sum *.zip *.tar.gz > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

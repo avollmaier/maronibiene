@@ -44,11 +44,12 @@ test('Native favicon and plugin SEO metadata are served with local noindex', asy
         const icon = await page.locator('link[rel="icon"][sizes="32x32"]').getAttribute('href');
         expect((await request.get(icon)).ok()).toBeTruthy();
         if (route === '/') {
-            await expect(page.locator('.kg-header-logo img')).not.toHaveAttribute('src', /kastaniengold-site-icon/);
-            await expect(page.locator('.kg-header-logo img')).toHaveAttribute('alt', /Kastaniengold/);
-            expect(await page.locator('.kg-header-logo .custom-logo-link').evaluate(e => getComputedStyle(e).overflow)).toBe('hidden');
+            const logo = page.locator('.kg-header-logo img');
+            await expect(logo).toHaveAttribute('src', /\.svg(?:\?|$)/);
+            await expect(logo).toHaveAttribute('alt', 'Die Maronibiene');
+            await expect(logo).toBeInViewport({ ratio: 1 });
             await expect(page.locator('main')).not.toContainText('Gläser und Verpackungen sind Entwürfe.');
-            await expect(page.locator('.kg-footer .custom-logo')).not.toHaveAttribute('src', /kastaniengold-site-icon/);
+            await expect(page.locator('.kg-footer .custom-logo')).not.toHaveAttribute('src', icon);
         }
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });

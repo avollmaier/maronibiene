@@ -1,17 +1,17 @@
 <?php
 /** One-time local defaults; subsequent runs preserve backend edits. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) ) {
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) ) {
     WP_CLI::error( 'Unexpected environment/database/site. Aborted.' );
 }
 // Replace only WordPress' known English defaults; keep merchant-customized formats.
 // No marketing attribution by default. Subsequent explicit backend choices are retained.
-if ( ! get_option( 'kastaniengold_attribution_default_configured' ) ) {
+if ( ! get_option( 'maronibiene_attribution_default_configured' ) ) {
     update_option( 'woocommerce_feature_order_attribution_enabled', 'no' );
-    update_option( 'kastaniengold_attribution_default_configured', 1 );
+    update_option( 'maronibiene_attribution_default_configured', 1 );
 }
 if ( 'F j, Y' === get_option( 'date_format' ) ) { update_option( 'date_format', 'j. F Y' ); }
 if ( 'g:i a' === get_option( 'time_format' ) ) { update_option( 'time_format', 'H:i' ); }
-if ( get_option( 'kastaniengold_local_configured' ) ) {
+if ( get_option( 'maronibiene_local_configured' ) ) {
     WP_CLI::success( 'Existing configuration preserved.' );
     return;
 }
@@ -28,5 +28,5 @@ update_option( 'woocommerce_custom_orders_table_enabled', 'yes' );
 update_option( 'woocommerce_store_address', '' );
 update_option( 'permalink_structure', '/%postname%/' );
 flush_rewrite_rules();
-update_option( 'kastaniengold_local_configured', 1 );
+update_option( 'maronibiene_local_configured', 1 );
 WP_CLI::success( 'Local Austrian defaults configured.' );

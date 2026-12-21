@@ -1,6 +1,6 @@
 <?php
 /** Read/remove only declarations created by the local HTTP integration test. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME ) { WP_CLI::error( 'Local test only.' ); }
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME ) { WP_CLI::error( 'Local test only.' ); }
 global $wpdb;
 $action = $args[0] ?? '';
 if ( 'reset-budgets' === $action ) {

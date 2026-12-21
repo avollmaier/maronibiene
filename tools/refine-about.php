@@ -1,12 +1,12 @@
 <?php
 /** Shared about intro; remove the two explicitly rejected lower sections. */
-if ( ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected about-page target.' ); }
+if ( ! defined( 'MARONIBIENE_DEPLOY_INITIALIZING' ) && ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) ) { WP_CLI::error( 'Unexpected about-page target.' ); }
 require_once __DIR__ . '/site-content.php';
-$pages = get_option( 'kastaniengold_seed_pages', array() );
+$pages = get_option( 'maronibiene_seed_pages', array() );
 $page = isset( $pages['geschichte'] ) ? get_post( $pages['geschichte'] ) : null;
 if ( ! $page ) { WP_CLI::error( 'About page missing.' ); }
 $content = strtr( $page->post_content, array(
-    'UNSERE GESCHICHTE' => 'ÜBER KASTANIENGOLD',
+    'UNSERE GESCHICHTE' => 'ÜBER UNS',
     'Warum wir<br>Bienen halten.' => 'Bienen, Honig<br>und Edelkastanien.',
     'Seit 2026 halten wir gemeinsam Bienen in den Bezirken Leibnitz und Deutschlandsberg. Was uns schon lange beschäftigt: wie ein Bienenvolk zusammenlebt und was es braucht.' => 'Seit 2026 halten wir gemeinsam Bienen in den Bezirken Leibnitz und Deutschlandsberg. In Altenbach gehört eine Edelkastanienfläche zu unserer Landwirtschaft. Um beides kümmern wir uns gemeinsam.',
 ) );

@@ -75,6 +75,8 @@ test('Keyboard header navigation keeps visible focus without the removed skip li
     await expect(logo).toBeInViewport();
     expect(await logo.evaluate(element => parseFloat(getComputedStyle(element).outlineWidth))).toBeGreaterThanOrEqual(2);
     await page.keyboard.press('Tab');
+    await expect(page.locator('.kg-navigation .kg-nav-home a')).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(page.locator('.kg-navigation .kg-nav-honey a')).toBeFocused();
 });
 

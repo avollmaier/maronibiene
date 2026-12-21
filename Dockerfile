@@ -26,25 +26,25 @@ RUN set -eux; \
     rm -f /tmp/woopayments.zip /tmp/paypal.zip /tmp/woocommerce.zip /tmp/seo.zip /tmp/animation.zip /tmp/translation.zip /tmp/cache.zip /tmp/core-language.zip /tmp/woo-language.zip; \
     apt-get purge -y --auto-remove unzip; rm -rf /var/lib/apt/lists/*
 
-COPY --chown=www-data:www-data wp-content/themes/kastaniengold /usr/src/wordpress/wp-content/themes/kastaniengold
-COPY --chown=www-data:www-data wp-content/plugins/kastaniengold-core /usr/src/wordpress/wp-content/plugins/kastaniengold-core
+COPY --chown=www-data:www-data wp-content/themes/maronibiene /usr/src/wordpress/wp-content/themes/maronibiene
+COPY --chown=www-data:www-data wp-content/plugins/maronibiene-core /usr/src/wordpress/wp-content/plugins/maronibiene-core
 COPY --chown=www-data:www-data deploy/railway-health.php /usr/src/wordpress/railway-health.php
-COPY --chmod=755 deploy/kastaniengold-entrypoint.sh /usr/local/bin/kastaniengold-entrypoint
+COPY --chmod=755 deploy/maronibiene-entrypoint.sh /usr/local/bin/maronibiene-entrypoint
 COPY --from=cli /usr/local/bin/wp /usr/local/bin/wp
-COPY deploy/performance.ini /usr/local/etc/php/conf.d/kastaniengold-performance.ini
-COPY deploy/apache-performance.conf /etc/apache2/conf-available/kastaniengold-performance.conf
-RUN a2enconf kastaniengold-performance
-COPY deploy/prepare-cache.php /opt/kastaniengold/deploy/
-COPY deploy/repair-media.php deploy/repair-live.php /opt/kastaniengold/deploy/
-COPY tools/repair-seed-media.php /opt/kastaniengold/tools/
-COPY deploy/bootstrap.php deploy/bootstrap-plugins.php deploy/bootstrap-schema.php deploy/bootstrap-content.php /opt/kastaniengold/deploy/
-COPY tools/initial-prices.php tools/seed-initial-tax.php /opt/kastaniengold/tools/
-COPY tools/initial-shipping.php tools/seed-initial-shipping.php /opt/kastaniengold/tools/
-COPY tools/apply-live-fixes.php tools/live-release-copy.php /opt/kastaniengold/tools/
-COPY tools/seed-site.php tools/refine-copy.php tools/refine-navigation.php tools/refine-about.php tools/refine-faq.php tools/refine-media-labels.php tools/seed-legal.php tools/refine-imprint.php tools/seed-checkout.php tools/seed-search-branding.php tools/refine-seo-copy.php tools/seed-animations.php tools/configure-languages.php tools/seed-translations.php tools/site-content.php tools/media-labels.php tools/faq-copy.php tools/legal-layout.php tools/legal-withdrawal-content.php tools/english-translations.json /opt/kastaniengold/tools/
-COPY project-files/assets/logo-original.png project-files/assets/honigduo-produkt.png project-files/assets/geschenkbox-produkt.png project-files/assets/kastanienhonig-produkt.png project-files/assets/bluetenhonig-produkt.png project-files/assets/kastanien.png project-files/assets/alois.jpg project-files/assets/nina.jpg project-files/assets/bienenwabe.jpg /opt/kastaniengold/assets/
+COPY deploy/performance.ini /usr/local/etc/php/conf.d/maronibiene-performance.ini
+COPY deploy/apache-performance.conf /etc/apache2/conf-available/maronibiene-performance.conf
+RUN a2enconf maronibiene-performance
+COPY deploy/prepare-cache.php /opt/maronibiene/deploy/
+COPY deploy/repair-media.php deploy/repair-live.php deploy/search-visibility.php /opt/maronibiene/deploy/
+COPY tools/repair-seed-media.php /opt/maronibiene/tools/
+COPY deploy/bootstrap.php deploy/bootstrap-plugins.php deploy/bootstrap-schema.php deploy/bootstrap-content.php /opt/maronibiene/deploy/
+COPY tools/initial-prices.php tools/seed-initial-tax.php /opt/maronibiene/tools/
+COPY tools/initial-shipping.php tools/seed-initial-shipping.php /opt/maronibiene/tools/
+COPY tools/apply-live-fixes.php tools/live-release-copy.php /opt/maronibiene/tools/
+COPY tools/seed-site.php tools/refine-copy.php tools/refine-navigation.php tools/refine-about.php tools/refine-faq.php tools/refine-media-labels.php tools/seed-legal.php tools/refine-imprint.php tools/seed-checkout.php tools/seed-search-branding.php tools/refine-seo-copy.php tools/seed-animations.php tools/configure-languages.php tools/seed-translations.php tools/site-content.php tools/media-labels.php tools/faq-copy.php tools/legal-layout.php tools/legal-withdrawal-content.php tools/english-translations.json /opt/maronibiene/tools/
+COPY project-files/assets/bienenzeichen.png project-files/assets/ernte.png project-files/assets/logo-original.png project-files/assets/honigduo-produkt.png project-files/assets/geschenkbox-produkt.png project-files/assets/kastanienhonig-produkt.png project-files/assets/bluetenhonig-produkt.png project-files/assets/kastanien.png project-files/assets/alois.jpg project-files/assets/nina.jpg project-files/assets/bienenwabe.jpg /opt/maronibiene/assets/
 
-ENTRYPOINT ["/usr/local/bin/kastaniengold-entrypoint"]
+ENTRYPOINT ["/usr/local/bin/maronibiene-entrypoint"]
 CMD ["apache2-foreground"]
 
 ENV WORDPRESS_CONFIG_EXTRA="define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'production'); define('DISALLOW_FILE_EDIT', true); define('FORCE_SSL_ADMIN', true); if (isset(\$_SERVER['HTTP_X_FORWARDED_PROTO']) && \$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') { \$_SERVER['HTTPS']='on'; }"

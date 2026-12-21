@@ -1,0 +1,76 @@
+{
+    "domain": "maronibiene",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "maronibiene",
+                "lang": "en_US",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Hauptnavigation": [
+                "Main navigation"
+            ],
+            "%d Artikel": [
+                "%d item",
+                "%d items"
+            ],
+            "leer": [
+                "empty"
+            ],
+            "Warenkorb": [
+                "Cart"
+            ],
+            "Unser Honig": [
+                "Our honey"
+            ],
+            "Kastanien selber sammeln": [
+                "Collect your own chestnuts"
+            ],
+            "Über uns": [
+                "About us"
+            ],
+            "Geschenke & Grußkarten": [
+                "Gifts & greeting cards"
+            ],
+            "Versand & Zahlung": [
+                "Shipping & payment"
+            ],
+            "Vertrag widerrufen": [
+                "Withdraw from contract"
+            ],
+            "Die Maronibiene · Südsteiermark": [
+                "Die Maronibiene · Southern Styria"
+            ],
+            "Impressum": [
+                "Legal notice"
+            ],
+            "Datenschutz": [
+                "Privacy"
+            ],
+            "Widerruf": [
+                "Withdrawal"
+            ],
+            "Sprache wählen": [
+                "Choose language"
+            ],
+            "Honig": [
+                "Honey"
+            ],
+            "Kastanien": [
+                "Chestnuts"
+            ],
+            "SEITE NICHT GEFUNDEN": [
+                "PAGE NOT FOUND"
+            ],
+            "Hier sind wir<br>noch nicht gelandet.": [
+                "We haven’t landed<br>here yet."
+            ],
+            "Diese Seite gibt es nicht oder sie wurde verschoben. Unseren Honig und die Geschichte von „Die Maronibiene“ findest du auf der Startseite.": [
+                "This page doesn’t exist or has moved. Visit our home page to explore our honey and discover the story behind Die Maronibiene."
+            ],
+            "Zur Startseite": [
+                "Back to the home page"
+            ]
+        }
+    }
+}

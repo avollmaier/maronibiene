@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { chromium, expect } = require('@playwright/test');
 const project = process.env.KG_RESTORE_PROJECT;
-if (!/^kastaniengold-restore-restore-[a-z0-9]+$/.test(project || '')) throw new Error('Explicit disposable project required.');
+if (!/^maronibiene-restore-restore-[a-z0-9]+$/.test(project || '')) throw new Error('Explicit disposable project required.');
 function fixture(action) {
     const args = ['compose', '--env-file', '.env', '-f', 'compose.restore.yaml', '-p', project, 'run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/checkout-rehearsal.php', action];
     return JSON.parse(execFileSync('docker', args, { encoding: 'utf8' }).trim());

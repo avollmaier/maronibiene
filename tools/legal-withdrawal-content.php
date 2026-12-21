@@ -28,7 +28,7 @@ function kg_withdrawal_policy_content(): string {
     $html .= kg_h( 'Hinweis zu Honig und Grußkarte' );
     $html .= kg_p( 'Wir schließen das Widerrufsrecht hier nicht pauschal für Lebensmittel oder Geschenkbestellungen aus. Ob eine gesetzliche Ausnahme für ein konkretes Produkt greift, muss anhand des tatsächlichen Produkts und seiner Verpackung geprüft werden. Ein Grußtext führt in diesem Entwurf nicht zum Ausschluss für die gesamte Geschenkbox.' );
     $html .= '<!-- wp:heading {"level":2,"anchor":"elektronischer-widerruf"} --><h2 class="wp-block-heading" id="elektronischer-widerruf">Elektronische Erklärung</h2><!-- /wp:heading -->';
-    $html .= '<!-- wp:shortcode -->[kastaniengold_withdrawal]<!-- /wp:shortcode -->';
+    $html .= '<!-- wp:shortcode -->[maronibiene_withdrawal]<!-- /wp:shortcode -->';
     $html .= '<!-- wp:group {"className":"kg-withdrawal-model","layout":{"type":"default"}} --><div class="wp-block-group kg-withdrawal-model">';
     $html .= kg_h( 'Muster-Widerrufsformular' );
     // Official statutory form wording; only the required operator fields filled.

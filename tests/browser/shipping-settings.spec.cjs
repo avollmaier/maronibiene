@@ -4,7 +4,7 @@ const fs = require('fs');
 test('Post package capacities are editable in native WooCommerce settings', async ({ page }) => {
     const password = fs.readFileSync('.env', 'utf8').match(/^ADMIN_PASSWORD=(.+)$/m)[1].trim();
     await page.goto('/wp-login.php');
-    await page.locator('#user_login').fill('kastaniengold-local');
+    await page.locator('#user_login').fill('maronibiene-local');
     await page.locator('#user_pass').fill(password);
     await page.locator('#wp-submit').click();
     await expect(page).toHaveURL(/wp-admin/);
@@ -13,7 +13,7 @@ test('Post package capacities are editable in native WooCommerce settings', asyn
     await page.goto('/wp-admin/admin.php?page=wc-settings&tab=shipping');
     const baseline = [...errors];
     errors.length = 0;
-    await page.goto('/wp-admin/admin.php?page=wc-settings&tab=shipping&section=kastaniengold_post');
+    await page.goto('/wp-admin/admin.php?page=wc-settings&tab=shipping&section=maronibiene_post');
     for (const label of ['Glasplätze PM 45', 'Glasplätze PM 70', 'Glasplätze PM 120', 'Glasplätze je Geschenkbox', 'Bruttogewicht je Glasplatz (kg)', 'Karton und Polsterung je Paket (kg)']) {
         await expect(page.getByLabel(label, { exact: true })).toBeVisible();
         await expect(page.getByLabel(label, { exact: true })).toBeEditable();

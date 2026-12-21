@@ -1,13 +1,13 @@
 <?php
 /** Restore missing files of known seed attachments without replacing media records. */
-namespace Kastaniengold\Setup;
+namespace Maronibiene\Setup;
 
 function repair_seed_media( string $assets ): void {
     require_once ABSPATH . 'wp-admin/includes/image.php';
     $uploads = wp_upload_dir();
     if ( $uploads['error'] ) { \WP_CLI::error( $uploads['error'] ); }
-    $media = get_option( 'kastaniengold_seed_media', array() );
-    foreach ( array( 'logo-original.png', 'honigduo-produkt.png', 'geschenkbox-produkt.png', 'kastanienhonig-produkt.png', 'bluetenhonig-produkt.png', 'kastanien.png', 'alois.jpg', 'nina.jpg', 'bienenwabe.jpg' ) as $source_name ) {
+    $media = get_option( 'maronibiene_seed_media', array() );
+    foreach ( array( 'logo-original.png', 'ernte.png', 'honigduo-produkt.png', 'geschenkbox-produkt.png', 'kastanienhonig-produkt.png', 'bluetenhonig-produkt.png', 'kastanien.png', 'alois.jpg', 'nina.jpg', 'bienenwabe.jpg' ) as $source_name ) {
         $key = pathinfo( $source_name, PATHINFO_FILENAME );
         $id = (int) ( $media[ $key ] ?? 0 );
         if ( ! $id || 'attachment' !== get_post_type( $id ) ) { continue; }

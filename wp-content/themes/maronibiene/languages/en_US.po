@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Language: en_US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: maronibiene\n"
+
+#: functions.php:106
+msgid "Hauptnavigation"
+msgstr "Main navigation"
+
+#. translators: %d: Number of buyer-facing cart items, excluding internal set
+#. components.
+#: patterns/cart-link.php:10 assets/site.js:18
+#, php-format, js-format
+msgid "%d Artikel"
+msgid_plural "%d Artikel"
+msgstr[0] "%d item"
+msgstr[1] "%d items"
+
+#. translators: %d: Number of buyer-facing cart items, excluding internal set
+#. components.
+#: patterns/cart-link.php:10 assets/site.js:18
+msgid "leer"
+msgstr "empty"
+
+#: patterns/cart-link.php:13
+msgid "Warenkorb"
+msgstr "Cart"
+
+#: patterns/footer.php:19
+msgid "Unser Honig"
+msgstr "Our honey"
+
+#: patterns/footer.php:20
+msgid "Kastanien selber sammeln"
+msgstr "Collect your own chestnuts"
+
+#: patterns/footer.php:21
+msgid "Über uns"
+msgstr "About us"
+
+#: patterns/footer.php:25
+msgid "Geschenke & Grußkarten"
+msgstr "Gifts & greeting cards"
+
+#: patterns/footer.php:26
+msgid "Versand & Zahlung"
+msgstr "Shipping & payment"
+
+#: patterns/footer.php:27
+msgid "Vertrag widerrufen"
+msgstr "Withdraw from contract"
+
+#: patterns/footer.php:30
+msgid "Die Maronibiene · Südsteiermark"
+msgstr "Die Maronibiene · Southern Styria"
+
+#: patterns/footer.php:31
+msgid "Impressum"
+msgstr "Legal notice"
+
+#: patterns/footer.php:31
+msgid "Datenschutz"
+msgstr "Privacy"
+
+#: patterns/footer.php:31
+msgid "Widerruf"
+msgstr "Withdrawal"
+
+#: patterns/language-switcher.php:14
+msgid "Sprache wählen"
+msgstr "Choose language"
+
+#: patterns/mobile-tabs.php:12
+msgid "Honig"
+msgstr "Honey"
+
+#: patterns/mobile-tabs.php:13
+msgid "Kastanien"
+msgstr "Chestnuts"
+
+#: patterns/not-found.php:8
+msgid "SEITE NICHT GEFUNDEN"
+msgstr "PAGE NOT FOUND"
+
+#: patterns/not-found.php:9
+msgid "Hier sind wir<br>noch nicht gelandet."
+msgstr "We haven’t landed<br>here yet."
+
+#: patterns/not-found.php:10
+msgid "Diese Seite gibt es nicht oder sie wurde verschoben. Unseren Honig und die Geschichte von „Die Maronibiene“ findest du auf der Startseite."
+msgstr "This page doesn’t exist or has moved. Visit our home page to explore our honey and discover the story behind Die Maronibiene."
+
+#: patterns/not-found.php:11
+msgid "Zur Startseite"
+msgstr "Back to the home page"

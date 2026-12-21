@@ -1,6 +1,6 @@
 <?php
 /** Isolated local HTTP booking fixture, never changes existing dates. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST ) { WP_CLI::error( 'Local fixture only.' ); }
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'db' !== DB_HOST ) { WP_CLI::error( 'Local fixture only.' ); }
 $action = $args[0] ?? '';
 $id = (int) ( $args[1] ?? 0 );
 if ( 'create' === $action ) {

@@ -1,6 +1,6 @@
 <?php
 /** A repeat import must preserve every existing page, product and media record. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME ) {
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME ) {
     WP_CLI::error( 'Unexpected database/environment.' );
 }
 $snapshot = static function () {
@@ -14,7 +14,7 @@ $snapshot = static function () {
 $before = $snapshot();
 require __DIR__ . '/seed-site.php';
 if ( $before !== $snapshot() ) { WP_CLI::error( 'Repeat import changed existing data.' ); }
-$media = get_option( 'kastaniengold_seed_media' );
+$media = get_option( 'maronibiene_seed_media' );
 $original = wp_get_original_image_path( $media['logo-original'] );
 if ( hash_file( 'sha256', '/project/design/assets/logo-original.png' ) !== hash_file( 'sha256', $original ) ) { WP_CLI::error( 'Logo differs from original.' ); }
 WP_CLI::success( 'Repeat import preserved all existing content, product data and media. Logo matches original bytes.' );

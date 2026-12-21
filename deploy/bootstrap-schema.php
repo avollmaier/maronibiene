@@ -2,7 +2,7 @@
 /** Native, additive schema installation for a shop owned by this bootstrap. */
 if ( 'cli' !== PHP_SAPI || ! defined( 'WP_CLI' ) || ! WP_CLI ) { exit( 1 ); }
 global $wpdb;
-$marker = $wpdb->prefix . 'kg_deploy_bootstrap';
+$marker = $wpdb->prefix . 'maronibiene_deploy_bootstrap';
 if ( ! in_array( $wpdb->get_var( "SELECT state FROM `$marker` WHERE id = 1" ), array( 'pending', 'complete' ), true ) ) { WP_CLI::error( 'Not a deployment-owned installation.' ); }
 if ( ! class_exists( 'WC_Install' ) ) { WP_CLI::error( 'WooCommerce must be active before schema installation.' ); }
 // Run after a fresh process has loaded all plugins and WooCommerce initialized

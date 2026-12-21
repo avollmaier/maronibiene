@@ -1,6 +1,6 @@
 <?php
 /** Shared editorial source for the editable homepage FAQ; no prices or shipping fees. */
-namespace Kastaniengold\Setup;
+namespace Maronibiene\Setup;
 
 function home_faq_copy( array $urls ): array {
     $gift = esc_url( $urls['geschenkbox'] );

@@ -1,6 +1,6 @@
 <?php
 /** Native order rehearsal using fixtures in the disposable clone ONLY. */
-if ( 'staging' !== wp_get_environment_type() || 'kastaniengold_restore' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8091' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected target; order rehearsal refused.' ); }
+if ( 'staging' !== wp_get_environment_type() || 'maronibiene_restore' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8091' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected target; order rehearsal refused.' ); }
 if ( ! function_exists( 'wc_get_orders' ) ) { WP_CLI::error( 'WooCommerce required.' ); }
 $action = $args[0] ?? '';
 if ( 'setup' === $action ) {
@@ -19,9 +19,9 @@ if ( 'setup' === $action ) {
         $product->save();
         $ids[] = $product->get_id();
         if ( 2 === $index ) {
-            $product->update_meta_data( '_kastaniengold_bundle', 'yes' );
-            $product->update_meta_data( '_kastaniengold_components', array( $ids[0] => 1, $ids[1] => 1 ) );
-            $product->update_meta_data( '_kastaniengold_gift_box', 'yes' );
+            $product->update_meta_data( '_maronibiene_bundle', 'yes' );
+            $product->update_meta_data( '_maronibiene_components', array( $ids[0] => 1, $ids[1] => 1 ) );
+            $product->update_meta_data( '_maronibiene_gift_box', 'yes' );
             $product->save();
         }
     }
@@ -42,8 +42,8 @@ if ( 'inspect' === $action ) {
             'total' => $order->get_total(), 'payment_method' => $order->get_payment_method(),
             'billing_country' => $order->get_billing_country(), 'shipping_country' => $order->get_shipping_country(),
             'billing_name' => $order->get_billing_first_name(), 'shipping_name' => $order->get_shipping_first_name(),
-            'gift' => \Kastaniengold\Core\Gifts::order_data( $order ),
-            'legal_snapshot' => is_array( $order->get_meta( '_kastaniengold_legal_documents' ) ),
+            'gift' => \Maronibiene\Core\Gifts::order_data( $order ),
+            'legal_snapshot' => is_array( $order->get_meta( '_maronibiene_legal_documents' ) ),
             'hpos' => \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled(),
         );
     }

@@ -61,8 +61,8 @@ foreach ($paymentPlugin in @(@('woocommerce-payments', '11.1.0'), @('woocommerce
     }
     Invoke-Compose @('run', '--rm', '-T', 'cli', 'plugin', 'activate', $paymentPlugin[0])
 }
-Invoke-Compose @('run', '--rm', '-T', 'cli', 'plugin', 'activate', 'kastaniengold-core')
-Invoke-Compose @('run', '--rm', '-T', 'cli', 'theme', 'activate', 'kastaniengold')
+Invoke-Compose @('run', '--rm', '-T', 'cli', 'plugin', 'activate', 'maronibiene-core')
+Invoke-Compose @('run', '--rm', '-T', 'cli', 'theme', 'activate', 'maronibiene')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'language', 'core', 'install', 'de_AT', '--activate')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'language', 'plugin', 'install', 'woocommerce', 'de_DE')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/configure-local.php')
@@ -85,4 +85,4 @@ Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/apply-
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/seed-translations.php')
 Invoke-Compose @('run', '--rm', '-T', 'cli', 'eval-file', '/project/tools/configure-payment-preview.php')
 Write-Host 'Website: http://localhost:8080 | Mailpit: http://localhost:8025'
-Write-Host 'Admin: kastaniengold-local | Passwort: ADMIN_PASSWORD in der ignorierten .env'
+Write-Host 'Admin: maronibiene-local | Passwort: ADMIN_PASSWORD in der ignorierten .env'

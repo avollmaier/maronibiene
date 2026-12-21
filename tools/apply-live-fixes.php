@@ -1,8 +1,8 @@
 <?php
 /** Reviewed, reversible upgrade of known setup content in the owned shop. */
-$local = 'local' === wp_get_environment_type() && 'kastaniengold_local' === DB_NAME && 'http://localhost:8080' === get_option( 'home' );
-if ( ! $local && ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) && ! defined( 'KASTANIENGOLD_DEPLOY_UPGRADING' ) ) { WP_CLI::error( 'Unexpected live-fix target.' ); }
-if ( get_option( 'kastaniengold_live_fixes_version' ) === '2026-10-08.2' ) { return; }
+$local = 'local' === wp_get_environment_type() && 'maronibiene_local' === DB_NAME && 'http://localhost:8080' === get_option( 'home' );
+if ( ! $local && ! defined( 'MARONIBIENE_DEPLOY_INITIALIZING' ) && ! defined( 'MARONIBIENE_DEPLOY_UPGRADING' ) ) { WP_CLI::error( 'Unexpected live-fix target.' ); }
+if ( get_option( 'maronibiene_live_fixes_version' ) === '2026-10-08.2' ) { return; }
 require_once __DIR__ . '/live-release-copy.php';
 $replacements = kg_live_release_copy();
 foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => -1 ) ) as $page ) {
@@ -41,8 +41,8 @@ if ( $sample && 'publish' === $sample->post_status && hash_equals( 'fe535939717f
     if ( is_wp_error( $result ) ) { WP_CLI::error( $result->get_error_message() ); }
 }
 $seo = array(
-    'versand-zahlung' => array( 'Lieferung nach Österreich und Deutschland. Versandkosten, Zahlungsarten und Hinweise zum Versand von Geschenkboxen bei Kastaniengold.', 'Lieferung in unterstützte EU-Länder. Versandkosten, Post-Laufzeiten, Zahlungsarten und Geschenkversand bei Kastaniengold.' ),
-    'datenschutz' => array( 'Informationen zur Verarbeitung von Bestell-, Kontakt- und Anmeldedaten bei Kastaniengold. Diese Fassung ist vor Veröffentlichung fachlich zu prüfen.', 'Informationen zur Verarbeitung von Bestell-, Kontakt- und Anmeldedaten sowie zu Zahlungen und Hosting bei Kastaniengold.' ),
+    'versand-zahlung' => array( 'Lieferung nach Österreich und Deutschland. Versandkosten, Zahlungsarten und Hinweise zum Versand von Geschenkboxen bei Maronibiene.', 'Lieferung in unterstützte EU-Länder. Versandkosten, Post-Laufzeiten, Zahlungsarten und Geschenkversand bei „Die Maronibiene“.' ),
+    'datenschutz' => array( 'Informationen zur Verarbeitung von Bestell-, Kontakt- und Anmeldedaten bei Maronibiene. Diese Fassung ist vor Veröffentlichung fachlich zu prüfen.', 'Informationen zur Verarbeitung von Bestell-, Kontakt- und Anmeldedaten sowie zu Zahlungen und Hosting bei „Die Maronibiene“.' ),
     'widerruf' => array( 'Informationen zum Rücktritt vom Onlinekauf und zur elektronischen Erklärung. Rechtstextentwurf zur Prüfung vor Veröffentlichung.', 'Informationen zum Widerruf beim Onlinekauf, zur Rücksendung und zur elektronischen Widerrufserklärung.' ),
 );
 foreach ( $seo as $slug => $copy ) {
@@ -54,5 +54,5 @@ foreach ( $seo as $slug => $copy ) {
 }
 if ( function_exists( 'tsf' ) ) { tsf()->sitemap()->cache()->clear_sitemap_caches(); }
 if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }
-update_option( 'kastaniengold_live_fixes_version', '2026-10-08.2', false );
+update_option( 'maronibiene_live_fixes_version', '2026-10-08.2', false );
 WP_CLI::success( 'Live copy, checkout information, privacy target and sample-page publication repaired; previous content saved.' );

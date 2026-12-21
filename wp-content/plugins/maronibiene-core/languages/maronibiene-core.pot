@@ -1,0 +1,831 @@
+# Copyright (C) 2026 
+# This file is distributed under the same license as the Maronibiene Core plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Maronibiene Core 0.5.14\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/maronibiene-core\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-04T14:18:39+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: maronibiene-core\n"
+
+#. Plugin Name of the plugin
+#: maronibiene-core.php
+msgid "Maronibiene Core"
+msgstr ""
+
+#. Description of the plugin
+#: maronibiene-core.php
+msgid "Fachliche Erweiterungen und Produktvorschau für den Maronibiene-Shop."
+msgstr ""
+
+#: blocks/product-grid/render.php:5
+msgid "Die Produktauswahl ist derzeit nicht verfügbar."
+msgstr ""
+
+#: blocks/product-grid/render.php:13
+msgid "Produktauswahl"
+msgstr ""
+
+#: blocks/product-grid/render.php:14
+msgid "Alles"
+msgstr ""
+
+#: blocks/product-grid/render.php:14
+#: product-fields.php:9
+msgid "Einzelgläser"
+msgstr ""
+
+#: blocks/product-grid/render.php:14
+#: product-fields.php:9
+msgid "Duos & Geschenke"
+msgstr ""
+
+#. translators: %s: product name.
+#: blocks/product-grid/render.php:26
+#, php-format
+msgid "%s ansehen"
+msgstr ""
+
+#: blocks/product-grid/render.php:35
+msgid "Ansehen"
+msgstr ""
+
+#: bundles.php:55
+msgid "Dieses Set ist derzeit nicht verfügbar. Bitte wähle verfügbare Einzelgläser."
+msgstr ""
+
+#: bundles.php:61
+msgid "Für diese Menge reichen die verfügbaren Gläser nicht aus. Bitte reduziere die Menge."
+msgstr ""
+
+#: bundles.php:117
+msgid "Ein Set ist nicht mehr verfügbar. Bitte ändere deinen Warenkorb."
+msgstr ""
+
+#: bundles.php:125
+msgid "Das Set konnte nicht vollständig zusammengestellt werden. Bitte ändere deinen Warenkorb."
+msgstr ""
+
+#: bundles.php:132
+msgid "Die Menge der Einzelgläser und Sets übersteigt den verfügbaren Bestand. Bitte reduziere die Menge."
+msgstr ""
+
+#: gifts.php:40
+msgid "Bitte prüfe deine Geschenkangaben."
+msgstr ""
+
+#: gifts.php:44
+msgid "Bitte wähle gültige Geschenkoptionen."
+msgstr ""
+
+#: gifts.php:50
+msgid "Die Grußkarte muss gültigen Klartext enthalten."
+msgstr ""
+
+#: gifts.php:54
+#: blocks/gift-message/frontend.js:57
+#: gift-options.js:20
+msgid "Deine Nachricht darf höchstens 240 Zeichen enthalten."
+msgstr ""
+
+#: gifts.php:54
+msgid "Der Absender darf höchstens 80 Zeichen enthalten."
+msgstr ""
+
+#: gifts.php:103
+msgid "Bitte ergänze die Lieferadresse des Empfängers und deine Rechnungsdaten samt E-Mail-Adresse."
+msgstr ""
+
+#: gifts.php:137
+msgid "Geschenk an einen Freund"
+msgstr ""
+
+#: gifts.php:137
+msgid "Geschenkbox für mich"
+msgstr ""
+
+#: gifts.php:139
+#: gifts.php:272
+#: blocks/gift-message/frontend.js:60
+#: gift-options.js:21
+msgid "Leere Karte zum Selbstbeschriften"
+msgstr ""
+
+#: gifts.php:140
+msgid "Von: "
+msgstr ""
+
+#: gifts.php:141
+msgid "Keine Grußkarte"
+msgstr ""
+
+#: gifts.php:143
+msgid "Deine Geschenkangaben"
+msgstr ""
+
+#: gifts.php:152
+#: gifts.php:257
+msgid "Für dich oder zum Verschenken?"
+msgstr ""
+
+#: gifts.php:152
+#: gifts.php:258
+msgid "Für mich"
+msgstr ""
+
+#: gifts.php:152
+#: gifts.php:258
+msgid "An einen Freund"
+msgstr ""
+
+#: gifts.php:153
+msgid "Eine Grußkarte dazulegen (kostenlos)"
+msgstr ""
+
+#: gifts.php:154
+msgid "Von"
+msgstr ""
+
+#: gifts.php:154
+#: gifts.php:270
+msgid "Von (optional)"
+msgstr ""
+
+#: gifts.php:207
+msgid "Packliste und Grußkarte öffnen"
+msgstr ""
+
+#: gifts.php:222
+#: gifts.php:242
+msgid "Kein Zugriff auf diese Packliste."
+msgstr ""
+
+#: gifts.php:225
+msgid "Bestellung nicht gefunden."
+msgstr ""
+
+#. translators: %s: WooCommerce order number.
+#: gifts.php:229
+#, php-format
+msgid "Packliste · Bestellung %s"
+msgstr ""
+
+#: gifts.php:230
+msgid "Packliste"
+msgstr ""
+
+#: gifts.php:231
+msgid "Lieferadresse"
+msgstr ""
+
+#: gifts.php:231
+msgid "Einpacken"
+msgstr ""
+
+#: gifts.php:238
+msgid "Eine Karte pro Bestellung. Rechnungs-/Versandprozess gesondert prüfen."
+msgstr ""
+
+#: gifts.php:238
+msgid "Drucken"
+msgstr ""
+
+#: gifts.php:245
+msgid "Geschenkbox mit optionaler Grußkarte"
+msgstr ""
+
+#: gifts.php:262
+msgid "Eine Lieferadresse und höchstens eine Karte pro Bestellung, auch bei mehreren Boxen. Für unterschiedliche Empfänger bestelle bitte getrennt."
+msgstr ""
+
+#: gifts.php:263
+msgid "Das ganze Paket geht an deinen Freund. Im Checkout gehören die Lieferdaten zum Empfänger, Rechnungsdaten und E-Mail-Adresse zu dir."
+msgstr ""
+
+#: gifts.php:264
+msgid "Eine Grußkarte dazulegen · kostenlos"
+msgstr ""
+
+#: gifts.php:265
+msgid "Ohne Nachricht bleibt die Karte zum Selbstbeschriften leer."
+msgstr ""
+
+#: gifts.php:267
+#: blocks/gift-message/frontend.js:54
+msgid "Deine Nachricht (optional)"
+msgstr ""
+
+#: gifts.php:272
+#: blocks/gift-message/frontend.js:59
+msgid "Deine Grußkarte"
+msgstr ""
+
+#: gifts.php:272
+#: blocks/gift-message/frontend.js:61
+#: gift-options.js:22
+msgid "Von "
+msgstr ""
+
+#: gifts.php:275
+msgid "Geschenkangaben speichern"
+msgstr ""
+
+#: gifts.php:296
+msgid "Bitte lade die Produktseite neu und prüfe deine Geschenkangaben."
+msgstr ""
+
+#: harvest-bookings.php:8
+msgid "Sammeltage"
+msgstr ""
+
+#: harvest-bookings.php:8
+#: harvest-bookings.php:105
+msgid "Sammeltag"
+msgstr ""
+
+#: harvest-bookings.php:8
+msgid "Sammeltag anlegen"
+msgstr ""
+
+#: harvest-bookings.php:8
+msgid "Sammeltag bearbeiten"
+msgstr ""
+
+#: harvest-bookings.php:12
+msgid "Anmeldungen"
+msgstr ""
+
+#: harvest-bookings.php:12
+msgid "Anmeldung"
+msgstr ""
+
+#: harvest-bookings.php:22
+msgid "Termin und Plätze"
+msgstr ""
+
+#: harvest-bookings.php:24
+msgid "Beginn"
+msgstr ""
+
+#: harvest-bookings.php:25
+msgid "Maximale Personenzahl"
+msgstr ""
+
+#: harvest-bookings.php:26
+msgid "Treffpunkt"
+msgstr ""
+
+#: harvest-bookings.php:27
+msgid "Nur veröffentlichte zukünftige Termine mit freien Plätzen erscheinen im Formular."
+msgstr ""
+
+#: harvest-bookings.php:57
+msgid "Bitte prüfe deine Angaben."
+msgstr ""
+
+#: harvest-bookings.php:61
+msgid "Der Termin wird gerade geprüft. Bitte versuche es noch einmal."
+msgstr ""
+
+#: harvest-bookings.php:66
+msgid "Für diesen Termin sind nicht genügend Plätze frei."
+msgstr ""
+
+#: harvest-bookings.php:71
+msgid "Unter dieser E-Mail-Adresse liegt bereits eine Anmeldung für diesen Termin vor. Für Änderungen ruf uns bitte an."
+msgstr ""
+
+#: harvest-bookings.php:84
+msgid "Danke. Deine Anmeldung ist bei uns eingelangt. Die Bestätigung ist per E-Mail unterwegs."
+msgstr ""
+
+#: harvest-bookings.php:85
+msgid "Bitte prüfe deine Angaben und versuche es noch einmal."
+msgstr ""
+
+#: harvest-bookings.php:86
+msgid "Dein Platz ist vorgemerkt, aber die Bestätigungsmail konnte nicht versendet werden. Bitte ruf uns an. Melde dich nicht erneut an."
+msgstr ""
+
+#. translators: %d: Number of available places for this collection day.
+#: harvest-bookings.php:94
+#, php-format
+msgid "%d Platz frei"
+msgid_plural "%d Plätze frei"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of available places for this collection day.
+#: harvest-bookings.php:94
+msgid "Ausgebucht"
+msgstr ""
+
+#: harvest-bookings.php:95
+msgid "Für diesen Termin anmelden"
+msgstr ""
+
+#: harvest-bookings.php:100
+msgid "Derzeit gibt es keine buchbaren Sammeltage. Neue Termine erscheinen hier, sobald sie feststehen."
+msgstr ""
+
+#: harvest-bookings.php:105
+msgid "Termin auswählen"
+msgstr ""
+
+#: harvest-bookings.php:106
+#: withdrawal.php:24
+msgid "Vor- und Nachname"
+msgstr ""
+
+#: harvest-bookings.php:106
+#: harvest-bookings.php:156
+#: privacy.php:22
+msgid "Personen"
+msgstr ""
+
+#: harvest-bookings.php:107
+#: harvest-bookings.php:156
+#: privacy.php:22
+msgid "E-Mail-Adresse"
+msgstr ""
+
+#: harvest-bookings.php:107
+msgid "Telefon (optional)"
+msgstr ""
+
+#: harvest-bookings.php:108
+msgid "Ich bin einverstanden, dass meine Angaben zur Organisation dieses Sammeltags verarbeitet werden."
+msgstr ""
+
+#: harvest-bookings.php:108
+msgid "Datenschutz"
+msgstr ""
+
+#: harvest-bookings.php:109
+msgid "Platz verbindlich anfragen"
+msgstr ""
+
+#: harvest-bookings.php:115
+msgid "Beginn (Wien)"
+msgstr ""
+
+#: harvest-bookings.php:116
+msgid "Anzeige auf der Website"
+msgstr ""
+
+#: harvest-bookings.php:121
+msgid "Datum fehlt oder ist ungültig"
+msgstr ""
+
+#: harvest-bookings.php:123
+msgid "Nicht veröffentlicht"
+msgstr ""
+
+#: harvest-bookings.php:124
+msgid "Beginn fehlt oder ist ungültig"
+msgstr ""
+
+#: harvest-bookings.php:125
+msgid "Vergangener Termin"
+msgstr ""
+
+#: harvest-bookings.php:126
+msgid "Treffpunkt fehlt"
+msgstr ""
+
+#: harvest-bookings.php:127
+msgid "Personenzahl fehlt"
+msgstr ""
+
+#: harvest-bookings.php:128
+msgid "Sichtbar und buchbar"
+msgstr ""
+
+#: harvest-bookings.php:128
+msgid "Sichtbar · ausgebucht"
+msgstr ""
+
+#. translators: 1: participant name, 2: number of people, 3: date/time, 4: meeting point.
+#: harvest-bookings.php:144
+msgid "Deine Anmeldung zum Kastaniensammeln"
+msgstr ""
+
+#. translators: 1: participant name, 2: number of people, 3: date/time, 4: meeting point.
+#: harvest-bookings.php:144
+#, php-format
+msgid ""
+"Hallo %1$s,\n"
+"\n"
+"wir haben deine Anmeldung für %2$d Person(en) am %3$s erhalten. Treffpunkt: %4$s.\n"
+"\n"
+"Wir melden uns, falls sich wetterbedingt etwas ändert.\n"
+"\n"
+"Alois & Nina"
+msgstr ""
+
+#: harvest-bookings.php:145
+msgid "Neue Sammeltag-Anmeldung"
+msgstr ""
+
+#: harvest-bookings.php:154
+msgid "Anmeldedaten"
+msgstr ""
+
+#: harvest-bookings.php:156
+#: privacy.php:22
+msgid "Name"
+msgstr ""
+
+#: harvest-bookings.php:156
+#: privacy.php:22
+msgid "Telefon"
+msgstr ""
+
+#: harvest-bookings.php:156
+#: privacy.php:23
+#: withdrawal.php:77
+msgid "Bestätigungsmail"
+msgstr ""
+
+#: harvest-bookings.php:156
+#: privacy.php:23
+#: withdrawal.php:77
+msgid "Betreibermail"
+msgstr ""
+
+#: harvest-bookings.php:159
+msgid "Eine Anmeldung im Papierkorb gibt ihre Plätze frei. Wiederherstellen nur nach Prüfung der freien Plätze."
+msgstr ""
+
+#: maronibiene-core.php:35
+msgid "Maronibiene Core benötigt WooCommerce für die Shopfunktionen."
+msgstr ""
+
+#: post-shipping-method.php:9
+msgid "Die Maronibiene · Post-Paketstufen"
+msgstr ""
+
+#: post-shipping-method.php:10
+msgid "Mengenabhängige Post-Tarife. Standardannahmen: 500-g-Glas samt Deckel 0,75 kg, Karton und Polsterung 0,75 kg; 2/6/12 Glasplätze. Beispielkartons: 30 × 20 × 15, 40 × 30 × 25 und 60 × 40 × 30 cm. Mit tatsächlichen Kartons abgleichen. Geschenkboxen benötigen standardmäßig vier Plätze und bleiben zusammen."
+msgstr ""
+
+#: post-shipping-method.php:17
+#: privacy.php:28
+msgid "Bezeichnung"
+msgstr ""
+
+#: post-shipping-method.php:17
+msgid "Österreichische Post"
+msgstr ""
+
+#: post-shipping-method.php:18
+msgid "Steuerstatus"
+msgstr ""
+
+#: post-shipping-method.php:18
+msgid "Steuerpflichtig"
+msgstr ""
+
+#: post-shipping-method.php:18
+msgid "Keine"
+msgstr ""
+
+#: post-shipping-method.php:21
+msgid "Post-Preis inklusive Maut; Steuerbehandlung entsprechend der Shopkonfiguration prüfen."
+msgstr ""
+
+#: post-shipping-method.php:32
+msgid "Bitte positive Werte und ganze Paketkapazitäten eingeben."
+msgstr ""
+
+#: post-shipping-method.php:39
+msgid "Bitte einen gültigen Versandpreis eingeben."
+msgstr ""
+
+#: post-shipping.php:96
+msgid "Bitte wähle ein unterstütztes EU-Lieferland."
+msgstr ""
+
+#: post-shipping.php:98
+msgid "An diese Postleitzahl liefern wir mit der Post-Paketmarke nicht. Bitte wähle eine Lieferadresse im unterstützten EU-Gebiet."
+msgstr ""
+
+#: privacy.php:22
+msgid "Termin-ID"
+msgstr ""
+
+#: privacy.php:23
+msgid "Vertragsreferenz"
+msgstr ""
+
+#: privacy.php:23
+msgid "Erklärung"
+msgstr ""
+
+#: privacy.php:23
+msgid "Eingang (UTC)"
+msgstr ""
+
+#: privacy.php:23
+msgid "Eingangsbestätigung"
+msgstr ""
+
+#: privacy.php:23
+msgid "Bestellzuordnung"
+msgstr ""
+
+#: privacy.php:28
+msgid "Erstellt (UTC)"
+msgstr ""
+
+#: privacy.php:28
+msgid "Status"
+msgstr ""
+
+#: privacy.php:29
+msgid "Löschfreigabe"
+msgstr ""
+
+#: privacy.php:29
+#: privacy.php:85
+msgid "Ja"
+msgstr ""
+
+#: privacy.php:29
+#: privacy.php:85
+msgid "Nein"
+msgstr ""
+
+#: privacy.php:34
+msgid "Sammeltag-Anmeldungen"
+msgstr ""
+
+#: privacy.php:34
+#: withdrawal.php:8
+msgid "Rücktrittserklärungen"
+msgstr ""
+
+#: privacy.php:46
+msgid "Ein freigegebener Datensatz konnte nicht gelöscht werden. Bitte manuell prüfen."
+msgstr ""
+
+#: privacy.php:52
+msgid "Verbleibende Anmeldungen oder Rücktrittserklärungen benötigen eine Prüfung und Löschfreigabe im jeweiligen Datensatz. Aufbewahrungspflichten und laufende Termine beachten."
+msgstr ""
+
+#: privacy.php:59
+#: privacy.php:63
+msgid "Maronibiene-Anmeldungen und Rücktritt"
+msgstr ""
+
+#: privacy.php:69
+msgid "Datenschutz: Löschfreigabe"
+msgstr ""
+
+#: privacy.php:72
+msgid "Diesen Datensatz nach Prüfung zur endgültigen Löschung über WordPress freigeben."
+msgstr ""
+
+#: privacy.php:72
+msgid "Die Freigabe löscht noch nichts. Eine ausgeführte Löschanfrage entfernt auch Titel, Kontaktdaten und Kopie dauerhaft. Bei einer Anmeldung werden die reservierten Plätze frei. Erst laufende Vorgänge und Aufbewahrungspflichten prüfen."
+msgstr ""
+
+#: privacy.php:85
+msgid "Grußkarte gewählt"
+msgstr ""
+
+#: privacy.php:86
+msgid "Grußkartentext"
+msgstr ""
+
+#: privacy.php:86
+msgid "Kartenabsender"
+msgstr ""
+
+#: privacy.php:86
+msgid "Geschenkmodus"
+msgstr ""
+
+#: product-fields.php:7
+msgid "Maronibiene: Bildhinweis"
+msgstr ""
+
+#: product-fields.php:8
+msgid "Maronibiene: Inhalt"
+msgstr ""
+
+#: product-fields.php:8
+msgid "Zum Beispiel: 1 Glas · 500 g"
+msgstr ""
+
+#: product-fields.php:9
+msgid "Maronibiene: Produktgruppe"
+msgstr ""
+
+#: product-fields.php:9
+msgid "Nicht in der Startauswahl"
+msgstr ""
+
+#: product-fields.php:10
+msgid "Noch nicht fachlich freigegeben"
+msgstr ""
+
+#: product-fields.php:10
+msgid "Interne Prüfangabe für Produktdaten, Preis, Verpackung und Kennzeichnung. Kein öffentlicher Testhinweis und keine Zahlungsfreischaltung."
+msgstr ""
+
+#: product-information.php:10
+msgid "Honig"
+msgstr ""
+
+#: product-information.php:25
+msgid "Die Maronibiene · Südsteiermark"
+msgstr ""
+
+#: product-information.php:35
+msgid "Das bekommst du"
+msgstr ""
+
+#: product-information.php:50
+msgid "Fragen zum Honig"
+msgstr ""
+
+#: product-information.php:52
+msgid "Woher kommt der Honig?"
+msgstr ""
+
+#: product-information.php:52
+msgid "Unsere Bienenstände liegen in den Bezirken Leibnitz und Deutschlandsberg in der Südsteiermark. Der Honig kommt von den Bienenvölkern, die wir selbst betreuen. Die Sortenbeschreibung beim jeweiligen Produkt hilft dir, zwischen kräftig-herbem Kastanienhonig und mild-blumigem Blütenhonig zu wählen."
+msgstr ""
+
+#: product-information.php:53
+msgid "Was bedeutet der Grundpreis?"
+msgstr ""
+
+#: product-information.php:53
+msgid "Der Preis pro Kilogramm hilft dir, unterschiedliche Füllmengen zu vergleichen. Bei einem Set zählt der gesamte Honiginhalt beider Gläser; Glas und Verpackung zählen nicht zur Honigfüllmenge. Du bezahlst den angegebenen Produktpreis für das Glas oder Set. Die Versandkosten kommen im Warenkorb und Checkout dazu."
+msgstr ""
+
+#: product-information.php:63
+msgid "Honig-Nettoinhalt (kg)"
+msgstr ""
+
+#: product-information.php:63
+msgid "Für den berechneten Grundpreis; ohne Glas und Verpackung."
+msgstr ""
+
+#: product-information.php:64
+msgid "Set mit gemeinsamem Glasbestand"
+msgstr ""
+
+#: product-information.php:64
+msgid "Set selbst nicht lagerverwalten. Bestand ausschließlich bei den enthaltenen Gläsern führen."
+msgstr ""
+
+#: product-information.php:68
+msgid "Set-Bestandteile"
+msgstr ""
+
+#: product-information.php:68
+msgid "Produkt-ID:Anzahl, getrennt mit Komma. Nur einfache, lagerverwaltete Gläser ohne Rückstand. Beispiel: 100:1, 101:1."
+msgstr ""
+
+#: product-information.php:87
+msgid "Set-Konfiguration nicht übernommen: gültige lagerverwaltete Einzelgläser angeben und eigene Lagerverwaltung des Sets ausschalten."
+msgstr ""
+
+#: withdrawal.php:8
+msgid "Rücktrittserklärung"
+msgstr ""
+
+#: withdrawal.php:17
+msgid "Deine Rücktrittserklärung ist eingelangt. Eine Kopie wurde an deine E-Mail-Adresse gesendet."
+msgstr ""
+
+#: withdrawal.php:18
+msgid "Bitte prüfe deine Angaben und sende das Formular erneut."
+msgstr ""
+
+#: withdrawal.php:19
+msgid "Deine Rücktrittserklärung ist gespeichert. Die Bestätigungsmail konnte nicht versendet werden. Bitte kontaktiere uns, damit du eine Kopie erhältst."
+msgstr ""
+
+#: withdrawal.php:24
+msgid "Bestellnummer"
+msgstr ""
+
+#: withdrawal.php:25
+msgid "Keine Bestellnummer zur Hand? Du kannst den Vertrag auch mit Rechnungsnummer, Bestelldatum oder den bestellten Artikeln beschreiben."
+msgstr ""
+
+#: withdrawal.php:26
+msgid "E-Mail-Adresse für die Eingangsbestätigung"
+msgstr ""
+
+#: withdrawal.php:27
+msgid "Deine Erklärung"
+msgstr ""
+
+#: withdrawal.php:27
+msgid "Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der in der genannten Bestellung enthaltenen Waren."
+msgstr ""
+
+#: withdrawal.php:28
+msgid "Wenn du nur einen Teil der Bestellung widerrufen möchtest, nenne hier bitte die betroffenen Artikel und Mengen. Prüfe deine Angaben vor dem Absenden."
+msgstr ""
+
+#: withdrawal.php:29
+msgid "Widerruf bestätigen"
+msgstr ""
+
+#. translators: 1: contract reference, 2: customer name.
+#: withdrawal.php:50
+#, php-format
+msgid "Bestellung %1$s · %2$s"
+msgstr ""
+
+#. translators: 1: received date/time with UTC offset, 2: contract reference, 3: customer name, 4: email, 5: statement, 6: receipt ID.
+#: withdrawal.php:53
+#, php-format
+msgid ""
+"Rücktrittserklärung vom %1$s\n"
+"Bestellung: %2$s\n"
+"Name: %3$s\n"
+"E-Mail: %4$s\n"
+"\n"
+"%5$s\n"
+"\n"
+"Eingangs-ID: %6$d"
+msgstr ""
+
+#: withdrawal.php:55
+msgid "Eingangsbestätigung deiner Rücktrittserklärung"
+msgstr ""
+
+#: withdrawal.php:56
+msgid "Neue elektronische Rücktrittserklärung"
+msgstr ""
+
+#: withdrawal.php:74
+msgid "Erklärung und Eingangsbestätigung"
+msgstr ""
+
+#: withdrawal.php:77
+msgid "Automatische Bestellzuordnung"
+msgstr ""
+
+#: withdrawal.php:80
+msgid "Der Eingang verändert weder Zahlung noch Bestellstatus. Rücktritt und Erstattung werden nach Prüfung über WooCommerce bearbeitet."
+msgstr ""
+
+#: blocks/gift-message/frontend.js:43
+#: gift-options.js:32
+msgid "Speichern fehlgeschlagen. Bitte versuche es erneut."
+msgstr ""
+
+#: blocks/gift-message/frontend.js:50
+msgid "Eine Lieferadresse und höchstens eine Karte pro Bestellung. Für unterschiedliche Empfänger bestelle bitte getrennt."
+msgstr ""
+
+#: blocks/gift-message/frontend.js:52
+msgid "Die Lieferadresse gehört deinem Freund. Verwende für die Rechnung deine eigenen Daten und deine E-Mail-Adresse. Falls „Gleiche Adresse für die Rechnung“ gewählt ist, entferne die Auswahl und ergänze deine Rechnungsadresse."
+msgstr ""
+
+#: blocks/gift-message/frontend.js:56
+#: gift-options.js:18
+msgid "Zeichen"
+msgstr ""
+
+#: gift-options.js:29
+msgid "Wird gespeichert …"
+msgstr ""
+
+#: gift-options.js:31
+msgid "Geschenkangaben gespeichert."
+msgstr ""
+
+#: blocks/gift-message/block.json
+msgctxt "block title"
+msgid "Maronibiene Grußkarte"
+msgstr ""
+
+#: blocks/gift-options/block.json
+msgctxt "block title"
+msgid "Maronibiene Geschenkoptionen"
+msgstr ""
+
+#: blocks/product-grid/block.json
+msgctxt "block title"
+msgid "Maronibiene Produktauswahl"
+msgstr ""
+
+#: blocks/product-grid/block.json
+msgctxt "block description"
+msgid "WooCommerce-Produkte mit Sortimentsfiltern. Produktdaten im WooCommerce-Backend pflegen."
+msgstr ""

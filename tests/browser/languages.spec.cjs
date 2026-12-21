@@ -3,14 +3,16 @@ const { test, expect } = require('@playwright/test');
 for (const width of [320, 390, 768, 1440]) {
     test(`English content and compact language controls work without footer overlays at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
-        for (const [path, title] of [['/', 'Honey from'], ['/geschichte/', 'Bees, honey'], ['/kastanien/', 'Chestnuts'], ['/product/geschenkbox/', 'Gift box'], ['/widerruf/', 'Withdrawal and cancellation']]) {
+        for (const [path, title] of [['/', /Honey\s*&\s*Chestnuts/i], ['/geschichte/', 'Bees, honey'], ['/kastanien/', 'Chestnuts'], ['/product/geschenkbox/', 'Gift box'], ['/widerruf/', 'Withdrawal and cancellation']]) {
             await page.goto('/en' + path);
             await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
             await expect(page.locator('h1')).toContainText(title);
-            await expect(page.locator('header .kg-language-switcher a[aria-current]')).toHaveText('English');
+            const english = page.locator('header .kg-language-switcher').getByRole('link', { name: 'English', exact: true });
+            await expect(english).toHaveText('EN');
+            await expect(english).toHaveAttribute('aria-current', 'true');
             await expect(page.locator('.trp-floating-switcher')).toHaveCount(0);
             expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
-            if (width > 900) expect((await page.locator('.kg-header').boundingBox()).height).toBeLessThanOrEqual(113);
+            expect((await page.locator('.kg-nav-inner').boundingBox()).height).toBe(width > 900 ? 94 : 76);
             await page.locator('footer .kg-language-switcher').scrollIntoViewIfNeeded();
             const footer = await page.locator('.kg-footer-bottom').boundingBox(), language = await page.locator('footer .kg-language-switcher').boundingBox();
             expect(language.x).toBeGreaterThanOrEqual(footer.x);
@@ -20,7 +22,8 @@ for (const width of [320, 390, 768, 1440]) {
         await expect(page).toHaveURL(/\/widerruf\/$/);
         await expect(page.locator('html')).toHaveAttribute('lang', 'de-AT');
         await page.goto('/en/geschichte/');
-        await expect(page.locator('.kg-about-intro')).toContainText('sweet chestnut orchard');
+        await expect(page.locator('.kg-about-intro')).toContainText('the districts of Leibnitz and Deutschlandsberg');
+        await expect(page.locator('.kg-story-copy')).toContainText('sweet chestnut');
         await expect(page.locator('.kg-about-chestnuts')).toHaveCount(0);
         await expect(page.locator('main')).not.toContainText('OUR APIARIES');
         await page.locator('main').screenshot({ path: `.local/screens/about-short-en-${width}.png` });

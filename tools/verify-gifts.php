@@ -1,6 +1,6 @@
 <?php
 /** Real Store API gift/HPOS checks. Temporary local fixture, no real payment or email. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected target. Gift tests refused.' ); }
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected target. Gift tests refused.' ); }
 add_filter( 'pre_wp_mail', '__return_true' );
 $product = null;
 $order = null;
@@ -24,25 +24,25 @@ try {
     $product->set_status( 'publish' );
     $product->set_regular_price( '26.80' );
     $product->set_tax_status( 'none' );
-    $product->update_meta_data( '_kastaniengold_gift_box', 'yes' );
+    $product->update_meta_data( '_maronibiene_gift_box', 'yes' );
     $product->save();
     WC()->cart->add_to_cart( $product->get_id(), 2 );
-    $response = $api( 'POST', 'cart/extensions', array( 'namespace' => 'kastaniengold-gift', 'data' => array( 'mode' => 'friend', 'card' => true, 'message' => str_repeat( '😀', 240 ), 'sender' => 'Alex' ) ) );
+    $response = $api( 'POST', 'cart/extensions', array( 'namespace' => 'maronibiene-gift', 'data' => array( 'mode' => 'friend', 'card' => true, 'message' => str_repeat( '😀', 240 ), 'sender' => 'Alex' ) ) );
     $assert( 200 === $response->get_status(), 'real Store API accepts 240 Unicode code points' );
-    $gift = (array) $response->get_data()['extensions']->{'kastaniengold-gift'};
+    $gift = (array) $response->get_data()['extensions']->{'maronibiene-gift'};
     $assert( true === $gift['has_box'] && 240 === mb_strlen( $gift['message'] ), 'two boxes share one canonical greeting' );
-    $invalid = $api( 'POST', 'cart/extensions', array( 'namespace' => 'kastaniengold-gift', 'data' => array( 'mode' => 'friend', 'card' => true, 'message' => str_repeat( '😀', 241 ) ) ) );
+    $invalid = $api( 'POST', 'cart/extensions', array( 'namespace' => 'maronibiene-gift', 'data' => array( 'mode' => 'friend', 'card' => true, 'message' => str_repeat( '😀', 241 ) ) ) );
     $assert( 400 === $invalid->get_status(), '241 Unicode code points rejected server-side' );
-    $assert( 240 === mb_strlen( \Kastaniengold\Core\Gifts::session()['message'] ), 'rejected edit does not overwrite valid session' );
-    $invalid = $api( 'POST', 'cart/extensions', array( 'namespace' => 'kastaniengold-gift', 'data' => array( 'mode' => 'invalid', 'card' => true ) ) );
+    $assert( 240 === mb_strlen( \Maronibiene\Core\Gifts::session()['message'] ), 'rejected edit does not overwrite valid session' );
+    $invalid = $api( 'POST', 'cart/extensions', array( 'namespace' => 'maronibiene-gift', 'data' => array( 'mode' => 'invalid', 'card' => true ) ) );
     $assert( 400 === $invalid->get_status(), 'invalid gift mode rejected' );
-    $response = $api( 'POST', 'cart/extensions', array( 'namespace' => 'kastaniengold-gift', 'data' => array( 'mode' => 'friend', 'card' => true, 'message' => '<b>Danke</b> fürs Helfen! 🌰', 'sender' => '<i>Alex</i>' ) ) );
-    $assert( 'Danke fürs Helfen! 🌰' === \Kastaniengold\Core\Gifts::session()['message'], 'gift message is sanitized plain text' );
-    $assert( 'Alex' === \Kastaniengold\Core\Gifts::session()['sender'], 'sender is sanitized plain text' );
+    $response = $api( 'POST', 'cart/extensions', array( 'namespace' => 'maronibiene-gift', 'data' => array( 'mode' => 'friend', 'card' => true, 'message' => '<b>Danke</b> fürs Helfen! 🌰', 'sender' => '<i>Alex</i>' ) ) );
+    $assert( 'Danke fürs Helfen! 🌰' === \Maronibiene\Core\Gifts::session()['message'], 'gift message is sanitized plain text' );
+    $assert( 'Alex' === \Maronibiene\Core\Gifts::session()['sender'], 'sender is sanitized plain text' );
 
     $address = array( 'first_name' => 'Sophie', 'last_name' => 'Beispiel', 'address_1' => 'Testweg 8', 'address_2' => '', 'city' => 'Graz', 'state' => '', 'postcode' => '8010', 'country' => 'AT', 'phone' => '' );
     $billing = array_merge( $address, array( 'first_name' => 'Alex', 'city' => 'Berlin', 'postcode' => '10115', 'country' => 'DE', 'email' => 'buyer@example.invalid' ) );
-    $body = array( 'shipping_address' => $address, 'billing_address' => $billing, 'additional_fields' => array( 'kastaniengold/mode' => 'friend', 'kastaniengold/card' => true, 'kastaniengold/sender' => 'Alex' ), 'extensions' => array( 'kastaniengold-gift' => array( 'message' => 'Danke fürs Helfen! 🌰' ) ) );
+    $body = array( 'shipping_address' => $address, 'billing_address' => $billing, 'additional_fields' => array( 'maronibiene/mode' => 'friend', 'maronibiene/card' => true, 'maronibiene/sender' => 'Alex' ), 'extensions' => array( 'maronibiene-gift' => array( 'message' => 'Danke fürs Helfen! 🌰' ) ) );
     $response = $api( 'PUT', 'checkout', $body );
     $assert( 200 === $response->get_status(), 'actual Checkout API updates draft without a payment provider' );
     $assert( 0 === $response->get_data()['order_id'], 'native deferred draft does not prematurely create an order' );
@@ -55,48 +55,48 @@ try {
     $order = wc_get_order( $response->get_data()['order_id'] );
     $assert( $order && 'on-hold' === $order->get_status() && ! $order->is_paid(), 'open native transfer order is not marked paid' );
     $assert( 'DE' === $order->get_billing_country() && 'AT' === $order->get_shipping_country() && 'buyer@example.invalid' === $order->get_billing_email(), 'foreign buyer billing and Austrian recipient shipping remain separate' );
-    $gift = \Kastaniengold\Core\Gifts::order_data( $order );
+    $gift = \Maronibiene\Core\Gifts::order_data( $order );
     $assert( 'friend' === $gift['mode'] && true === $gift['card'] && 'Danke fürs Helfen! 🌰' === $gift['message'], 'gift snapshot survives HPOS CRUD roundtrip' );
-    $legal = $order->get_meta( '_kastaniengold_legal_documents', true );
+    $legal = $order->get_meta( '_maronibiene_legal_documents', true );
     $assert( is_array( $legal ) && isset( $legal['documents']['widerruf'] ), 'real Store API checkout captures applicable legal documents in HPOS' );
-    $assert( true === \Kastaniengold\Core\Gifts::fields()->get_field_from_object( 'kastaniengold/card', $order, 'other' ), 'native additional order field matches snapshot' );
-    $assert( '' === WC()->customer->get_meta( '_wc_other/kastaniengold/sender' ) && '' === WC()->customer->get_meta( '_wc_shipping/kastaniengold/sender' ), 'gift fields not left in native customer metadata cache/address book' );
+    $assert( true === \Maronibiene\Core\Gifts::fields()->get_field_from_object( 'maronibiene/card', $order, 'other' ), 'native additional order field matches snapshot' );
+    $assert( '' === WC()->customer->get_meta( '_wc_other/maronibiene/sender' ) && '' === WC()->customer->get_meta( '_wc_shipping/maronibiene/sender' ), 'gift fields not left in native customer metadata cache/address book' );
     ob_start();
-    \Kastaniengold\Core\Gifts::display( $order );
+    \Maronibiene\Core\Gifts::display( $order );
     $html = ob_get_clean();
     $assert( str_contains( $html, 'Danke fürs Helfen!' ) && ! str_contains( $html, '<script' ), 'order/email display contains safe gift text' );
 
     // Modify the snapshot through the same public order-update action. The placed
     // order above proves its HPOS persistence; no second payment is processed.
     WC()->cart->add_to_cart( $product->get_id(), 2 );
-    $body['additional_fields']['kastaniengold/card'] = false;
+    $body['additional_fields']['maronibiene/card'] = false;
     $request = new WP_REST_Request( 'POST', '/wc/store/v1/checkout' );
     foreach ( $body as $key => $value ) { $request->set_param( $key, $value ); }
     do_action( 'woocommerce_store_api_checkout_update_order_from_request', $order, $request );
     $order->save();
     $order = wc_get_order( $order->get_id() );
-    $gift = \Kastaniengold\Core\Gifts::order_data( $order );
+    $gift = \Maronibiene\Core\Gifts::order_data( $order );
     $assert( false === $gift['card'] && '' === $gift['message'] && '' === $gift['sender'], 'deselection removes active message and sender from order' );
-    $assert( '' === \Kastaniengold\Core\Gifts::fields()->get_field_from_object( 'kastaniengold/sender', $order, 'other' ), 'native sender metadata cleared with card' );
-    $body['additional_fields']['kastaniengold/card'] = true;
-    $body['additional_fields']['kastaniengold/sender'] = '';
-    $body['extensions']['kastaniengold-gift']['message'] = '';
+    $assert( '' === \Maronibiene\Core\Gifts::fields()->get_field_from_object( 'maronibiene/sender', $order, 'other' ), 'native sender metadata cleared with card' );
+    $body['additional_fields']['maronibiene/card'] = true;
+    $body['additional_fields']['maronibiene/sender'] = '';
+    $body['extensions']['maronibiene-gift']['message'] = '';
     foreach ( $body as $key => $value ) { $request->set_param( $key, $value ); }
     do_action( 'woocommerce_store_api_checkout_update_order_from_request', $order, $request );
     $order->save();
-    ob_start(); \Kastaniengold\Core\Gifts::display( $order ); $html = ob_get_clean();
+    ob_start(); \Maronibiene\Core\Gifts::display( $order ); $html = ob_get_clean();
     $assert( str_contains( $html, 'Leere Karte zum Selbstbeschriften' ), 'selected empty card is explicitly for self-writing' );
-    $body['extensions']['kastaniengold-gift']['message'] = str_repeat( 'a', 241 );
+    $body['extensions']['maronibiene-gift']['message'] = str_repeat( 'a', 241 );
     $response = $api( 'PUT', 'checkout', $body );
     $assert( 400 === $response->get_status(), 'Checkout API independently rejects overlong greeting' );
     WC()->cart->empty_cart();
-    $assert( \Kastaniengold\Core\Gifts::defaults() === \Kastaniengold\Core\Gifts::session(), 'removed last box clears gift session' );
+    $assert( \Maronibiene\Core\Gifts::defaults() === \Maronibiene\Core\Gifts::session(), 'removed last box clears gift session' );
     $request = new WP_REST_Request();
-    \Kastaniengold\Core\Gifts::checkout( $order, $request );
+    \Maronibiene\Core\Gifts::checkout( $order, $request );
     $order->save();
-    $assert( array() === \Kastaniengold\Core\Gifts::order_data( wc_get_order( $order->get_id() ) ), 'removed box clears stale gift draft order metadata' );
+    $assert( array() === \Maronibiene\Core\Gifts::order_data( wc_get_order( $order->get_id() ) ), 'removed box clears stale gift draft order metadata' );
     WC()->cart->add_to_cart( $product->get_id() );
-    $assert( '' === \Kastaniengold\Core\Gifts::session()['message'], 'new cart cannot inherit old card' );
+    $assert( '' === \Maronibiene\Core\Gifts::session()['message'], 'new cart cannot inherit old card' );
     $customer = new WC_Customer();
     $customer->set_username( 'kg-gift-fixture-' . wp_generate_password( 10, false ) );
     $customer->set_email( 'gift-fixture-' . wp_generate_password( 10, false ) . '@example.invalid' );
@@ -104,18 +104,18 @@ try {
     $customer_id = $customer->save();
     wp_set_current_user( $customer_id );
     WC()->customer = new WC_Customer( $customer_id, true );
-    $body['extensions']['kastaniengold-gift']['message'] = 'Nur für diese Bestellung';
-    $body['additional_fields']['kastaniengold/sender'] = 'Testkäufer';
+    $body['extensions']['maronibiene-gift']['message'] = 'Nur für diese Bestellung';
+    $body['additional_fields']['maronibiene/sender'] = 'Testkäufer';
     $response = $api( 'PUT', 'checkout', $body );
     $assert( 200 === $response->get_status(), 'logged-in customer can edit gift through real Checkout API' );
-    $assert( 'Nur für diese Bestellung' === \Kastaniengold\Core\Gifts::session()['message'], 'logged-in card remains in WooCommerce session' );
+    $assert( 'Nur für diese Bestellung' === \Maronibiene\Core\Gifts::session()['message'], 'logged-in card remains in WooCommerce session' );
     foreach ( array( 'mode', 'card', 'sender' ) as $field ) {
         foreach ( array( 'other', 'shipping', 'billing' ) as $group ) {
-            $assert( '' === get_user_meta( $customer_id, '_wc_' . $group . '/kastaniengold/' . $field, true ), 'logged-in gift field absent from customer metadata: ' . $group . '/' . $field );
+            $assert( '' === get_user_meta( $customer_id, '_wc_' . $group . '/maronibiene/' . $field, true ), 'logged-in gift field absent from customer metadata: ' . $group . '/' . $field );
         }
     }
     WC()->cart->empty_cart();
-    $assert( \Kastaniengold\Core\Gifts::defaults() === \Kastaniengold\Core\Gifts::session(), 'logged-in next order cannot inherit greeting' );
+    $assert( \Maronibiene\Core\Gifts::defaults() === \Maronibiene\Core\Gifts::session(), 'logged-in next order cannot inherit greeting' );
     $assert( \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled(), 'gift tests executed with HPOS' );
     WP_CLI::success( 'Gift Store API / HPOS checks passed. No real payment processed; gateway enabled in this test request only.' );
 } finally {

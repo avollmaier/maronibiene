@@ -5,7 +5,7 @@ add_filter( 'wp_mail_from', static function () {
     return 'wordpress@example.invalid';
 } );
 add_filter( 'wp_mail_from_name', static function () {
-    return 'Kastaniengold · lokaler Test';
+    return 'Maronibiene · lokaler Test';
 } );
 add_filter( 'pre_wp_mail', static function ( $result ) {
     return 'local' === wp_get_environment_type() ? $result : false;

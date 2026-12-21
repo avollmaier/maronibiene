@@ -20,7 +20,8 @@ for (const width of [320, 390, 768, 900]) {
             expect(bounds.width).toBe(width);
             expect(bounds.height).toBe(480);
             const links = menu.getByRole('link');
-            await expect(links).toHaveCount(4);
+            await expect(links).toHaveCount(5);
+            await expect(links.first()).toHaveText(route === '/en/' ? 'Home' : 'Startseite');
             const brandBox = await menu.locator('.kg-menu-brand').boundingBox();
             const firstLinkBox = await links.first().boundingBox();
             expect(firstLinkBox.y).toBeGreaterThan(brandBox.y + brandBox.height);
@@ -43,10 +44,10 @@ for (const width of [320, 390, 768, 900]) {
         }
     });
 }
-test('Mobile touch closes the menu without leaving a framed burger button', async ({ browser }) => {
+test('Mobile touch closes the menu without leaving a framed burger button', async ({ browser, baseURL }) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await context.newPage();
-    await page.goto('http://localhost:8080/');
+    await page.goto(baseURL + '/');
     const open = page.locator('.wp-block-navigation__responsive-container-open');
     await open.tap();
     const close = page.locator('.is-menu-open .wp-block-navigation__responsive-container-close');
@@ -66,21 +67,22 @@ for (const width of [320, 390, 768, 900, 1024, 1440]) {
             const header = page.locator('.kg-nav-inner');
             const logo = header.locator('.kg-header-logo .custom-logo-link');
             await expect(logo).toBeVisible();
-            await expect(logo.locator('img')).toHaveAttribute('alt', 'Kastaniengold');
+            await expect(logo.locator('img')).toHaveAttribute('alt', 'Die Maronibiene');
+            await expect(logo.locator('img')).toHaveAttribute('src', /\.svg(?:\?|$)/);
             const geometry = await logo.boundingBox();
             const image = await logo.locator('img').getAttribute('src');
             const current = { width: geometry.width, height: geometry.height, image };
             reference ??= current;
             expect(current, route).toEqual(reference);
             const headerBox = await header.boundingBox();
-            expect(headerBox.height).toBe(width <= 900 ? 88 : 112);
-            const language = page.locator('header .kg-language-switcher');
+            expect(headerBox.height).toBe(width <= 900 ? 76 : 94);
+            const language = header.locator('.kg-language-switcher');
+            await expect(language.getByRole('link', { name: 'Deutsch', exact: true })).toHaveText('DE');
+            await expect(language.getByRole('link', { name: 'English', exact: true })).toHaveText('EN');
             const languageBox = await language.boundingBox();
-            if (width <= 900) {
-                expect(languageBox.y, route).toBeGreaterThanOrEqual(headerBox.y + headerBox.height);
-            } else {
-                expect(languageBox.y, route).toBeLessThan(headerBox.y + headerBox.height / 2);
-            }
+            const headerCenter = headerBox.y + headerBox.height / 2;
+            expect(Math.abs(languageBox.y + languageBox.height / 2 - headerCenter), route).toBeLessThanOrEqual(1);
+            expect(languageBox.x, route).toBeGreaterThanOrEqual(geometry.x + geometry.width);
             await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
             const open = header.locator('.wp-block-navigation__responsive-container-open');
             if (width <= 900) {
@@ -102,9 +104,9 @@ for (const width of [390, 1440]) {
     test(`Navigation has one consistent current-section marker at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         const routes = [
-            ['/', 'honey'], ['/kastanien/', 'chestnuts'], ['/geschichte/', 'story'],
+            ['/', 'home'], ['/kastanien/', 'chestnuts'], ['/geschichte/', 'story'],
             ['/product/geschenkbox/', 'gift'], ['/product/kastanienhonig/', 'honey'],
-            ['/cart/', null], ['/kastanien/#selber-sammeln', 'chestnuts'], ['/', 'honey']
+            ['/cart/', null], ['/kastanien/#selber-sammeln', 'chestnuts'], ['/', 'home']
         ];
         async function check(section) {
             const current = page.locator('.kg-navigation a[aria-current="page"]');
@@ -132,8 +134,8 @@ for (const width of [390, 1440]) {
         await page.goBack();
         await check('chestnuts');
         await page.goForward();
-        await check('honey');
+        await check('home');
         await page.reload();
-        await check('honey');
+        await check('home');
     });
 }

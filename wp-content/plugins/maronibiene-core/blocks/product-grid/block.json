@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "maronibiene/product-grid",
+  "version": "0.2.0",
+  "title": "Maronibiene Produktauswahl",
+  "category": "widgets",
+  "icon": "products",
+  "description": "WooCommerce-Produkte mit Sortimentsfiltern. Produktdaten im WooCommerce-Backend pflegen.",
+  "textdomain": "maronibiene-core",
+  "supports": { "html": false },
+  "editorScript": "file:./editor.js",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

@@ -21,12 +21,12 @@ test('Real Store API set: canonical components, prices, reload and removal', asy
     }, id);
     expect(add.status).toBe(201);
     expect(add.data.items).toHaveLength(3);
-    const parts = add.data.items.filter(item => item.extensions.kastaniengold.component);
+    const parts = add.data.items.filter(item => item.extensions.maronibiene.component);
     expect(parts).toHaveLength(2);
     expect(parts.map(item => item.quantity)).toEqual([2, 2]);
     expect(parts.map(item => item.prices.price)).toEqual(['0', '0']);
     expect(add.data.totals.total_items).toBe(String(Number(configuredPrice) * 2));
-    const parent = add.data.items.find(item => !item.extensions.kastaniengold.component);
+    const parent = add.data.items.find(item => !item.extensions.maronibiene.component);
     expect(parent.prices.price).toBe(configuredPrice);
     await page.goto('/cart/');
     await expect(page.locator('.wc-block-cart-items__row:visible')).toHaveCount(1);
@@ -40,7 +40,7 @@ test('Real Store API set: canonical components, prices, reload and removal', asy
         return { status: response.status, data: await response.json(), nonce: response.headers.get('Nonce') };
     }, { key: parts[0].key, nonce: add.nonce });
     expect(changed.status).toBe(200);
-    expect(changed.data.items.filter(item => item.extensions.kastaniengold.component).map(item => item.quantity)).toEqual([2, 2]);
+    expect(changed.data.items.filter(item => item.extensions.maronibiene.component).map(item => item.quantity)).toEqual([2, 2]);
     const removed = await page.evaluate(async ({ key, nonce }) => {
         const response = await fetch('/wp-json/wc/store/v1/cart/remove-item', {
             method: 'POST', headers: { 'Content-Type': 'application/json', Nonce: nonce }, body: JSON.stringify({ key })

@@ -1,7 +1,7 @@
 <?php
 /** Read-only fingerprints for the local backup/recovery rehearsal. */
-$source = 'local' === wp_get_environment_type() && 'kastaniengold_local' === DB_NAME && 'http://localhost:8080' === get_option( 'home' );
-$target = 'staging' === wp_get_environment_type() && 'kastaniengold_restore' === DB_NAME && 'http://localhost:8091' === get_option( 'home' );
+$source = 'local' === wp_get_environment_type() && 'maronibiene_local' === DB_NAME && 'http://localhost:8080' === get_option( 'home' );
+$target = 'staging' === wp_get_environment_type() && 'maronibiene_restore' === DB_NAME && 'http://localhost:8091' === get_option( 'home' );
 if ( 'db' !== DB_HOST || ( ! $source && ! $target ) ) { WP_CLI::error( 'Unexpected recovery target.' ); }
 if ( ! function_exists( 'wc_get_orders' ) ) { WP_CLI::error( 'WooCommerce required.' ); }
 $normalize = static function ( $value ) use ( &$normalize ) {
@@ -35,7 +35,7 @@ if ( is_dir( $uploads ) ) {
 }
 ksort( $files );
 $settings = array();
-foreach ( array( 'kastaniengold_seed_pages', 'kastaniengold_seed_media', 'woocommerce_currency', 'woocommerce_custom_orders_table_enabled', 'woocommerce_allowed_countries', 'woocommerce_specific_allowed_countries', 'site_icon', 'autodescription-site-settings', 'trp_settings', 'trp_language_switcher_settings', 'woocommerce_feature_order_attribution_enabled' ) as $name ) { $settings[ $name ] = get_option( $name ); }
+foreach ( array( 'maronibiene_seed_pages', 'maronibiene_seed_media', 'woocommerce_currency', 'woocommerce_custom_orders_table_enabled', 'woocommerce_allowed_countries', 'woocommerce_specific_allowed_countries', 'site_icon', 'autodescription-site-settings', 'trp_settings', 'trp_language_switcher_settings', 'woocommerce_feature_order_attribution_enabled' ) as $name ) { $settings[ $name ] = get_option( $name ); }
 $dictionary = array();
 if ( class_exists( 'TRP_Translate_Press' ) ) {
     $map = json_decode( file_get_contents( __DIR__ . '/english-translations.json' ), true, 512, JSON_THROW_ON_ERROR );

@@ -1,10 +1,12 @@
-name: kastaniengold-local
+# The existing local setup and test suite expect port 8080.
+# Use compose.preview.yaml for the side-by-side preview on port 8098.
+name: maronibiene-local
 services:
   db:
     image: mariadb:11.4.13@sha256:70cc072b29b4a89ae07abb2d4da2c64678a7f2dfe092751bb51c87d67dc1338b
     environment:
-      MARIADB_DATABASE: kastaniengold_local
-      MARIADB_USER: kastaniengold
+      MARIADB_DATABASE: maronibiene_local
+      MARIADB_USER: maronibiene
       MARIADB_PASSWORD: ${DB_PASSWORD:?Run tools/setup-local.ps1 first}
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run tools/setup-local.ps1 first}
     volumes:
@@ -20,8 +22,8 @@ services:
       - "127.0.0.1:8080:80"
     environment: &wp_environment
       WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_NAME: kastaniengold_local
-      WORDPRESS_DB_USER: kastaniengold
+      WORDPRESS_DB_NAME: maronibiene_local
+      WORDPRESS_DB_USER: maronibiene
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Run tools/setup-local.ps1 first}
       KG_LOCAL_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Run tools/setup-local.ps1 first}
       WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
@@ -34,9 +36,9 @@ services:
         define( 'WP_MEMORY_LIMIT', '256M' );
     volumes: &wp_volumes
       - wordpress:/var/www/html
-      - ./wp-content/themes/kastaniengold:/var/www/html/wp-content/themes/kastaniengold:z
-      - ./wp-content/plugins/kastaniengold-core:/var/www/html/wp-content/plugins/kastaniengold-core:z
-      - ./tools/local-mail.php:/var/www/html/wp-content/mu-plugins/kastaniengold-local-mail.php:ro,z
+      - ./wp-content/themes/maronibiene:/var/www/html/wp-content/themes/maronibiene:z
+      - ./wp-content/plugins/maronibiene-core:/var/www/html/wp-content/plugins/maronibiene-core:z
+      - ./tools/local-mail.php:/var/www/html/wp-content/mu-plugins/maronibiene-local-mail.php:ro,z
       - ./tools:/project/tools:ro,z
       - ./project-files:/project/design:ro,z
     depends_on:

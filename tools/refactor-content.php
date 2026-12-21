@@ -1,17 +1,17 @@
 <?php
 /** One-time local migration for the final editorial pass. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) || 'db' !== DB_HOST ) {
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'http://localhost:8080' !== get_option( 'home' ) || 'db' !== DB_HOST ) {
     WP_CLI::error( 'Unexpected environment/database/site. Content migration refused.' );
 }
 if ( ! class_exists( 'WooCommerce' ) ) { WP_CLI::error( 'WooCommerce required.' ); }
-if ( 'v4' === get_option( 'kastaniengold_content_refactor' ) ) {
+if ( 'v4' === get_option( 'maronibiene_content_refactor' ) ) {
     WP_CLI::success( 'Final editorial content is already current.' );
     return;
 }
 
 require_once __DIR__ . '/site-content.php';
-$media = get_option( 'kastaniengold_seed_media', array() );
-$pages = get_option( 'kastaniengold_seed_pages', array() );
+$media = get_option( 'maronibiene_seed_media', array() );
+$pages = get_option( 'maronibiene_seed_pages', array() );
 $required_media = array( 'honigduo-produkt', 'geschenkbox-produkt', 'kastanien', 'alois', 'nina', 'bienenwabe' );
 foreach ( $required_media as $key ) {
     if ( empty( $media[ $key ] ) || ! get_post( $media[ $key ] ) ) { WP_CLI::error( 'Missing managed media: ' . $key ); }
@@ -26,20 +26,20 @@ $urls = array(
     'kastanien' => get_permalink( $pages['kastanien'] ),
 );
 foreach ( array( 'kastanienhonig', 'bluetenhonig', 'honigduo', 'geschenkbox' ) as $slug ) {
-    $id = wc_get_product_id_by_sku( 'KG-V5-' . $slug );
+    $id = wc_get_product_id_by_sku( 'MB-' . $slug );
     if ( ! $id ) { WP_CLI::error( 'Missing managed product: ' . $slug ); }
     $urls[ $slug ] = get_permalink( $id );
 }
 
 $content = array(
-    'honig' => \Kastaniengold\Setup\home( $media, $urls ),
-    'geschichte' => \Kastaniengold\Setup\story( $media, $urls ),
-    'kastanien' => \Kastaniengold\Setup\chestnuts( $media, $urls ),
+    'honig' => \Maronibiene\Setup\home( $media, $urls ),
+    'geschichte' => \Maronibiene\Setup\story( $media, $urls ),
+    'kastanien' => \Maronibiene\Setup\chestnuts( $media, $urls ),
 );
 foreach ( $content as $slug => $blocks ) {
     $result = wp_update_post( array( 'ID' => $pages[ $slug ], 'post_content' => $blocks ), true );
     if ( is_wp_error( $result ) ) { WP_CLI::error( $result->get_error_message() ); }
-    update_post_meta( $pages[ $slug ], '_kastaniengold_seeded', 'v5-final-copy' );
+    update_post_meta( $pages[ $slug ], '_maronibiene_seeded', 'mb-copy' );
 }
 
 $products = array(
@@ -49,12 +49,12 @@ $products = array(
     'geschenkbox' => array( 'Kastanienhonig und Blütenhonig gemeinsam verpackt – auf Wunsch mit deiner Grußkarte.', 'Zwei unterschiedliche Honige in einer Geschenkbox. Ergänze eine Nachricht mit bis zu 240 Zeichen und schick die Box direkt an einen Freund oder zuerst zu dir. Ohne Text liegt die gewählte Karte leer zum Selbstbeschriften bei.', 'Mit Grußkarte' ),
 );
 foreach ( $products as $slug => $copy ) {
-    $product = wc_get_product( wc_get_product_id_by_sku( 'KG-V5-' . $slug ) );
+    $product = wc_get_product( wc_get_product_id_by_sku( 'MB-' . $slug ) );
     $product->set_short_description( $copy[0] );
     $product->set_description( $copy[1] );
-    $product->update_meta_data( '_kastaniengold_tag', $copy[2] );
+    $product->update_meta_data( '_maronibiene_tag', $copy[2] );
     $product->save();
 }
 
-update_option( 'kastaniengold_content_refactor', 'v4' );
+update_option( 'maronibiene_content_refactor', 'v4' );
 WP_CLI::success( 'Final editorial content migrated on managed local pages and products.' );

@@ -11,7 +11,7 @@ test('Pack view: HPOS data, safe text, admin capability, nonce and no cache', as
     try {
         const password = fs.readFileSync('.env', 'utf8').match(/^ADMIN_PASSWORD=(.+)$/m)[1].trim();
         await page.goto('/wp-login.php');
-        await page.locator('#user_login').fill('kastaniengold-local');
+        await page.locator('#user_login').fill('maronibiene-local');
         await page.locator('#user_pass').fill(password);
         await page.locator('#wp-submit').click();
         await page.goto('/wp-admin/admin.php?page=wc-orders&action=edit&id=' + id);

@@ -1,0 +1,17 @@
+/*
+Theme Name: Die Maronibiene
+Description: Block-Theme für Honig und Edelkastanien aus der Südsteiermark.
+Version: 1.0.0
+Requires at least: 7.1
+Requires PHP: 8.3
+Text Domain: maronibiene
+*/
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+:where(a, button, input, textarea, select, summary):focus-visible { outline: 3px solid #5D3A21; outline-offset: 4px; }
+.wp-element-button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+.kg-stage { padding-block: 88px; }
+.kg-eyebrow { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; }
+@media (max-width: 760px) { .kg-stage { padding-block: 48px; } }
+@media (max-width: 360px) { body { --wp--style--root--padding-left: 18px; --wp--style--root--padding-right: 18px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

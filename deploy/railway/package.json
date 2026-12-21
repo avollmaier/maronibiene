@@ -1,0 +1,11 @@
+{
+  "name": "maronibiene-infrastructure",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "railway": "3.26.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types check.mjs"
+  }
+}

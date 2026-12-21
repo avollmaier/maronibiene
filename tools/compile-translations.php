@@ -1,12 +1,12 @@
 <?php
 /** Mechanical compilation of our own PHP and JavaScript translation catalogues. */
-if ( 'local' !== wp_get_environment_type() || 'kastaniengold_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected translation compilation target.' ); }
+if ( 'local' !== wp_get_environment_type() || 'maronibiene_local' !== DB_NAME || 'db' !== DB_HOST || 'http://localhost:8080' !== get_option( 'home' ) ) { WP_CLI::error( 'Unexpected translation compilation target.' ); }
 require_once ABSPATH . WPINC . '/pomo/po.php';
 require_once ABSPATH . WPINC . '/pomo/mo.php';
 $map = json_decode( file_get_contents( __DIR__ . '/english-translations.json' ), true, 512, JSON_THROW_ON_ERROR );
 $catalogues = array(
-    'kastaniengold' => array( get_theme_root() . '/kastaniengold/languages', array( 'kastaniengold-site' ) ),
-    'kastaniengold-core' => array( WP_PLUGIN_DIR . '/kastaniengold-core/languages', array( 'kastaniengold-gift-options', 'kastaniengold-checkout-card' ) ),
+    'maronibiene' => array( get_theme_root() . '/maronibiene/languages', array( 'maronibiene-site' ) ),
+    'maronibiene-core' => array( WP_PLUGIN_DIR . '/maronibiene-core/languages', array( 'maronibiene-gift-options', 'maronibiene-checkout-card' ) ),
 );
 foreach ( $catalogues as $domain => $config ) {
     $pot = new PO();
@@ -26,7 +26,7 @@ foreach ( $catalogues as $domain => $config ) {
     $mo = new MO();
     $mo->set_headers( $po->headers );
     $mo->entries = $po->entries;
-    $mo_name = 'kastaniengold-core' === $domain ? $domain . '-en_US' : 'en_US';
+    $mo_name = 'maronibiene-core' === $domain ? $domain . '-en_US' : 'en_US';
     if ( ! $mo->export_to_file( $config[0] . '/' . $mo_name . '.mo' ) ) { WP_CLI::error( 'MO compilation failed.' ); }
     $messages = array( '' => array( 'domain' => $domain, 'lang' => 'en_US', 'plural-forms' => 'nplurals=2; plural=(n != 1);' ) );
     foreach ( $po->entries as $entry ) { $messages[ $entry->singular ] = $entry->translations; }

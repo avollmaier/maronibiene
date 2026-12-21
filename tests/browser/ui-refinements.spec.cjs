@@ -4,25 +4,33 @@ for (const width of [320, 390, 768, 1440]) {
     test(`Catalogue title leads directly to filters without a floating paragraph at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 1000 });
         await page.goto('/');
-        const heading = page.locator('.kg-section-heading');
+        const heading = page.locator('#produkte .kg-section-heading');
+        await expect(heading.locator('h2')).toHaveText('Unsere Honige');
         const title = await heading.locator('h2').boundingBox();
         const copy = heading.locator(':scope > p');
         await expect(copy).toHaveCount(0);
         const filters = await page.locator('.kg-filters').boundingBox();
-        expect(Math.abs(title.x - filters.x)).toBeLessThan(1);
-        expect(filters.y).toBeGreaterThan(title.y + title.height);
+        const belowTitle = filters.y >= title.y + title.height;
+        const besideTitle = filters.x >= title.x + title.width && filters.y < title.y + title.height;
+        expect(belowTitle || besideTitle).toBe(true);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await heading.screenshot({ path: `.local/screens/catalogue-heading-${width}.png` });
     });
 }
 
-test('General origin uses districts; exact places remain for locations and active collecting', async ({ page }) => {
+test('Home connects the honey catalogue and chestnut picking in Altenbach', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.kg-hero')).toContainText('Bezirken Leibnitz und Deutschlandsberg');
-    await expect(page.locator('.kg-hero')).not.toContainText('Hörmsdorf');
+    const hero = page.locator('.kg-hero');
+    await expect(hero.locator('.kg-eyebrow')).toHaveText('Aus der Südsteiermark');
+    await expect(hero.locator('h1')).toHaveText('Honig & Kastanien', { useInnerText: true });
+    await expect(hero.locator('.kg-lead')).toHaveText('Qualitätshonig aus unserer Imkerei und Edelkastanien zum Selbersammeln in Altenbach.');
+    await expect(hero.getByRole('link', { name: /^Honig entdecken/ })).toHaveAttribute('href', /#produkte$/);
+    await expect(hero.getByRole('link', { name: /^Kastanien sammeln/ })).toHaveAttribute('href', /\/kastanien\/$/);
+    await expect(page.locator('#maroni').getByRole('link', { name: /^Zu den Sammeltagen/ })).toHaveAttribute('href', /\/kastanien\/#erntetermine$/);
+    await expect(hero).not.toContainText('Hörmsdorf');
     await expect(page.locator('.kg-footer-honey')).toHaveCount(0);
     await expect(page.locator('.kg-footer')).not.toContainText('Bezirke Leibnitz und Deutschlandsberg');
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Bezirken Leibnitz und Deutschlandsberg/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Blütenhonig und Kastanienhonig.*Altenbach.*Edelkastanien/);
     await page.goto('/geschichte/');
     await expect(page.locator('.kg-about-intro')).toContainText('Bezirken Leibnitz und Deutschlandsberg');
     await expect(page.locator('.kg-story-copy')).not.toContainText('Hörmsdorf');
@@ -62,7 +70,8 @@ for (const width of [320, 390, 900, 1440]) {
             const icon = e.closest('.kg-cart-icon').getBoundingClientRect(), number = e.getBoundingClientRect();
             const label = e.closest('a').querySelector('.kg-cart-label').getBoundingClientRect();
             return { touchesIcon: number.left < icon.right && number.right > icon.left && number.bottom > icon.top,
-                coversLabel: number.right > label.left, inViewport: number.left >= 0 && number.right <= innerWidth,
+                coversLabel: label.width > 1 && number.right > label.left && number.left < label.right,
+                inViewport: number.left >= 0 && number.right <= innerWidth,
                 overflow: document.documentElement.scrollWidth > innerWidth };
         });
         expect(spacing.touchesIcon).toBe(true);
@@ -97,7 +106,7 @@ for (const width of [390, 1440]) {
             await page.goto(path);
             await expect(page.locator('.kg-cart-link')).toBeVisible();
             if (width === 390) await page.locator('.wp-block-navigation__responsive-container-open').click();
-            await expect(page.locator('.kg-navigation a:visible')).toHaveText(['Honig', 'Kastanien', 'Geschenke', 'Über uns']);
+            await expect(page.locator('.kg-navigation a:visible')).toHaveText(['Startseite', 'Honig', 'Kastanien', 'Geschenke', 'Über uns']);
             await expect(page.locator('.kg-nav-collect')).toHaveCount(0);
             if (width === 390) await page.locator('.wp-block-navigation__responsive-container-close').click();
         }

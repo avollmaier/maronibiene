@@ -36,7 +36,7 @@ for (const width of [320, 390, 768, 1440]) {
         });
     }
 }
-test('Filters preserve focus, reload, back/forward and work without JavaScript', async ({ page, browser }) => {
+test('Filters preserve focus, reload, back/forward and work without JavaScript', async ({ page, browser, baseURL }) => {
     await page.goto('/');
     const singles = page.getByRole('link', { name: 'Einzelgläser', exact: true });
     await singles.focus();
@@ -52,7 +52,7 @@ test('Filters preserve focus, reload, back/forward and work without JavaScript',
     await expect(page.locator('.kg-product-card:visible h3')).toHaveText(['Honigduo', 'Geschenkbox']);
     const context = await browser.newContext({ javaScriptEnabled: false });
     const plain = await context.newPage();
-    await plain.goto('http://localhost:8080/?honig=einzelglaeser#produkte');
+    await plain.goto(baseURL + '/?honig=einzelglaeser#produkte');
     await expect(plain.locator('.kg-product-card:visible')).toHaveCount(2);
     await context.close();
 });
@@ -70,19 +70,21 @@ test('Mobile menu closes after anchor selection and supports Escape', async ({ p
     await expect(page.locator('.is-menu-open')).toHaveCount(0);
     await expect(open).toBeFocused();
 });
-test('Page-specific brown theme and meaningful 404', async ({ page }) => {
+test('Chestnut and honey pages highlight their own offers and the 404 links home', async ({ page, baseURL }) => {
     await page.goto('/kastanien/');
     await expect(page.locator('body')).toHaveClass(/kg-chestnut/);
     await expect(page.locator('main')).not.toContainText('2026 ging dann alles schnell');
     await expect(page.locator('main .single_add_to_cart_button')).toHaveCount(0);
-    expect(await page.locator('body').evaluate(e => getComputedStyle(e).backgroundColor)).toBe('rgb(239, 229, 218)');
+    await expect(page.locator('#erntetermine')).toBeVisible();
     await page.goto('/');
-    expect(await page.locator('body').evaluate(e => getComputedStyle(e).backgroundColor)).toBe('rgb(242, 235, 221)');
+    await expect(page.locator('body')).toHaveClass(/kg-home/);
+    await expect(page.locator('#produkte')).toBeVisible();
+    await expect(page.locator('#maroni')).toBeVisible();
     const missing = await page.goto('/diese-seite-gibt-es-nicht/');
     expect(missing.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('noch nicht gelandet');
-    await page.getByRole('link', { name: 'Zur Honig-Startseite' }).click();
-    await expect(page).toHaveURL('http://localhost:8080/');
+    await page.locator('main').getByRole('link', { name: /Startseite/ }).click();
+    await expect(page).toHaveURL(baseURL + '/');
 });
 for (const route of ['/', '/geschichte/', '/kastanien/']) {
     test(`Automated WCAG checks ${route}`, async ({ page }) => {
@@ -97,7 +99,7 @@ test('Native content remains valid and editable in WordPress', async ({ page }) 
     const env = fs.readFileSync(path.resolve('.env'), 'utf8');
     const password = env.match(/^ADMIN_PASSWORD=(.+)$/m)[1].trim();
     await page.goto('/wp-login.php');
-    await page.locator('#user_login').fill('kastaniengold-local');
+    await page.locator('#user_login').fill('maronibiene-local');
     await page.locator('#user_pass').fill(password);
     await page.locator('#wp-submit').click();
     await page.goto('/wp-admin/edit.php?post_type=page');

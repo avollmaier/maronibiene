@@ -1,14 +1,14 @@
 <?php
 /** Confirmed private-customer agricultural VAT; deployment-owned first setup only. */
-if ( 'cli' !== PHP_SAPI || ! defined( 'WP_CLI' ) || ! WP_CLI || ! defined( 'KASTANIENGOLD_DEPLOY_INITIALIZING' ) ) { exit( 1 ); }
-if ( get_option( 'kastaniengold_initial_tax_seeded' ) ) { return; }
+if ( 'cli' !== PHP_SAPI || ! defined( 'WP_CLI' ) || ! WP_CLI || ! defined( 'MARONIBIENE_DEPLOY_INITIALIZING' ) ) { exit( 1 ); }
+if ( get_option( 'maronibiene_initial_tax_seeded' ) ) { return; }
 // Never replace an existing merchant tax configuration, including on resume.
 $existing_rates = array();
 foreach ( array_merge( array( '' ), WC_Tax::get_tax_class_slugs() ) as $tax_class ) {
     $existing_rates = array_merge( $existing_rates, WC_Tax::get_rates_for_tax_class( $tax_class ) );
 }
 if ( $existing_rates || 'yes' === get_option( 'woocommerce_calc_taxes' ) ) {
-    update_option( 'kastaniengold_initial_tax_seeded', 'existing-preserved', false );
+    update_option( 'maronibiene_initial_tax_seeded', 'existing-preserved', false );
     WP_CLI::warning( 'Existing tax configuration preserved.' );
     return;
 }
@@ -26,7 +26,7 @@ foreach ( array(
     'woocommerce_tax_based_on' => 'base', 'woocommerce_shipping_tax_class' => '',
     'woocommerce_tax_display_shop' => 'incl', 'woocommerce_tax_display_cart' => 'incl',
 ) as $key => $value ) { update_option( $key, $value ); }
-update_option( 'kastaniengold_initial_tax_seeded', 'agricultural-private-2026-10-04', false );
+update_option( 'maronibiene_initial_tax_seeded', 'agricultural-private-2026-10-04', false );
 wc_transaction_query( 'commit' );
 WC_Cache_Helper::invalidate_cache_group( 'taxes' );
 WP_CLI::success( 'Initial 10% agricultural VAT configured; approved product prices include VAT.' );

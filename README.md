@@ -1,17 +1,28 @@
-# Kastaniengold
+# Die Maronibiene
 
-WordPress and WooCommerce shop for Alois Vollmaier and Nina Waltl in southern Styria, based on the final V5 design of 28 September 2026. The website supports German and English, honey products, gifts and chestnut collection bookings. Public sales still require operational approval.
+WordPress- und WooCommerce-Shop von Alois Vollmaier und Nina Waltl. Die Startseite stellt Honig und die Kastaniensammeltage in Altenbach vor. Die neue Installation verwendet eigene WordPress-Bezeichner, Medien und Datenbanktabellen.
+
+## Lokale Vorschau
+
+[Website öffnen](http://localhost:8098/) · [Farb- und Schriftkonzept](project-files/Designkonzept.md) · [Gestaltungswerte](project-files/Design-Tokens.json) · [Grafikvorlagen](project-files/packaging/)
+
+```bash
+docker build -t localhost/maronibiene-railway:preview .
+docker compose -f compose.preview.yaml up -d --wait --pull never
+```
+
+Die Vorschau verwendet eigene Datenbank- und Upload-Volumes und bindet nur an 127.0.0.1. Die Dateien werden schreibgeschützt eingebunden. Zum Anhalten dient `docker compose -f compose.preview.yaml stop`. Das reguläre Testsystem nutzt den alternativen Port 8080. Die [Railway-Anleitung](deploy/Railway.md) beschreibt den separaten Produktionsaufbau.
 
 ## Repository
 
-- `wp-content/themes/kastaniengold/`: custom block theme, templates, local fonts and responsive styling.
-- `wp-content/plugins/kastaniengold-core/`: shared bundle inventory, gift cards, product information, shipping, bookings, withdrawal requests and privacy integrations.
+- `wp-content/themes/maronibiene/`: custom block theme, templates, local fonts and responsive styling.
+- `wp-content/plugins/maronibiene-core/`: shared bundle inventory, gift cards, product information, shipping, bookings, withdrawal requests and privacy integrations.
 - `tools/`: local setup, content seeds, translations, verification and recovery tools.
 - `tests/browser/`: Playwright tests for pages, administration and purchase flows.
 - `deploy/`, `Dockerfile`, `railway.json`: Railway image and first-install bootstrap.
-- `project-files/`: original V5 HTML preview, design tokens, CSS/JS, text/test JSON, images, fonts and packaging artwork. Historical prototype prices, dates and simulated transactions are not live shop settings. Product renders are packaging drafts.
+- `project-files/` contains the design system, images, type specimens and SVG artwork.
 
-This is the single project README. Duplicate reports, instructions, generated design exports, prototype export scripts and IDE metadata have been removed. Font licenses remain beside the fonts.
+The fonts are served locally. Source Sans 3 includes its license in the font directory.
 
 ## Local setup
 
@@ -21,11 +32,11 @@ Requires Docker with Linux containers, Docker Compose and PowerShell 7. Node/npm
 ./tools/setup-local.ps1
 ```
 
-The script creates local secrets in the ignored `.env`, starts the isolated `kastaniengold-local` stack and initializes only `kastaniengold_local`. Repeated setup preserves existing content and settings. The theme and core plugin are mounted directly from this repository.
+The script creates local secrets in the ignored `.env`, starts the isolated `maronibiene-local` stack and initializes only `maronibiene_local`. Repeated setup preserves existing content and settings. The theme and core plugin are mounted directly from this repository.
 
 Website: http://localhost:8080/ · Admin: http://localhost:8080/wp-admin/ · Mailpit: http://localhost:8025/
 
-Local administrator: `kastaniengold-local`; password: `ADMIN_PASSWORD` in `.env`. Mail is captured locally. Keep `.env`, backups and customer data out of Git. Stop with `docker compose stop`; resume with `docker compose up -d --wait`. Preserve the named volumes.
+Local administrator: `maronibiene-local`; password: `ADMIN_PASSWORD` in `.env`. Mail is captured locally. Keep `.env`, backups and customer data out of Git. Stop with `docker compose stop`; resume with `docker compose up -d --wait`. Preserve the named volumes.
 
 Versions pinned in setup, Docker and CI: WordPress **7.1.2**, PHP **8.3**, MariaDB **11.4.13**, WooCommerce **11.1.2**, WooPayments **11.1.0**, WooCommerce PayPal Payments **4.1.3**, The SEO Framework **5.1.4**, Blocks Animation **3.2.7**, TranslatePress **3.3.7**, WP Super Cache **3.1.4**. Browser tooling: Playwright **1.63.0**, axe-core/playwright **4.13.0**. Check actual installed versions before updates; setup preserves already installed WooCommerce versions.
 
@@ -50,22 +61,22 @@ On Linux, install Chromium with `npx playwright install --with-deps chromium`. O
 [GitHub Actions](.github/workflows/build.yml) also checks withdrawal, legal snapshots, privacy, plugins, product editing, PHP/JS/JSON syntax and browser flows. After tests pass, it builds installable theme/plugin ZIPs and a compressed Docker image with SHA256 checksums. Build artifacts expire after 14 days, browser evidence after seven. The workflow does not publish or deploy.
 
 ```bash
-docker build -t kastaniengold-railway:test .
-bash tools/verify-image-apache.sh kastaniengold-railway:test
-bash tools/verify-deployment.sh kastaniengold-railway:test
+docker build -t maronibiene-railway:test .
+bash tools/verify-image-apache.sh maronibiene-railway:test
+bash tools/verify-deployment.sh maronibiene-railway:test
 bash tools/verify-media-repair.sh
 bash tools/verify-restore.sh --checkout
 ```
 
 Deployment and restoration checks create separate temporary stacks. Restore checks require free ports 8091 and 8026, preserve private backup evidence under `.local/restore-*`, and test a synthetic bank-transfer checkout rather than a real payment provider.
 
-Verification on 8 October 2026 passed all **133 browser tests**, including responsive layouts, 200% text enlargement, German/English content, WCAG checks, cart/gifts and withdrawal flows. The Docker deployment verifier passed fresh installation, the existing-shop content upgrade, EU shipping/package checks, media recovery, resumed setup and preservation of merchant edits, prices, stock and HPOS orders. The checkout adapter corrects the native email autocomplete and initial express-wallet selection; provider processing remains native. Actual provider transactions/webhooks, production mail delivery and a full manual screenreader review remain unverified.
+The automated tests cover responsive layouts, text enlargement, German and English content, accessibility, cart, gifts and withdrawal flows. Provider transactions, production mail delivery and a manual screen reader review require separate verification.
 
 The live-content upgrade runs once for a completed deployment owned by the bootstrap. It replaces only known setup passages, saves previous content, preserves custom edits and translations, links checkout information and unpublishes the unchanged WordPress example. Subsequent starts do not reseed the shop. FAQ and shipping copy describe supported EU destinations and link to the Post's official country transit information.
 
 ## Content and shop settings
 
-Edit pages and products in WordPress; navigation and templates use the Site Editor. Honey is the homepage; `/geschichte/` contains the story; `/kastanien/` uses the brown collection theme without chestnut sales. Keep the original logo unchanged, use local DM Sans/Libre Caslon Display, and maintain concrete Austrian German copy without invented product claims. TranslatePress provides English; The SEO Framework manages metadata and `/sitemap.xml`. Indexing stays disabled until public approval.
+Edit pages and products in WordPress; navigation and templates use the Site Editor. Honey is the homepage; `/geschichte/` contains the story; `/kastanien/` uses the brown collection theme without chestnut sales. Use the approved Maronibiene vector artwork and local Maronibiene Block and Source Sans 3 fonts. Keep the Austrian German copy concrete and factual. TranslatePress provides English; The SEO Framework manages metadata and `/sitemap.xml`. Indexing stays disabled until public approval.
 
 WooCommerce owns prices, tax, shipping, sessions, orders and payment status. Cart and checkout use native blocks, with gift extensions through the Store API and order CRUD/HPOS. Business rules belong in the core plugin. Do not edit WordPress, WooCommerce or third-party plugin code.
 
@@ -75,7 +86,7 @@ Initial tax configuration records the operator-confirmed agricultural flat-rate 
 
 ### Shipping
 
-The custom Post parcel method supports 27 EU countries with known excluded territories and country-specific postcode validation; billing countries are independent. Rates are editable per WooCommerce shipping zone. Common capacities and weights are under **WooCommerce → Settings → Shipping → Kastaniengold · Post-Paketstufen**.
+The custom Post parcel method supports 27 EU countries with known excluded territories and country-specific postcode validation; billing countries are independent. Rates are editable per WooCommerce shipping zone. Common capacities and weights are under **WooCommerce → Settings → Shipping → Maronibiene · Post-Paketstufen**.
 
 | Destination | PM45 | PM70 | PM120 |
 | --- | --- | --- | --- |
@@ -95,17 +106,9 @@ Withdrawal requests are stored privately and send confirmation copies; they do n
 
 ## Railway deployment
 
-Use a separate MariaDB service with a volume at `/var/lib/mysql`, and this repository's Dockerfile for WordPress. Mount the WordPress persistent volume **only at `/var/www/html/wp-content/uploads`**. Runtime theme/plugins come from the image; cache files are disposable. Use separate staging and production databases, domains, secrets, mail and payment accounts.
+Follow the [deployment guide](deploy/Railway.md). The [Railway infrastructure file](deploy/railway/railway.ts) defines the database, shop, volumes and production domain. [Dashboard variables](deploy/railway-variables.example) are available for manual setup. The first deployment requires a dedicated, empty database and a separate uploads volume. Search indexing is enabled only with the explicit production release switch described in the guide.
 
-Configure [deploy/railway-variables.example](deploy/railway-variables.example) with the actual database service references and independent salts. Apache and the public domain target port must both use **80**. Set `WP_ENVIRONMENT_TYPE=staging`; protect staging and capture its mail. Enable Railway's **Wait for CI** and deploy the tested commit. Keep the configured entrypoint; it enforces a single Prefork MPM. Root directory must contain `Dockerfile` and `railway.json`.
-
-Automatic setup defaults to `KG_AUTO_SETUP=1`. It initializes an empty target database, rejects a nonempty unrelated database and resumes interrupted installations marked as its own. URL comes from `RAILWAY_PUBLIC_DOMAIN`, overridden by `KG_SITE_URL`. Completed installations preserve content, orders, prices, inventory and settings; only targeted schema/media repair runs where applicable. Known missing original import images/thumbnails are restored at existing paths without replacing attachment IDs or edited images.
-
-Set `KG_ADMIN_USER`, `KG_ADMIN_EMAIL` and a secret `KG_ADMIN_PASSWORD` of at least 16 characters before first startup. Without a supplied password, a private generated password is stored at `/var/lib/kastaniengold/initial-admin-password`; retrieve it through an authorized service shell and save it securely before container replacement. Existing user passwords remain unchanged on redeploy. `KG_AUTO_SETUP=0` disables automatic setup; `KG_PAGE_CACHE=0` disables automatic anonymous page-cache setup.
-
-After deployment verify `/railway-health.php`, actual pages, product images, Store API, cart, guest checkout, payment events, mail and protected packing views. Diagnose database errors using actual private host, port, credentials and grants; changing initialization variables does not change passwords in an existing SQL volume. Repair through a new build/redeploy rather than resetting data. Repository cleanup does not verify the external Railway service.
-
-Anonymous homepage/story caching excludes sessions, forms, cart, checkout, orders and API traffic. Preserve these exclusions in any CDN or hosting cache. Install/update production plugins through the image, not as an unmanaged backend deployment.
+Anonymous homepage and story caching excludes sessions, forms, cart, checkout, orders and API traffic. Preserve these exclusions in any CDN or hosting cache. Update production plugins through the image.
 
 ## Backup, updates and release
 
@@ -116,10 +119,10 @@ Example local backup (Bash):
 ```bash
 mkdir -p .local
 docker compose exec -T db sh -c 'mariadb-dump -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"' > .local/database.sql
-docker compose exec -T wordpress tar -czf /tmp/kastaniengold-uploads.tar.gz -C /var/www/html/wp-content uploads
-docker compose cp wordpress:/tmp/kastaniengold-uploads.tar.gz .local/uploads.tar.gz
+docker compose exec -T wordpress tar -czf /tmp/maronibiene-uploads.tar.gz -C /var/www/html/wp-content uploads
+docker compose cp wordpress:/tmp/maronibiene-uploads.tar.gz .local/uploads.tar.gz
 ```
 
 Confirmed public operator details: Alois Vollmaier, farmer; Kohlberg 29, 8455 Oberhaag, Austria; alois.vollm@gmail.com; +43 664 163 66 88. The return address is the same, with return costs borne by the buyer. Confirm any further required business identifiers and final legal wording.
 
-Before public sales, approve actual honey varieties, taste, net contents, origin/food labeling, packaging/photos, stock, prices/base-price treatment, taxes, delivery times, packing/cards/invoices, retention and legal/privacy/withdrawal information. WooPayments and PayPal are selected but require operator onboarding and test-mode verification of success, pending, cancellation, failure and repeated signed events. Confirm transactional mail delivery and sender authentication. Publish collection dates only after confirmation. Enable the final domain `kastaniengold.at`, HTTPS and indexing after acceptance. Public deployment and real payments require an explicit operational release; technical checks alone do not mean the shop is sales-ready.
+Before public sales, approve actual honey varieties, taste, net contents, origin/food labeling, packaging/photos, stock, prices/base-price treatment, taxes, delivery times, packing/cards/invoices, retention and legal/privacy/withdrawal information. WooPayments and PayPal are selected but require operator onboarding and test-mode verification of success, pending, cancellation, failure and repeated signed events. Confirm transactional mail delivery and sender authentication. Publish collection dates only after confirmation. Enable the final domain `www.maroni-biene.at`, HTTPS and indexing after acceptance. Public deployment and real payments require an explicit operational release; technical checks alone do not mean the shop is sales-ready.

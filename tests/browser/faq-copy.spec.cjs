@@ -57,7 +57,7 @@ test('Image descriptions translate across all main pages; removed about sections
     await page.goto('/geschichte/');
     await expect(page.locator('main')).not.toContainText('UNSERE BIENENSTÄNDE');
     await expect(page.locator('.kg-about-chestnuts')).toHaveCount(0);
-    await expect(page.locator('.kg-about-intro')).toContainText('Um beides kümmern wir uns gemeinsam');
+    await expect(page.locator('.kg-about-intro')).toContainText('Alois Vollmaier und Nina Waltl');
     await expect(page.locator('.kg-story-copy')).toContainText('Wesensgemäße');
     await page.locator('main').screenshot({ path: '.local/screens/about-short-de.png' });
 });

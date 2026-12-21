@@ -5,7 +5,7 @@ $content = '/var/www/html/wp-content';
 $plugin = $content . '/plugins/wp-super-cache';
 $advanced = $content . '/advanced-cache.php';
 if ( is_file( $advanced ) && ! str_contains( file_get_contents( $advanced ), 'WP SUPER CACHE' ) ) {
-    fwrite( STDERR, "Kastaniengold cache: another cache drop-in exists; preserved. Set KG_PAGE_CACHE=0 to keep that engine.\n" );
+    fwrite( STDERR, "Die Maronibiene cache: another cache drop-in exists; preserved. Set KG_PAGE_CACHE=0 to keep that engine.\n" );
     exit( 1 );
 }
 // Use the upstream drop-in and configuration sample, without editing vendors.
@@ -39,4 +39,4 @@ $process = proc_open(
     array( 0 => array( 'file', '/dev/null', 'r' ), 1 => STDOUT, 2 => STDERR ), $pipes
 );
 if ( ! is_resource( $process ) || 0 !== proc_close( $process ) ) { exit( 1 ); }
-echo "Kastaniengold cache: anonymous information pages enabled; cookies, query strings, cart, checkout, orders, REST and forms bypass the cache.\n";
+echo "Die Maronibiene cache: anonymous information pages enabled; cookies, query strings, cart, checkout, orders, REST and forms bypass the cache.\n";

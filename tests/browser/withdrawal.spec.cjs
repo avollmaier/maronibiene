@@ -12,7 +12,7 @@ test('Guest withdrawal: nonce, actual HTTP submission, private receipt and local
     test.setTimeout(90000);
     const reference = 'KG-HTTP-' + randomBytes(10).toString('hex');
     try {
-        const invalid = await request.post('/wp-admin/admin-post.php', { form: { action: 'kastaniengold_withdrawal', kg_withdrawal_nonce: 'invalid', name: 'HTTP Prüfname', email: 'http-withdrawal@example.invalid', order_number: reference, message: 'Teilwiderruf: ein Glas.' } });
+        const invalid = await request.post('/wp-admin/admin-post.php', { form: { action: 'maronibiene_withdrawal', kg_withdrawal_nonce: 'invalid', name: 'HTTP Prüfname', email: 'http-withdrawal@example.invalid', order_number: reference, message: 'Teilwiderruf: ein Glas.' } });
         expect(invalid.url()).toContain('ruecktritt=fehler');
         expect(fixture('inspect', reference)).toEqual([]);
         await page.goto('/widerruf/');
@@ -24,7 +24,7 @@ test('Guest withdrawal: nonce, actual HTTP submission, private receipt and local
         await page.getByRole('button', { name: 'Widerruf bestätigen', exact: true }).click();
         await expect(page).toHaveURL(/ruecktritt=erhalten/);
         await expect(page.locator('.kg-booking-success')).toContainText('Rücktrittserklärung ist eingelangt');
-        await request.post('/wp-admin/admin-post.php', { form: { action: 'kastaniengold_withdrawal', kg_withdrawal_nonce: nonce, name: 'HTTP Prüfname', email: 'http-withdrawal@example.invalid', order_number: reference, message: 'Teilwiderruf: ein Glas. 🌰' } });
+        await request.post('/wp-admin/admin-post.php', { form: { action: 'maronibiene_withdrawal', kg_withdrawal_nonce: nonce, name: 'HTTP Prüfname', email: 'http-withdrawal@example.invalid', order_number: reference, message: 'Teilwiderruf: ein Glas. 🌰' } });
         const records = fixture('inspect', reference);
         expect(records).toHaveLength(1);
         expect(records[0].status).toBe('private');
@@ -44,7 +44,7 @@ test('Concurrent guest declarations obey the recipient budget before persistence
         await page.goto('/widerruf/');
         const nonce = await page.locator('[name=kg_withdrawal_nonce]').inputValue();
         const results = await Promise.all(Array.from({ length: 12 }, (_, index) => request.post('/wp-admin/admin-post.php', { form: {
-            action: 'kastaniengold_withdrawal', kg_withdrawal_nonce: nonce, name: 'Budget Prüfname',
+            action: 'maronibiene_withdrawal', kg_withdrawal_nonce: nonce, name: 'Budget Prüfname',
             email: reference.toLowerCase() + '@example.invalid', order_number: reference, message: 'Widerruf Artikel ' + index
         } })));
         expect(results.some(result => result.url().includes('ruecktritt=begrenzt'))).toBeTruthy();

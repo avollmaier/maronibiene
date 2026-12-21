@@ -1,7 +1,7 @@
 <?php
 /** Integration checks only in the disposable deployment database. */
 if ( 'staging' !== wp_get_environment_type() || 'kg_deploy_test' !== DB_NAME || 'https://deploy-test.example.invalid' !== get_option( 'home' ) ) { WP_CLI::error( 'Isolated deployment test only.' ); }
-use Kastaniengold\Core\Post_Shipping;
+use Maronibiene\Core\Post_Shipping;
 $assert = static function ( $condition, $message ) { if ( ! $condition ) { WP_CLI::error( $message ); } WP_CLI::log( 'PASS: ' . $message ); };
 $api = static function ( $data, $route = 'cart/update-customer' ) {
     $request = new WP_REST_Request( 'POST', '/wc/store/v1/' . $route );
@@ -15,7 +15,7 @@ $address = array( 'first_name'=>'Test','last_name'=>'Beispiel','address_1'=>'Tes
 try {
     wc_load_cart();
     WC()->cart->empty_cart();
-    $jar = wc_get_product_id_by_sku( 'KG-V5-kastanienhonig' );
+    $jar = wc_get_product_id_by_sku( 'MB-kastanienhonig' );
     WC()->cart->add_to_cart( $jar, 1 );
     foreach ( $postcodes as $country => $postcode ) {
         $shipping = array_merge( $address, array( 'country'=>$country, 'postcode'=>$postcode ) );
@@ -42,7 +42,7 @@ try {
         $assert( abs( (float) round( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2 ) - $cost ) < 0.001, 'Native tier/multiple packages for ' . $quantity . ' jars' );
     }
     WC()->cart->empty_cart();
-    WC()->cart->add_to_cart( wc_get_product_id_by_sku( 'KG-V5-geschenkbox' ), 1 );
+    WC()->cart->add_to_cart( wc_get_product_id_by_sku( 'MB-geschenkbox' ), 1 );
     WC()->cart->calculate_totals();
     $assert( abs( (float) round( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2 ) - 7.83 ) < 0.001, 'Gift box reserves four spaces, no double-counted components' );
     WC()->cart->add_to_cart( $jar, 3 );
@@ -58,7 +58,7 @@ try {
     WC()->cart->calculate_totals();
     $assert( 0.0 === (float) round( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax(), 2 ), 'Empty cart has no shipping' );
     foreach ( array('kastanienhonig','bluetenhonig','honigduo','geschenkbox') as $slug ) {
-        $product = wc_get_product(wc_get_product_id_by_sku('KG-V5-'.$slug));
+        $product = wc_get_product(wc_get_product_id_by_sku('MB-'.$slug));
         $assert( ! str_contains($product->get_short_description(),'unserem Sortiment') && strlen($product->get_description()) > 80, 'Initial editorial product copy: '.$slug );
     }
     update_option('kg_post_shipping_verified',true,false);
