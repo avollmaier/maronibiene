@@ -64,7 +64,7 @@ function install(): void {
         order_ref char(64) DEFAULT NULL,
         PRIMARY KEY  (id),
         KEY history (visit,id),
-        UNIQUE KEY conversion (order_ref,kind)
+        UNIQUE KEY mb_order_kind (order_ref,kind)
     ) $collation" );
     if ( $wpdb->get_var( "SHOW COLUMNS FROM {$wpdb->prefix}mb_visits LIKE 'creative'" )
         && $wpdb->get_var( "SHOW COLUMNS FROM {$wpdb->prefix}mb_events LIKE 'cents'" ) ) {
