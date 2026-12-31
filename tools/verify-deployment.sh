@@ -41,6 +41,9 @@ wp eval '
     if (!is_file($secret) || (fileperms($secret) & 0777) !== 0600 || !wp_check_password(trim(file_get_contents($secret)), get_user_by("login", "maronibiene")->user_pass)) { WP_CLI::error("Private automatic credentials missing"); }
     if (get_option("home") !== "https://deploy-test.example.invalid" || get_option("stylesheet") !== "maronibiene" || !class_exists("WooCommerce") || get_option("woocommerce_custom_orders_table_enabled") !== "yes") { WP_CLI::error("Initial shop configuration missing"); }
     $pages = get_option("maronibiene_seed_pages");
+    if (!\Maronibiene\Core\Analytics\ready() || !wp_next_scheduled("mb_visits_prune")) { WP_CLI::error("Visit schema or scheduled cleanup missing"); }
+    global $wpdb;
+    if ($wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}mb_visits") !== "0" || $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}mb_events") !== "0") { WP_CLI::error("Unexpected activity without consent"); }
     if (count($pages) !== 3 || get_option("page_on_front") != $pages["honig"]) { WP_CLI::error("Native pages missing"); }
     foreach ($pages as $id) { if (get_post_status($id) !== "publish") { WP_CLI::error("Unpublished page"); } }
     if (!has_block("woocommerce/checkout", get_post(wc_get_page_id("checkout"))) || !has_block("maronibiene/gift-message", get_post(wc_get_page_id("checkout")))) { WP_CLI::error("Checkout blocks missing"); }

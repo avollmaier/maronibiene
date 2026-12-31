@@ -139,6 +139,7 @@ function handle_harvest_booking(): void {
     $consent = isset( $_POST['consent'] ) && is_scalar( $_POST['consent'] ) ? (string) $_POST['consent'] : '';
     $id = create_harvest_booking( $slot_id, compact( 'people', 'name', 'email', 'phone', 'consent' ) );
     if ( is_wp_error( $id ) || ! $id ) { $fail(); }
+    do_action( 'maronibiene_harvest_registered' );
     $when = wp_date( 'l, j. F Y · H:i', harvest_start_timestamp( $slot_id ) ) . ' Uhr'; $location = get_post_meta( $slot_id, 'kg_harvest_location', true );
     /* translators: 1: participant name, 2: number of people, 3: date/time, 4: meeting point. */
     $participant_mail = wp_mail( $email, __( 'Deine Anmeldung zum Kastaniensammeln', 'maronibiene-core' ), sprintf( __( "Hallo %1\$s,\n\nwir haben deine Anmeldung für %2\$d Person(en) am %3\$s erhalten. Treffpunkt: %4\$s.\n\nWir melden uns, falls sich wetterbedingt etwas ändert.\n\nAlois & Nina", 'maronibiene-core' ), $name, $people, $when, $location ) );

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Die Maronibiene Core
  * Description: Produkte, Geschenkboxen und Kastaniensammeltage für Die Maronibiene.
- * Version: 0.5.19
+ * Version: 0.6.0
  * Requires at least: 7.1
  * Requires PHP: 8.3
  * Requires Plugins: woocommerce
@@ -26,7 +26,11 @@ require_once __DIR__ . '/multilingual.php';
 require_once __DIR__ . '/checkout-compat.php';
 // Personalised cards and addresses must never enter a translation dictionary.
 add_filter( 'trp_no_translate_selectors', static function ( $selectors ) {
-    return array_merge( $selectors, array( '.kg-card-preview', '.woocommerce-customer-details', '.wc-block-components-address-card' ) );
+    return array_merge( $selectors, array(
+        '.kg-card-preview', '.woocommerce-customer-details', '.wc-block-components-address-card',
+        // These live regions are already translated locally. Replacing their text moves the submit button on blur.
+        '.kg-gift-count', '.kg-gift-status', '#mb-choice', '.mb-preference',
+    ) );
 } );
 add_action( 'init', static function () { load_plugin_textdomain( 'maronibiene-core', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' ); }, -1 );
 
@@ -45,6 +49,7 @@ add_action( 'plugins_loaded', static function () {
     require_once __DIR__ . '/product-information.php';
     require_once __DIR__ . '/gifts.php';
     require_once __DIR__ . '/legal-documents.php';
+    require_once __DIR__ . '/analytics/visits.php';
 } );
 
 add_action( 'init', static function () {

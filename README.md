@@ -104,6 +104,22 @@ Publish chestnut collection dates only with confirmed time, capacity, location a
 
 Withdrawal requests are stored privately and send confirmation copies; they do not automatically change payment/order status or issue refunds. Legal text snapshots are attached to orders and customer emails. Privacy export/erasure uses WordPress tools and WooCommerce order APIs; custom booking/withdrawal deletion requires administrative release. Confirm retention and handling of mail, backups and provider copies before operation.
 
+### Shop-Statistik und Kampagnen
+
+Unter **WooCommerce → Besucher & Kaufverlauf** sehen Personen mit der Berechtigung `manage_woocommerce` einzelne eingewilligte Besuche. Die Ansicht aktualisiert sich alle 15 Sekunden. Eigene Shop-Admin-Aufrufe bleiben außen vor. Mit „Kampagnenlink erstellen“ lassen sich Links zu Produkten, Startseite und Kastanien erzeugen. Die Links enthalten ausschließlich gemeinsame Kampagnenbegriffe, keine Kunden- oder Empfängerkennungen.
+
+Beispiel für einen Instagram-Beitrag
+
+```text
+https://maronibiene.at/?utm_source=instagram&utm_medium=social&utm_campaign=fruehling&utm_content=feed
+```
+
+Die erste gemessene Seite eines Besuchs liefert Quelle, Medium, Kampagne und Motiv. Ohne UTM-Quelle verwenden wir die verweisende Domain, sofern der Browser sie übermittelt. Direktaufrufe und fehlende Quellen erscheinen zusammen. Die Geräteklasse basiert auf der Fensterbreite. Eine lokale WooCommerce-Geodatenbank kann optional das Land liefern. Die Statistik benötigt keinen externen Analysedienst und keine weiteren Railway-Variablen.
+
+Die Kennzahlen zählen Besuche pro Schritt. Ein im Warenkorb gestarteter Besuch braucht beispielsweise keinen Produktaufruf. Ein bezahlter Betrag zählt einmal je Bestellung und enthält Versand, vor Erstattungen. Die Zuordnung erfolgt zum ursprünglichen Besuch, auch wenn WooCommerce die Zahlung später bestätigt. Die Ansicht eignet sich zum Kampagnenvergleich. Verbindliche Bestellzahlen und Erstattungen stehen weiterhin in WooCommerce.
+
+Die Website merkt sich eine Entscheidung 180 Tage in `mb_stats`. Erst eine Zustimmung aktiviert `mb_visit` für 30 Minuten ab der letzten Aktivität. Ein Widerruf in der Fußzeile beendet die Messung und fordert die Entfernung des aktuellen Besuchs an. Alle Besuchsdaten werden nach 30 Tagen durch das stündliche Ereignis `mb_visits_prune` oder beim nächsten neuen Besuch bereinigt. Das Plugin richtet `mb_visits` und `mb_events` mit dem WordPress-Tabellenpräfix automatisch ein. Die deutsche und englische Datenschutzerklärung erhalten den Abschnitt „Shop-Statistik“ beim Anzeigen.
+
 ## Railway deployment
 
 Follow the [deployment guide](deploy/Railway.md). The [Railway infrastructure file](deploy/railway/railway.ts) defines the database, shop, volumes and production domain. [Dashboard variables](deploy/railway-variables.example) are available for manual setup. The first deployment requires a dedicated, empty database and a separate uploads volume. Search indexing is enabled only with the explicit production release switch described in the guide.

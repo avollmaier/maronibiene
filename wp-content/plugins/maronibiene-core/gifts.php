@@ -266,7 +266,7 @@ function gift_form( $context = 'cart' ): string {
         <div class="kg-gift-text" <?php echo ! $gift['card'] ? 'hidden' : ''; ?>>
             <label for="<?php echo esc_attr( $id . '-message' ); ?>"><?php esc_html_e( 'Deine Nachricht (optional)', 'maronibiene-core' ); ?></label>
             <textarea id="<?php echo esc_attr( $id . '-message' ); ?>" name="kg_gift[message]" rows="4" autocomplete="off" aria-describedby="<?php echo esc_attr( $id . '-count ' . $id . '-error' ); ?>"><?php echo esc_textarea( $gift['message'] ); ?></textarea>
-            <p class="kg-gift-count" id="<?php echo esc_attr( $id . '-count' ); ?>"><?php echo esc_html( mb_strlen( $gift['message'] ) . ' / 240 Zeichen' ); ?></p>
+            <p class="kg-gift-count" data-no-translation id="<?php echo esc_attr( $id . '-count' ); ?>"><?php echo esc_html( mb_strlen( $gift['message'] ) . ' / 240 ' . __( 'Zeichen', 'maronibiene-core' ) ); ?></p>
             <label for="<?php echo esc_attr( $id . '-sender' ); ?>"><?php esc_html_e( 'Von (optional)', 'maronibiene-core' ); ?></label>
             <input id="<?php echo esc_attr( $id . '-sender' ); ?>" type="text" name="kg_gift[sender]" maxlength="80" autocomplete="off" value="<?php echo esc_attr( $gift['sender'] ); ?>">
             <div class="kg-card-preview"><p class="kg-eyebrow"><?php esc_html_e( 'Deine Grußkarte', 'maronibiene-core' ); ?></p><p class="kg-card-message"><?php echo esc_html( '' !== $gift['message'] ? $gift['message'] : __( 'Leere Karte zum Selbstbeschriften', 'maronibiene-core' ) ); ?></p><p class="kg-card-sender"><?php echo esc_html( '' !== $gift['sender'] ? __( 'Von ', 'maronibiene-core' ) . $gift['sender'] : '' ); ?></p></div>
