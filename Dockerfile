@@ -26,6 +26,12 @@ RUN set -eux; \
     rm -f /tmp/woopayments.zip /tmp/paypal.zip /tmp/woocommerce.zip /tmp/seo.zip /tmp/animation.zip /tmp/translation.zip /tmp/cache.zip /tmp/core-language.zip /tmp/woo-language.zip; \
     apt-get purge -y --auto-remove unzip; rm -rf /var/lib/apt/lists/*
 
+# Offline country lookup. Keep the data and the writable update directory outside the web root.
+COPY deploy/geoip/ /opt/maronibiene/geoip/
+RUN set -eu; cd /opt/maronibiene/geoip; \
+    gzip -dc dbip-country-lite-2026-12.mmdb.gz > country.mmdb; \
+    install -d -o www-data -g www-data -m 0750 /var/cache/maronibiene
+
 COPY --chown=www-data:www-data wp-content/themes/maronibiene /usr/src/wordpress/wp-content/themes/maronibiene
 COPY --chown=www-data:www-data wp-content/plugins/maronibiene-core /usr/src/wordpress/wp-content/plugins/maronibiene-core
 COPY --chown=www-data:www-data deploy/railway-health.php /usr/src/wordpress/railway-health.php

@@ -16,7 +16,7 @@ add_action( 'admin_menu', static function () {
     $screen = add_submenu_page( 'woocommerce', 'Besucher & Kaufverlauf', 'Besucher & Kaufverlauf', 'manage_woocommerce', REPORT_SLUG, __NAMESPACE__ . '\\screen' );
     if ( ! $screen ) { return; }
     add_action( 'load-' . $screen, static function () {
-        wp_enqueue_style( 'mb-report', plugins_url( 'dashboard.css', __FILE__ ), array(), '0.6.0' );
+        wp_enqueue_style( 'mb-report', plugins_url( 'dashboard.css', __FILE__ ), array(), '0.7.0' );
         wp_enqueue_script( 'mb-report', plugins_url( 'dashboard.js', __FILE__ ), array(), '0.6.0', true );
     } );
 }, 60 );
@@ -44,7 +44,7 @@ function screen(): void {
     <div class="wrap mb-report">
         <header class="mb-head">
             <div><h1>Besucher &amp; Kaufverlauf</h1>
-            <p>Besuche mit Einwilligung · Zeitangaben in <?php echo esc_html( wp_timezone_string() ); ?></p></div>
+            <p>Besuche mit Einwilligung · Zeitangaben in <?php echo esc_html( wp_timezone_string() ); ?> · <a href="<?php echo sales_link(); ?>">Alle Umsätze &amp; Produkte</a></p></div>
             <nav aria-label="Zeitraum">
                 <?php foreach ( WINDOWS as $key => $label ) : ?>
                     <a href="<?php echo report_link( array( 'days' => $key, 'pg' => 1 ) + $options ); ?>" <?php echo $options['days'] === $key ? 'aria-current="true"' : ''; ?>><?php echo esc_html( $label ); ?></a>
@@ -61,6 +61,7 @@ function screen(): void {
         <div id="mb-data" data-nonce="<?php echo esc_attr( wp_create_nonce( REPORT_SLUG ) ); ?>">
             <?php report( $options ); ?>
         </div>
+        <p>Das Besuchsland ist eine Schätzung, etwa bei VPN-Nutzung kann es abweichen. <a href="https://db-ip.com/" rel="noreferrer">IP Geolocation by DB-IP</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></p>
     </div>
     <?php
 }
@@ -238,7 +239,7 @@ function report( array $options ): void {
             $id = strtoupper( substr( $row->visit, 0, 8 ) );
             $device = array( 'phone' => 'Mobil', 'tablet' => 'Tablet', 'desktop' => 'Desktop' )[ $row->device ] ?? 'Sonstige';
             $meta = array( $device, 'Sprache ' . strtoupper( $row->lang ) );
-            if ( $row->country ) { $meta[] = 'Land ' . $row->country; }
+            $meta[] = WC()->countries->get_countries()[ $row->country ] ?? 'Land unbekannt';
             $active = $row->seen >= $live;
             ?>
             <details data-visit="<?php echo esc_attr( $id ); ?>">
@@ -296,5 +297,21 @@ function report( array $options ): void {
             <?php endforeach; ?>
         </section>
     </div>
+    <?php
+    $by_country = $wpdb->get_results( "SELECT v.country, COUNT(*) AS visits, SUM(s.paid) AS payments, SUM(s.revenue) AS revenue
+        FROM ($summary) AS s JOIN $visits v ON s.visit=v.visit GROUP BY v.country ORDER BY visits DESC, revenue DESC" );
+    $names = WC()->countries->get_countries();
+    ?>
+    <section><h2>Besuche nach Land</h2>
+        <p>Geschätzter Standort beim ersten gemessenen Aufruf. Umsatz nur aus Besuchen mit Einwilligung, inklusive Versand und vor Erstattungen.</p>
+        <div class="mb-sources"><table><thead><tr><th>Besuchsland</th><th>Besuche</th><th>Bezahlt</th><th>Kaufquote</th><th>Umsatz</th></tr></thead><tbody>
+        <?php foreach ( $by_country as $row ) : ?>
+            <tr><td><?php echo esc_html( $names[ $row->country ] ?? 'Unbekannt' ); ?></td>
+                <td><?php echo (int) $row->visits; ?></td><td><?php echo (int) $row->payments; ?></td>
+                <td><?php echo esc_html( number_format_i18n( 100 * $row->payments / $row->visits, 1 ) ); ?> %</td>
+                <td><?php echo esc_html( euros( $row->revenue ) ); ?></td></tr>
+        <?php endforeach; ?>
+        </tbody></table></div>
+    </section>
     <?php
 }

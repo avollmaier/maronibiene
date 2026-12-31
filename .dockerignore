@@ -7,6 +7,8 @@
 !wp-content/plugins/maronibiene-core/
 !wp-content/plugins/maronibiene-core/**
 !deploy/
+!deploy/geoip/
+!deploy/geoip/**
 !deploy/railway-health.php
 !deploy/maronibiene-entrypoint.sh
 !deploy/bootstrap.php

@@ -119,14 +119,7 @@ function source_name( array $data ): string {
     return in_array( $domain, $known, true ) ? $domain : $host;
 }
 
-function country(): string {
-    // Use only the local database, never an external IP lookup or store default.
-    if ( ! class_exists( '\WC_Geolocation' ) ) { return ''; }
-    $ip = \WC_Geolocation::get_ip_address();
-    if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) { return ''; }
-    $code = \WC_Geolocation::geolocate_ip( $ip, false, false )['country'] ?? '';
-    return preg_match( '/\A[A-Z]{2}\z/', $code ) ? $code : '';
-}
+require_once __DIR__ . '/country.php';
 
 function start_visit( string $visit, array $data ): bool {
     global $wpdb;
@@ -229,4 +222,7 @@ add_action( 'rest_api_init', static function () {
 
 require_once __DIR__ . '/commerce.php';
 require_once __DIR__ . '/consent.php';
-if ( is_admin() ) { require_once __DIR__ . '/dashboard.php'; }
+if ( is_admin() ) {
+    require_once __DIR__ . '/dashboard.php';
+    require_once __DIR__ . '/sales.php';
+}

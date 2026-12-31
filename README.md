@@ -114,11 +114,17 @@ Beispiel für einen Instagram-Beitrag
 https://maronibiene.at/?utm_source=instagram&utm_medium=social&utm_campaign=fruehling&utm_content=feed
 ```
 
-Die erste gemessene Seite eines Besuchs liefert Quelle, Medium, Kampagne und Motiv. Ohne UTM-Quelle verwenden wir die verweisende Domain, sofern der Browser sie übermittelt. Direktaufrufe und fehlende Quellen erscheinen zusammen. Die Geräteklasse basiert auf der Fensterbreite. Eine lokale WooCommerce-Geodatenbank kann optional das Land liefern. Die Statistik benötigt keinen externen Analysedienst und keine weiteren Railway-Variablen.
+Die erste gemessene Seite eines Besuchs liefert Quelle, Medium, Kampagne und Motiv. Ohne UTM-Quelle verwenden wir die verweisende Domain, sofern der Browser sie übermittelt. Direktaufrufe und fehlende Quellen erscheinen zusammen. Die Geräteklasse basiert auf der Fensterbreite. Für das geschätzte Besuchsland nutzt der Shop nach Einwilligung die lokale Datenbank [IP Geolocation by DB-IP](https://db-ip.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Er sendet keine IP-Adressen an DB-IP. Der tägliche WordPress-Cronjob `mb_country_refresh` lädt eine neue Monatsausgabe bei Verfügbarkeit. Bei Ausfall bleibt die letzte funktionierende Datei oder die mitgelieferte Ausgabe verfügbar. Es sind keine zusätzlichen Railway-Variablen und kein Lizenzschlüssel nötig.
 
 Die Kennzahlen zählen Besuche pro Schritt. Ein im Warenkorb gestarteter Besuch braucht beispielsweise keinen Produktaufruf. Ein bezahlter Betrag zählt einmal je Bestellung und enthält Versand, vor Erstattungen. Die Zuordnung erfolgt zum ursprünglichen Besuch, auch wenn WooCommerce die Zahlung später bestätigt. Die Ansicht eignet sich zum Kampagnenvergleich. Verbindliche Bestellzahlen und Erstattungen stehen weiterhin in WooCommerce.
 
 Die Website merkt sich eine Entscheidung 180 Tage in `mb_stats`. Erst eine Zustimmung aktiviert `mb_visit` für 30 Minuten ab der letzten Aktivität. Ein Widerruf in der Fußzeile beendet die Messung und fordert die Entfernung des aktuellen Besuchs an. Alle Besuchsdaten werden nach 30 Tagen durch das stündliche Ereignis `mb_visits_prune` oder beim nächsten neuen Besuch bereinigt. Das Plugin richtet `mb_visits` und `mb_events` mit dem WordPress-Tabellenpräfix automatisch ein. Die deutsche und englische Datenschutzerklärung erhalten den Abschnitt „Shop-Statistik“ beim Anzeigen.
+
+### Umsatz und Produkte
+
+Unter **WooCommerce → Umsatz & Produkte** stehen die Gesamtverkäufe mit frei wählbarem Zeitraum und dem gleich langen Vorzeitraum. Maßgeblich ist der Zahlungstag in der Zeitzone des Shops. Der Gesamtumsatz enthält Steuern und Versand nach Rabatten und Erstattungen. Erstattungen mindern den ursprünglichen Zahlungszeitraum. Die Produktzeilen schließen Versand aus und berücksichtigen Erstattungen, die einer Position zugeordnet wurden. Ein Set zählt einmal. Die Kaufstatistik verwendet nur WooCommerce-Bestellungen, unabhängig von der Besuchsstatistik.
+
+Für den Durchschnitt je Käufer zählen gleiche Rechnungs-E-Mail-Adressen pro Zeitraum einmal. Die Berechnung verwendet temporäre Hashwerte. Käuferkennungen und Kontaktangaben erscheinen nicht im Bericht. Die verlinkten WooCommerce-Standardberichte können durch abweichende Status-, Datums- und Erstattungseinstellungen andere Ergebnisse zeigen.
 
 ## Railway deployment
 

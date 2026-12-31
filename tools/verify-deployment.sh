@@ -156,6 +156,8 @@ wp eval '
     foreach ($zones as $zone) { foreach ($zone["shipping_methods"] as $method) { if (get_option("woocommerce_maronibiene_post_".$method->instance_id."_settings")["pm45"] !== "19.99") { WP_CLI::error("Redeploy replaced shipping price"); } } }
     WP_CLI::success("Redeploy preserves backend edits, price, stock, settings and HPOS order.");
 '
+"${compose[@]}" cp tools/verify-sales.php wordpress:/tmp/mb-verify-sales.php
+wp eval-file /tmp/mb-verify-sales.php
 if "${compose[@]}" run --rm -T -e WORDPRESS_TABLE_PREFIX=wrong_ wordpress >/tmp/"$project"-wrong-prefix.log 2>&1; then
     echo 'Wrong prefix unexpectedly installed a second shop.'; exit 1
 fi
