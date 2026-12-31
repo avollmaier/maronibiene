@@ -76,6 +76,9 @@ add_filter( 'render_block_core/paragraph', static function ( $html, $block ) {
 }, 10, 2 );
 // The packaging photos keep their media IDs. Refresh cached renditions after a new export.
 function maronibiene_packaging_revision( int $id ): int {
+    if ( $id && $id === (int) get_option( 'site_icon' ) ) {
+        return (int) ( wp_get_attachment_metadata( $id )['filesize'] ?? 0 );
+    }
     $media = (array) get_option( 'maronibiene_seed_media', array() );
     $key = array_search( $id, array_map( 'intval', $media ), true );
     if ( ! in_array( $key, array( 'ernte', 'bluetenhonig-produkt', 'kastanienhonig-produkt', 'honigduo-produkt', 'geschenkbox-produkt' ), true ) ) { return 0; }

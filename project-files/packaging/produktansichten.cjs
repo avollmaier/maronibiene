@@ -6,7 +6,7 @@
 const { chromium } = require('@playwright/test');
 const { readFileSync, mkdirSync, writeFileSync } = require('node:fs');
 const { resolve, basename } = require('node:path');
-const { frontLabel, photography, colors } = require('../Design-Tokens.json');
+const { frontLabel, photography, colors, logo } = require('../Design-Tokens.json');
 
 const { printSeal, sealArtwork } = require('./siegel.cjs');
 const project = resolve(__dirname, '..');
@@ -44,12 +44,11 @@ function printingPlate(file) {
 // and the gaps in the print reveal the fibres of the actual greeting card.
 function cardStamp() {
     const svg = readFileSync(resolve(project, frontLabel.masters[blossom]), 'utf8');
-    const start = svg.indexOf('<g transform="translate(600 27)');
-    const end = svg.indexOf('<g transform="translate(600 280)', start);
-    if (start < 0 || end < 0) throw Error('Bienenzeichen im Rundumetikett fehlt.');
     const filter = svg.match(/<filter id="druck"[\s\S]*?<\/filter>/)[0];
-    const stamp = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="510" viewBox="500 23 200 170">' +
-        '<defs>' + filter + '</defs><g filter="url(#druck)">' + svg.slice(start, end) + '</g></svg>';
+    const icon = readFileSync(resolve(project, logo.icon), 'utf8');
+    const stamp = icon.replace('width="120" height="120" viewBox="0 0 120 120"', 'width="600" height="510" viewBox="0 9 120 102"')
+        .replace('</title>', '</title><defs>' + filter + '</defs><g filter="url(#druck)">')
+        .replace('</svg>', '</g></svg>');
     return 'data:image/svg+xml;base64,' + Buffer.from(stamp).toString('base64');
 }
 

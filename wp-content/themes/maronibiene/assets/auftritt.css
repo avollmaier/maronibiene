@@ -318,7 +318,7 @@ header.wp-block-template-part.kg-header-away:not(:focus-within) { transform: tra
     aspect-ratio: 2.1;
     left: 84%;
     top: 5%;
-    background: url("bienenflug.svg") center / contain no-repeat;
+    background: url("bienenflug.svg?ver=07") center / contain no-repeat;
     transform: rotate(-9deg);
 }
 @media (min-width: 761px) {
@@ -663,7 +663,7 @@ header.wp-block-template-part.kg-header-away:not(:focus-within) { transform: tra
     width: 68px;
     height: 66px;
     margin: -4px auto 6px;
-    background: url("bienenzeichen.svg") center / contain no-repeat;
+    background: url("bienenzeichen.svg?ver=07") center / contain no-repeat;
     mix-blend-mode: multiply;
 }
 .kg-card-preview .kg-card-message {

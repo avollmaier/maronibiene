@@ -34,7 +34,7 @@ wp eval '
     }
     if (hash_file("sha256",get_attached_file($media["logo-original"])) !== hash_file("sha256","/opt/maronibiene/assets/logo-original.png")) { WP_CLI::error("Logo changed"); }
     foreach (["kastanienhonig", "bluetenhonig", "honigduo", "geschenkbox"] as $slug) {
-        if (wc_get_product(wc_get_product_id_by_sku("MB-".$slug))->get_image_id() !== $media[$slug."-produkt"]) { WP_CLI::error("Product image assignment changed"); }
+        if ((int) wc_get_product(wc_get_product_id_by_sku("MB-".$slug))->get_image_id() !== (int) $media[$slug."-produkt"]) { WP_CLI::error("Product image assignment changed"); }
     }
     update_option("kg_media_snapshot", array_map("wp_get_attachment_metadata", $media));
     WP_CLI::success("Originals, thumbnails and unchanged logo restored; IDs and product assignments preserved.");

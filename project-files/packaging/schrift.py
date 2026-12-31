@@ -70,34 +70,19 @@ for base, accented in zip("AOU", "ÄÖÜ"):
     w, drawing = GLYPHS[base]
     GLYPHS[accented] = w, drawing + "".join(
         f"M{x} 770v83h76v-83Z" for x in (w // 2 - 119, w // 2 + 43))
-# Quadratic outlines of the chestnut in Die-Maronibiene-freigestellt.svg.
-# The two counters keep the shape readable even without colour font support.
+# Faceted O of the wordmark. Both counters show the underlying paper.
 CHESTNUT = (782, (
-    "M391 -6Q320 -6 254 6Q188 18 142 50Q87 87 54 143Q22 199 14 263Q5 327 21 391Q37 455 77 508"
-    "Q118 561 164 592Q210 622 250 642Q290 662 318 678Q346 694 357 712Q369 730 391 730"
-    "Q413 730 425 712Q436 694 464 678Q492 662 532 642Q572 622 618 592Q664 561 705 508"
-    "Q745 455 761 391Q777 327 768 263Q760 199 728 143Q695 87 640 50Q594 18 528 6Q462 -6 391 -6Z"
-    "M391 74Q433 74 474 80Q515 86 547 95Q579 105 596 116Q605 122 613 130Q587 148 546 159"
-    "Q512 169 472 173Q432 178 391 178Q350 178 310 173Q270 169 236 159Q195 148 169 130"
-    "Q177 122 186 116Q203 105 235 95Q267 86 308 80Q349 74 391 74Z"
-    "M134 169Q152 183 174 192Q197 202 222 209Q260 220 303 225Q347 230 391 230Q435 230 479 225"
-    "Q522 220 560 209Q585 202 608 192Q630 183 648 169Q676 211 685 262Q694 314 684 366"
-    "Q673 418 641 460Q609 502 572 527Q534 551 496 570Q469 584 442 597Q414 611 391 630"
-    "Q368 611 340 597Q313 584 286 570Q248 551 210 527Q173 502 141 460Q109 418 98 366"
-    "Q88 314 97 262Q106 211 134 169Z"
-    "M195 326Q185 327 180 334Q175 340 177 348Q190 430 271 483Q278 488 286 486Q294 484 298 478"
-    "Q303 471 301 463Q299 455 293 451Q226 406 215 342Q212 325 195 326Z"
-))
-GOLD = (782, (
-    "M125 124Q144 151 185 169Q226 186 279 195Q333 204 391 204Q449 204 503 195Q556 186 597 169"
-    "Q638 151 657 124L618 83Q590 64 544 52Q498 40 445 36Q391 32 337 36Q284 40 238 52Q192 64 164 83Z"
+    "M391 734 463 662 645 557 743 387V151L592 0H190L39 151V387L137 557 319 662Z"
+    "M391 626 369 603 195 503 118 370V191L250 235H532L664 191V370L587 503 413 603Z"
+    "M165 135 224 76H558L617 135 490 178H292Z"
+    "M179 321V360L238 462 297 496 317 461 268 433 219 349V321Z"
 ))
 
 
 def build():
     cmap, paths, metrics = {}, {}, {}
     fb = FontBuilder(1000, isTTF=True)
-    alternate = {"O.maroni": CHESTNUT, "O.maroni.ink": CHESTNUT, "O.maroni.gold": GOLD}
+    alternate = {"O.maroni": CHESTNUT}
     for symbol, (width, drawing) in {".notdef": (380, ""), **GLYPHS, **alternate}.items():
         name = symbol
         if len(symbol) == 1:
@@ -109,7 +94,6 @@ def build():
         if drawing:
             parse_path(drawing, TransformPen(pen, (1, 0, 0, 1, 52, 0)))
         paths[name] = pen.glyph()
-        # COLR layers share a common origin, including the inset gold portion.
         lsb = min(x for x, _ in paths[name].coordinates) if drawing else 0
         metrics[name] = (width + 104, lsb)
     cmap[0xAD] = cmap[45]
@@ -120,14 +104,12 @@ def build():
     fb.setupGlyf(paths)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=855, descent=-145)
-    fb.setupNameTable({"familyName": "Maronibiene Block", "styleName": "Regular",
-                       "fullName": "Maronibiene Block Regular", "psName": "MaronibieneBlock-Regular",
-                       "uniqueFontIdentifier": "2.0;MaronibieneBlock-Regular", "version": "Version 2.0"})
+    fb.setupNameTable({"familyName": "Maronibiene Block B Facetten", "styleName": "Regular",
+                       "fullName": "Maronibiene Block B Facetten Regular", "psName": "MaronibieneBlock-B-Facetten-Regular",
+                       "uniqueFontIdentifier": "2.2;MaronibieneBlock-B-Facetten-Regular", "version": "Version 2.2"})
     fb.setupOS2(sTypoAscender=855, sTypoDescender=-145, usWinAscent=855, usWinDescent=145,
                 sCapHeight=700, sxHeight=700)
     fb.setupPost()
-    fb.setupCPAL([[(239 / 255, 172 / 255, 43 / 255, 1)]])
-    fb.setupCOLR({"O.maroni": [("O.maroni.gold", 0), ("O.maroni.ink", 0xFFFF)]}, version=0)
     addOpenTypeFeaturesFromString(fb.font, """
         feature ss01 { sub O by O.maroni; } ss01;
         feature kern {
@@ -136,10 +118,11 @@ def build():
             pos R T -20; pos T O -9; pos K A -16; pos T I -8;
         } kern;
     """)
+    fb.font["head"].fontRevision = 2.2
     fb.font.flavor = "woff2"
     fb.font.recalcTimestamp = False
     fb.font["head"].created = fb.font["head"].modified = 3786912000
-    fb.save(ASSETS / "fonts/MaronibieneBlock.woff2")
+    fb.save(ASSETS / "fonts/MaronibieneBlock-B-Facetten.woff2")
 
 
 if __name__ == "__main__":

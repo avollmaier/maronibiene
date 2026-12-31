@@ -2,7 +2,7 @@
 
 Die fünf [Fotomuster](packaging/Fotomuster/) zeigen die unbedruckten Gläser mit satinierten goldenen Metalldeckeln. Die [Produktansichten](packaging/produktansichten.cjs) verwenden die gezeichneten Etiketten, die weizengelben [Siegel](packaging/siegel.cjs) und die Biene aus der Druckdatei. Dadurch bleiben Schrift, Farbe und mittige Ausrichtung bei allen sieben Gläsern reproduzierbar.
 
-Hier stehen die ursprünglichen Bearbeitungsanweisungen für die Arbeit mit der integrierten Bildgenerierung. Für neue Aufdrucke genügen die fertigen Vorlagen und die [Exportbefehle im Designkonzept](Designkonzept.md).
+Für neue Aufdrucke gilt **Entwurf B-07** mit der kompakten, eckigen Biene und dem transparenten Maroni-O. Die Druckvorlagen bestimmen die Konturen auf Band, Deckel und Grußkarte. Die folgenden Bildanweisungen dokumentieren die ursprünglichen Fotomuster. Für neue Aufdrucke genügen die fertigen Vorlagen und die [Exportbefehle im Designkonzept](Designkonzept.md).
 
 ## Titelmotiv mit Blütenhonig und Edelkastanien
 

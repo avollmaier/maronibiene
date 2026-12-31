@@ -55,7 +55,9 @@ Für eine manuelle Einrichtung gelten dieselben Parameter wie in der [Infrastruk
 
 ## Folgeversionen und Rücknahme
 
-Der Startprozess erkennt die eigene Datenbank anhand der Tabelle `maronibiene_deploy_bootstrap` mit dem gewählten WordPress-Präfix. Er verweigert die automatische Einrichtung in einer fremden Datenbank. Er kann unterbrochene Ersteinrichtungen fortsetzen und fehlende Mediendateien an den bekannten Pfaden nachliefern. Bestehende Bilder, Bestellungen, Lagerbestände und individuell bearbeitete Texte werden beim erneuten Start beibehalten.
+Der Startprozess erkennt die eigene Datenbank anhand der Tabelle `maronibiene_deploy_bootstrap` mit dem gewählten WordPress-Präfix. Er verweigert die automatische Einrichtung in einer fremden Datenbank. Er kann unterbrochene Ersteinrichtungen fortsetzen und fehlende Mediendateien an den bekannten Pfaden nachliefern. Bestellungen, Lagerbestände und individuell bearbeitete Texte bleiben erhalten.
+
+Beim Wechsel zu B-07 prüft [die Medienaktualisierung](../tools/repair-seed-media.php) die bisherigen Standardbilder anhand von Medien-ID, Originalpfad und SHA-256-Prüfsumme. Sie aktualisiert die unveränderten Vorlagen für Logo, Website-Icon, Titelbild und die vier Produktbilder einschließlich ihrer WordPress-Bildgrößen. Die Bildzuordnungen bleiben bestehen. Eigene Fotos oder abweichende Exporte behalten ihren bisherigen Stand. Der automatische Start benötigt dafür keine zusätzliche Railway-Variable.
 
 Vor einem Update den geprüften Image-Stand, SQL-Backup sowie Upload-Backup gemeinsam sichern. Bei einem reinen Codefehler das vorherige Image einsetzen. Bei geänderten Daten zunächst eine getrennte Wiederherstellung aus dem zusammengehörigen Backup prüfen. Keine Rücksicherung über neu eingegangene Bestellungen durchführen.
 

@@ -42,6 +42,17 @@ def build():
 
     mark, plate = marks[0], plates[0]
     bee, name = mark
+    symbol = bee[0]
+    chestnut = name[0].find('./{*}g/{*}path[@fill-rule="evenodd"]')
+    # The outline and both transparent wing panels form a single compound path.
+    # Do not silently export a different logo on the cap.
+    for file in TOKENS["frontLabel"]["masters"].values():
+        seal = ET.parse(PROJECT / file.replace("Rundum-", "Siegel-")).getroot()
+        stamp = seal.find('.//{*}g[@id="stempel"]')
+        if (stamp is None or chestnut is None
+                or not any(xml(g).strip() == xml(symbol).strip() for g in stamp.iterfind('.//{*}g'))
+                or not any(p.get("d") == chestnut.get("d") for p in stamp.iterfind('.//{*}path'))):
+            raise ValueError(f"Siegel und Rundumetikett unterscheiden sich: {file}")
     subtitle = LOGO["subtitle"]
     stacked = f'<g transform="translate(-250 -15)">{xml(bee)}{xml(name)}</g>'
     (PROJECT / LOGO["transparent"]).write_text(svg(700, 350, stacked, subtitle))
@@ -58,12 +69,18 @@ def build():
     (PROJECT / LOGO["source"]).write_text(svg(890, 520, paper + printable, subtitle))
 
     # Align the horizontal lockup around a shared optical centre.
-    bee.set("transform", "translate(100 11) scale(1.65) translate(-60 0)")
+    bee.set("transform", "translate(100 15) scale(1.65) translate(-60 0)")
     name.set("transform", "translate(558 94)")
     HEADER.write_text(svg(910, 182, xml(bee) + xml(name), subtitle))
-    icon = HEADER.with_name("bienenzeichen.svg")
-    bee.set("transform", "translate(0 11)")
+    icon = PROJECT / LOGO["icon"]
+    bee.set("transform", "translate(0 13.5)")
     icon.write_text(svg(120, 120, xml(bee), "Biene"))
+    flight = HEADER.with_name("bienenflug.svg")
+    trail = ET.parse(flight).getroot()
+    group = trail.find('./{*}g')
+    group[:] = [symbol]
+    group.set("transform", "translate(190 26) rotate(34) scale(.401) translate(-60 -46.5)")
+    flight.write_text(xml(trail) + "\n")
     render(HEADER, 1456, MEDIA / "logo-original.png")
     render(icon, 1024, MEDIA / "bienenzeichen.png")
 

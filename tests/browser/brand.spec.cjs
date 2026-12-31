@@ -1,5 +1,32 @@
 const { test, expect } = require('@playwright/test');
+const { readFileSync } = require('node:fs');
+const { resolve } = require('node:path');
 const tokens = require('../../project-files/Design-Tokens.json');
+
+test('Shop, flight trail, icon and both printed varieties share the approved paths', async ({ page, request }) => {
+    const artwork = name => readFileSync(resolve(__dirname, '../../project-files', name), 'utf8');
+    const { logo, frontLabel } = tokens;
+    const paths = await page.evaluate(svg => {
+        const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+        return [...doc.querySelectorAll('path[fill-rule="evenodd"]')].map(path => path.getAttribute('d'));
+    }, artwork(logo.transparent));
+    expect(paths).toHaveLength(2);
+    const [bee, chestnut] = paths;
+    await page.goto('/');
+    const url = await page.locator('.kg-header-logo img').getAttribute('src');
+    const header = await request.get(url);
+    expect(await header.text()).toEqual(artwork(logo.header));
+    for (const asset of ['bienenflug.svg', 'bienenzeichen.svg']) {
+        const response = await request.get(new URL(asset, url).href);
+        expect(await response.text()).toContain(bee);
+    }
+    const wraps = Object.values(frontLabel.masters);
+    for (const file of [logo.header, logo.source, ...wraps, ...wraps.map(file => file.replace('Rundum-', 'Siegel-'))]) {
+        const svg = artwork(file);
+        expect(svg, file).toContain(bee);
+        expect(svg, file).toContain(chestnut);
+    }
+});
 
 for (const width of [320, 390, 901, 1440, 2500]) {
     test(`Maronibiene typography, paper edges and two-line title at ${width}px`, async ({ page }) => {

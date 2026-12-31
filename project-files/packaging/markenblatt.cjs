@@ -38,7 +38,7 @@ const html = `<!DOCTYPE html>
 <base href="${pathToFileURL(projectFiles + '/').href}">
 <title>Die Maronibiene · Markenblatt</title>
 <style>
-    @font-face { font-family: Block; src: url(${assets}/fonts/MaronibieneBlock.woff2); }
+    @font-face { font-family: Block; src: url(${assets}/fonts/MaronibieneBlock-B-Facetten.woff2); }
     @font-face { font-family: Source; src: url(${assets}/fonts/SourceSans3-Variable.woff2); font-weight: 200 900; }
     * { box-sizing: border-box; }
     body { margin: 0; color: ${colors.ink}; font: 22px/1.45 Source; background: ${colors.page}; }

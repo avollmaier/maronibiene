@@ -22,7 +22,7 @@
     },
     "typography": {
       "fontFamilies": [
-        { "slug": "block", "name": "Maronibiene Block", "fontFamily": "\"Maronibiene Block\", \"Source Sans 3\", sans-serif", "fontFace": [{ "fontFamily": "Maronibiene Block", "fontStyle": "normal", "fontWeight": "400", "src": ["file:./assets/fonts/MaronibieneBlock.woff2"] }] },
+        { "slug": "block", "name": "Maronibiene Block", "fontFamily": "\"Maronibiene Block\", \"Source Sans 3\", sans-serif", "fontFace": [{ "fontFamily": "Maronibiene Block", "fontStyle": "normal", "fontWeight": "400", "src": ["file:./assets/fonts/MaronibieneBlock-B-Facetten.woff2"] }] },
         { "slug": "sans", "name": "Source Sans 3", "fontFamily": "\"Source Sans 3\", sans-serif", "fontFace": [{ "fontFamily": "Source Sans 3", "fontStyle": "normal", "fontWeight": "200 900", "src": ["file:./assets/fonts/SourceSans3-Variable.woff2"] }] }
       ],
       "fontSizes": [

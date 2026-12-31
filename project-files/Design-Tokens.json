@@ -1,6 +1,6 @@
 {
   "name": "Die Maronibiene",
-  "version": "2.1",
+  "version": "2.2",
   "colors": {
     "page": "#FDFAF3",
     "surface": "#FFFCF5",
@@ -143,6 +143,8 @@
     }
   },
   "logo": {
+    "edition": "B-07",
+    "icon": "../wp-content/themes/maronibiene/assets/bienenzeichen.svg",
     "source": "packaging/Die-Maronibiene.svg",
     "transparent": "packaging/Die-Maronibiene-freigestellt.svg",
     "header": "../wp-content/themes/maronibiene/assets/wortmarke.svg",
